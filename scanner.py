@@ -8,7 +8,9 @@ Flow:
      Caesars / BetMGM / Novig / DraftKings (targets) in ONE call per event.
   3. Power-devig each sharp book's two-way line, weight them, leave DraftKings out when pricing DraftKings.
   4. Keep plays with MIN_EV_PCT <= EV <= MAX_EV_PCT, dedupe vs plays_log.csv, size with quarter-Kelly + caps.
-  5. Append to plays_log.csv, send Discord embeds.
+  5. Append NEW plays to plays_log.csv and send Discord embeds (already-logged plays are never re-logged or re-alerted).
+  6. Rewrite live_plays.json every scan: every play that is +EV right now (new AND already-logged, at current
+     odds/EV). Plays that are no longer +EV, or whose game started, drop off. The website's Open plays reads this.
 
 Env: ODDS_API_KEY, DISCORD_WEBHOOK_URL
 Optional env: SCAN_SPORTS ("NBA,NHL"), DRY_RUN (true/false), FORCE_RUN (true/false), PLAYS_LOG_PATH
@@ -31,6 +33,10 @@ class ApiFatal(Exception):
 
 class BudgetStop(Exception):
     """Per-run credit cap or monthly credit floor reached - stop calling the API this run."""
+
+
+class FetchError(Exception):
+    """A game's odds could not be fetched (network / 429 / 5xx) - its plays' status is unknown this run."""
 
 
 class Budget:
@@ -68,7 +74,8 @@ class Budget:
 # -----------------------------------------------------------------------------
 
 
-def fetch_events(sport: str, budget: Budget) -> List[Dict[str, Any]]:
+def fetch_events(sport: str, budget: Budget) -> Optional[List[Dict[str, Any]]]:
+    """Upcoming events for a sport, or None if the list could not be fetched (state unknown)."""
     url = f"{C.ODDS_API_BASE}/sports/{C.SPORTS[sport]['odds_key']}/events"
     res = C.http_get(url, params={"dateFormat": "iso"}, headers=C.odds_headers(), label=f"{sport} events")
     budget.update(res.headers)
@@ -76,7 +83,7 @@ def fetch_events(sport: str, budget: Budget) -> List[Dict[str, Any]]:
         raise ApiFatal(f"Odds API 401 on events: {res.text}")
     if res.status != 200 or not isinstance(res.data, list):
         C.log(f"{sport}: events fetch failed (HTTP {res.status}) {res.text[:150]}")
-        return []
+        return None
     return res.data
 
 
@@ -113,6 +120,10 @@ def _event_odds_once(sport: str, event_id: str, markets: List[str], budget: Budg
 
 
 def fetch_event_odds(sport: str, event_id: str, budget: Budget) -> Optional[Dict[str, Any]]:
+    """
+    Returns the odds dict, or None when the API confirms there are no props for the game (404/422).
+    Raises FetchError when the result is unknown (network / 429 / 5xx), BudgetStop when out of credits.
+    """
     markets = list(C.SPORTS[sport]["markets"].keys())
     reason = budget.allow(len(markets))
     if reason:
@@ -124,20 +135,27 @@ def fetch_event_odds(sport: str, event_id: str, budget: Budget) -> Optional[Dict
         # One market key may be rejected for this sport - isolate it instead of losing everything.
         C.log(f"  422 on combined markets ({res.text[:120]}); retrying one market at a time")
         parts = []
+        unknown = False
         for m in markets:
             if budget.allow(1):
+                unknown = True
                 break
             r = _event_odds_once(sport, event_id, [m], budget)
             if r.status == 200 and isinstance(r.data, dict):
                 parts.append(r.data)
-            else:
+            elif r.status in (404, 422):
                 C.log(f"  market {m}: HTTP {r.status} - skipped")
+            else:
+                unknown = True
+                C.log(f"  market {m}: HTTP {r.status} - unknown")
+        if unknown:
+            raise FetchError(f"{sport} {event_id[:8]}: per-market fallback incomplete")
         return _merge_odds(parts) if parts else None
     if res.status in (404, 422):
         C.log(f"  {sport} {event_id[:8]}: HTTP {res.status} (no props available)")
         return None
     C.log(f"  {sport} {event_id[:8]}: HTTP {res.status} {res.text[:150]}")
-    return None
+    raise FetchError(f"{sport} {event_id[:8]}: HTTP {res.status}")
 
 
 # -----------------------------------------------------------------------------
@@ -310,6 +328,104 @@ def build_embed(c: Dict[str, Any], row: Dict[str, str], credits_left: Optional[i
 
 
 # -----------------------------------------------------------------------------
+# Live feed (what is playable RIGHT NOW - read by the website)
+# -----------------------------------------------------------------------------
+
+
+def live_key(p: Dict[str, Any]) -> Any:
+    return (
+        str(p.get("game_id", "")).strip(),
+        C.norm_name(p.get("player", "")),
+        str(p.get("market", "")).strip(),
+        C.fmt_line(p.get("line", "")),
+        str(p.get("side", "")).strip().lower(),
+        str(p.get("book", "")).strip().lower(),
+    )
+
+
+def _to_int(x: Any) -> Optional[int]:
+    try:
+        return int(round(float(x)))
+    except (TypeError, ValueError):
+        return None
+
+
+def live_entry(c: Dict[str, Any], row: Dict[str, str], now: dt.datetime, is_new: bool) -> Dict[str, Any]:
+    """One live play: CURRENT odds/EV from this scan, plus the stake and first-alert info from the log."""
+    cfg = C.SPORTS[c["sport"]]
+    try:
+        ev_logged = float(row.get("ev_pct") or 0)
+        units = float(row.get("stake_units") or 0)
+        dollars = float(row.get("stake_dollars") or units * C.UNIT_SIZE)
+    except ValueError:
+        ev_logged, units, dollars = 0.0, 0.0, 0.0
+    return {
+        "sport": c["sport"],
+        "game_id": c["game_id"],
+        "game_date": c["game_date"],
+        "matchup": c["matchup"],
+        "commence_utc": C.iso_z(c["commence"]),
+        "player": c["player"],
+        "market": c["market"],
+        "market_label": cfg["markets"].get(c["market"], c["market"]),
+        "line": c["line"],
+        "side": c["side"],
+        "book": c["target_book"],
+        "odds_now": _to_int(c["price"]),
+        "ev_pct_now": round(c["ev"] * 100.0, 2),
+        "fair_prob_now": round(c["p"], 4),
+        "odds_logged": _to_int(row.get("target_odds")),
+        "ev_pct_logged": ev_logged,
+        "stake_units": units,
+        "stake_dollars": dollars,
+        "first_seen_utc": row.get("timestamp_utc", ""),
+        "last_confirmed_utc": C.iso_z(now),
+        "is_new": is_new,
+        "stale": False,
+    }
+
+
+def load_prev_live() -> List[Dict[str, Any]]:
+    try:
+        doc = C.read_json(C.LIVE_PATH)
+        plays = doc.get("plays") if isinstance(doc, dict) else None
+        return [p for p in plays if isinstance(p, dict)] if isinstance(plays, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def carry_forward(prev: List[Dict[str, Any]], fresh_keys: set, now: dt.datetime, confirmed: set,
+                  upcoming_ids: set, sport_ok: Dict[str, bool]) -> Any:
+    """
+    Decide which plays from the previous live feed that were NOT re-confirmed this scan stay on the page.
+    - Game was read this run and the play is gone  -> DROP (no longer +EV / line moved / book pulled it).
+    - Game started or is within MIN_MINUTES_BEFORE_START -> DROP (not playable).
+    - Game could not be read (API error, credit cap, events list failed) -> KEEP, flagged stale,
+      for at most STALE_CARRY_MAX_MIN after it was last confirmed.
+    Returns (carried_plays, dropped_count).
+    """
+    carried: List[Dict[str, Any]] = []
+    dropped = 0
+    for p in prev:
+        if live_key(p) in fresh_keys:
+            continue
+        start = C.parse_iso(p.get("commence_utc"))
+        seen = C.parse_iso(p.get("last_confirmed_utc"))
+        keep = (
+            start is not None and seen is not None
+            and (start - now).total_seconds() / 60.0 >= C.MIN_MINUTES_BEFORE_START
+            and p.get("game_id") not in confirmed
+            and (not sport_ok.get(str(p.get("sport")), False) or p.get("game_id") in upcoming_ids)
+            and (now - seen).total_seconds() / 60.0 <= C.STALE_CARRY_MAX_MIN
+        )
+        if keep:
+            carried.append({**p, "stale": True, "is_new": False})
+        else:
+            dropped += 1
+    return carried, dropped
+
+
+# -----------------------------------------------------------------------------
 # Main
 # -----------------------------------------------------------------------------
 
@@ -337,13 +453,17 @@ def main() -> int:
         print(f"::error::Could not read {C.LOG_PATH}: {e}")
         return 1
 
-    existing = {C.play_key(r) for r in log_rows}
+    logged: Dict[Any, Dict[str, str]] = {C.play_key(r): r for r in log_rows}   # first-sighting rows (never rewritten here)
     exposure = C.exposure_map(log_rows)
+    prev_live = load_prev_live()
     budget = Budget()
     stats: collections.Counter = collections.Counter()
     candidates: List[Dict[str, Any]] = []
+    sport_ok: Dict[str, bool] = {s: False for s in C.SPORTS}   # events list read successfully this run
+    upcoming_ids: set = set()                                   # games we meant to read this run
+    confirmed: set = set()                                      # games whose odds were read + evaluated this run
 
-    C.log(f"Scan start | sports={sports} dry_run={dry_run} existing_plays={len(log_rows)}")
+    C.log(f"Scan start | sports={sports} dry_run={dry_run} existing_plays={len(log_rows)} prev_live={len(prev_live)}")
     stop_all = False
     for sport in sports:
         if stop_all:
@@ -353,6 +473,9 @@ def main() -> int:
         except ApiFatal as e:
             print(f"::error::{e}")
             break
+        if events is None:
+            continue
+        sport_ok[sport] = True
         upcoming = []
         for ev in events:
             ct = C.parse_iso(ev.get("commence_time"))
@@ -363,10 +486,12 @@ def main() -> int:
                 continue
             upcoming.append(ev)
         C.log(f"{sport}: {len(events)} events listed, {len(upcoming)} in the next {C.SCAN_LOOKAHEAD_HOURS}h")
+        upcoming_ids.update(str(ev["id"]) for ev in upcoming)
 
         for ev in upcoming:
+            eid = str(ev["id"])
             try:
-                odds = fetch_event_odds(sport, ev["id"], budget)
+                odds = fetch_event_odds(sport, eid, budget)
             except ApiFatal as e:
                 print(f"::error::{e}")
                 stop_all = True
@@ -375,29 +500,40 @@ def main() -> int:
                 C.log(f"Stopping API calls: {e}")
                 stop_all = True
                 break
+            except FetchError as e:
+                stats["fetch_failed"] += 1
+                C.log(f"  {e} - plays for this game stay unconfirmed")
+                continue
             except Exception as e:
-                C.log(f"  {sport} {ev.get('id', '')[:8]}: fetch error {type(e).__name__}: {e}")
+                stats["fetch_failed"] += 1
+                C.log(f"  {sport} {eid[:8]}: fetch error {type(e).__name__}: {e}")
                 continue
             if not odds:
                 stats["events_without_props"] += 1
+                confirmed.add(eid)          # API confirmed there are no props -> nothing playable
                 continue
             try:
                 found = evaluate_event(sport, ev, odds, now, stats)
             except Exception as e:
-                C.log(f"  {sport} {ev.get('id', '')[:8]}: evaluate error {type(e).__name__}: {e}")
+                C.log(f"  {sport} {eid[:8]}: evaluate error {type(e).__name__}: {e}")
                 traceback.print_exc()
                 continue
+            confirmed.add(eid)
             stats["events_scanned"] += 1
             candidates.extend(found)
 
-    # ---- Dedupe, size, cap (best EV gets first claim on player/game exposure) ----
+    # ---- Size + dedupe new plays (best EV gets first claim on player/game exposure) ----
+    # Every candidate here is +EV RIGHT NOW. Already-logged ones are NOT re-logged or re-alerted,
+    # but they stay on the live feed with their current odds/EV for as long as they qualify.
     candidates.sort(key=lambda c: c["ev"], reverse=True)
     new_rows: List[Dict[str, str]] = []
     new_cands: List[Dict[str, Any]] = []
+    live_now: List[Dict[str, Any]] = []
     for c in candidates:
         key = C.play_key(c)
-        if key in existing:
-            stats["duplicate_skipped"] += 1
+        if key in logged:
+            stats["rescan_still_live"] += 1
+            live_now.append(live_entry(c, logged[key], now, is_new=False))
             continue
         ek = (str(c["game_id"]), C.norm_name(c["player"]))
         units = C.size_stake(c["p"], c["dec"], exposure.get(ek, 0.0))
@@ -405,38 +541,65 @@ def main() -> int:
             stats["below_min_stake_or_capped"] += 1
             continue
         row = to_row(c, units, now)
-        existing.add(key)
+        logged[key] = row
         exposure[ek] = exposure.get(ek, 0.0) + units
         new_rows.append(row)
         new_cands.append(c)
+        live_now.append(live_entry(c, row, now, is_new=True))
+
+    fresh_keys = {live_key(p) for p in live_now}
+    carried, dropped = carry_forward(prev_live, fresh_keys, now, confirmed, upcoming_ids, sport_ok)
 
     C.log("---- scan summary ----")
     for k in sorted(stats):
         C.log(f"  {k}: {stats[k]}")
     C.log(f"  credits spent this run: {budget.spent} | remaining: {budget.remaining}")
     C.log(f"  NEW +EV PLAYS: {len(new_rows)}")
+    C.log(f"  LIVE FEED: {len(live_now) + len(carried)} plays "
+          f"({len(live_now) - len(new_rows)} rescanned, {len(new_rows)} new, {len(carried)} unconfirmed/carried) "
+          f"| dropped off: {dropped}")
 
     for c, r in zip(new_cands, new_rows):
         C.log(f"  {c['sport']} | {r['player']} {r['side']} {r['line']} {c['market']} @ {r['target_book']} "
               f"{C.fmt_american(r['target_odds'])} | fair {r['fair_prob']} | EV {r['ev_pct']}% | "
               f"{r['stake_units']}u (${r['stake_dollars']})")
 
-    if not new_rows:
-        return 0
     if dry_run:
-        C.log("DRY_RUN=true -> not writing CSV, not sending Discord.")
+        C.log("DRY_RUN=true -> not writing CSV / live feed, not sending Discord.")
         return 0
 
-    try:
-        C.append_rows(new_rows)
-        C.log(f"Appended {len(new_rows)} rows to {C.LOG_PATH}")
-    except Exception as e:
-        print(f"::error::Failed to write {C.LOG_PATH}: {e}")
-        return 1
+    # 1) CSV first: it is the source of truth for stakes and grading.
+    if new_rows:
+        try:
+            C.append_rows(new_rows)
+            C.log(f"Appended {len(new_rows)} rows to {C.LOG_PATH}")
+        except Exception as e:
+            print(f"::error::Failed to write {C.LOG_PATH}: {e}")
+            return 1
 
-    embeds = [build_embed(c, r, budget.remaining) for c, r in zip(new_cands, new_rows)]
-    total_u = sum(float(r["stake_units"]) for r in new_rows)
-    C.post_discord(embeds, content=f"**{len(new_rows)} new +EV prop(s)** | {total_u:.2f}u total (${total_u * C.UNIT_SIZE:.2f})")
+    # 2) Live feed (the website's Open plays). If nothing could be read this run, leave the old file
+    #    untouched so its scan_utc keeps aging and the page can warn that the data is stale.
+    if any(sport_ok.values()):
+        plays_out = sorted(live_now + carried, key=lambda p: p["ev_pct_now"], reverse=True)
+        doc = {
+            "version": 1,
+            "scan_utc": C.iso_z(now),
+            "credits_remaining": budget.remaining,
+            "plays": plays_out,
+        }
+        try:
+            C.write_json(doc, C.LIVE_PATH)
+            C.log(f"Wrote {C.LIVE_PATH} ({len(plays_out)} plays)")
+        except Exception as e:
+            C.log(f"WARNING: could not write {C.LIVE_PATH}: {type(e).__name__}: {e}")
+    else:
+        C.log(f"No sport could be scanned this run; leaving {C.LIVE_PATH} untouched.")
+
+    # 3) Discord: new plays only (rescans never re-alert).
+    if new_rows:
+        embeds = [build_embed(c, r, budget.remaining) for c, r in zip(new_cands, new_rows)]
+        total_u = sum(float(r["stake_units"]) for r in new_rows)
+        C.post_discord(embeds, content=f"**{len(new_rows)} new +EV prop(s)** | {total_u:.2f}u total (${total_u * C.UNIT_SIZE:.2f})")
     return 0
 
 
