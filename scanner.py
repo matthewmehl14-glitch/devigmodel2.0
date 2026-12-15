@@ -1,612 +1,601 @@
-#!/usr/bin/env python3
 """
-scanner.py - NBA / NHL player prop +EV scanner (Devig Machine 2.0)
+common.py - shared config, math, devigging, Kelly sizing, HTTP / CSV / Discord helpers
+for the NBA + NHL player prop +EV scanner and auto-grader (Devig Machine 2.0).
 
-Flow:
-  1. List upcoming events (free endpoint), keep games tipping within SCAN_LOOKAHEAD_HOURS.
-  2. Per event, pull player-prop odds for FanDuel / Pinnacle / DraftKings (sharp) and
-     Caesars / BetMGM / Novig / DraftKings (targets) in ONE call per event.
-  3. Power-devig each sharp book's two-way line, weight them, leave DraftKings out when pricing DraftKings.
-  4. Keep plays with MIN_EV_PCT <= EV <= MAX_EV_PCT, dedupe vs plays_log.csv, size with quarter-Kelly + caps.
-  5. Append NEW plays to plays_log.csv and send Discord embeds (already-logged plays are never re-logged or re-alerted).
-  6. Rewrite live_plays.json every scan: every play that is +EV right now (new AND already-logged, at current
-     odds/EV). Plays that are no longer +EV, or whose game started, drop off. The website's Open plays reads this.
-
-Env: ODDS_API_KEY, DISCORD_WEBHOOK_URL
-Optional env: SCAN_SPORTS ("NBA,NHL"), DRY_RUN (true/false), FORCE_RUN (true/false), PLAYS_LOG_PATH
+Every tunable lives in the CONFIG section below.
 """
 from __future__ import annotations
 
-import collections
+import csv
 import datetime as dt
+import json
+import math
 import os
-import sys
-import traceback
-from typing import Any, Dict, List, Optional
+import re
+import tempfile
+import time
+import unicodedata
+from typing import Any, Dict, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 
-import common as C
+import requests
+
+# =============================================================================
+# CONFIG
+# =============================================================================
+
+# ---- Secrets (GitHub Secrets -> env) ----
+ODDS_API_KEY = os.getenv("ODDS_API_KEY", "").strip()
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+
+# ---- Files / time ----
+LOG_PATH = os.getenv("PLAYS_LOG_PATH", "plays_log.csv")
+LIVE_PATH = os.getenv("LIVE_PLAYS_PATH", "live_plays.json")   # what is playable RIGHT NOW (feeds the website)
+CT = ZoneInfo("America/Chicago")
+
+# ---- Edge filters ----
+MIN_EV_PCT = 0.03            # 3% minimum +EV
+MAX_EV_PCT = 0.15            # 15% cap (anything higher is almost always bad/stale data)
+
+# ---- Sharp-book rules ----
+MIN_SHARP_BOOKS = 2          # need >= 2 sharp books posting the exact same line
+DK_ALLOW_SINGLE_ANCHOR = False   # False: DraftKings plays need FanDuel AND Pinnacle (leave-one-out).
+                                 # True : allow a single anchor (FD or Pinnacle alone) for DK plays.
+MAX_SHARP_DISAGREEMENT = None    # e.g. 0.06 = skip if sharp books' devigged probs differ by > 6 pts. None = off.
+MAX_SHARP_OVERROUND = 1.25   # reject a sharp two-way line whose implied probs sum > this (bad data)
+MAX_ODDS_AGE_MIN = 45        # drop any book/market whose last_update is older than this (0 = off)
+
+# ---- Staking: quarter-Kelly, 1u = 1% of bankroll ----
+KELLY_FRACTION = 0.25
+UNIT_SIZE = 15.00                    # dollars per 1u  ($1,500 bankroll)
+MAX_PER_PLAY_UNITS = 1.50            # $22.50
+MAX_PER_PLAYER_GAME_UNITS = 2.00     # $30.00 across all plays on one player in one game
+MIN_STAKE_UNITS = 0.10               # skip if Kelly says less than this
+
+# ---- Scanner operations ----
+SCAN_LOOKAHEAD_HOURS = 14        # only price games that tip off within this many hours
+MIN_MINUTES_BEFORE_START = 5     # skip games starting in less than this many minutes
+SCAN_START_HOUR_CT = 9           # scanner only runs 09:00 <= hour < 23:00 Central (saves API credits)
+SCAN_END_HOUR_CT = 23            # set 0 / 24 for 24-hour scanning; env FORCE_RUN=1 bypasses
+MIN_CREDITS_REMAINING = 300      # stop scanning if Odds API credits left would fall below this
+MAX_CREDITS_PER_RUN = 150        # hard cap on credits spent by a single scanner run
+STALE_CARRY_MAX_MIN = 120        # if a game could not be re-scanned, keep its last live plays (flagged stale) this long
+
+# ---- Grader operations ----
+VOID_AFTER_DAYS = 3              # play older than this with no matching/started game -> VOID
+
+# ---- Odds API ----
+ODDS_API_BASE = "https://api.the-odds-api.com/v4"
+# Books are requested by key (any region). Pinnacle lives in 'eu', Novig in 'us_ex'.
+# 'bookmakers' takes priority over 'regions'; every 10 books = 1 region of quota.
+ODDS_REGIONS = "us,us2,us_ex,eu"
+
+SPORTS: Dict[str, Dict[str, Any]] = {
+    "NBA": {
+        "odds_key": "basketball_nba",
+        "espn_path": "basketball/nba",
+        "emoji": "\U0001F3C0",
+        "weights": {"fanduel": 0.50, "pinnacle": 0.30, "draftkings": 0.20},
+        "markets": {
+            "player_points": "Points",
+            "player_rebounds": "Rebounds",
+            "player_assists": "Assists",
+            "player_points_rebounds_assists": "PRA",
+        },
+    },
+    "NHL": {
+        "odds_key": "icehockey_nhl",
+        "espn_path": "hockey/nhl",
+        "emoji": "\U0001F3D2",
+        "weights": {"fanduel": 0.45, "pinnacle": 0.35, "draftkings": 0.20},
+        "markets": {
+            "player_shots_on_goal": "SOG",
+            "player_points": "Points",
+            "player_goals": "Goals",
+        },
+    },
+}
+
+TARGET_BOOKS: Dict[str, str] = {
+    "williamhill_us": "Caesars",
+    "betmgm": "BetMGM",
+    "novig": "Novig",
+    "draftkings": "DraftKings",
+}
+SHARP_LABELS: Dict[str, str] = {"fanduel": "FanDuel", "pinnacle": "Pinnacle", "draftkings": "DraftKings"}
+BOOK_LABELS: Dict[str, str] = {**SHARP_LABELS, **TARGET_BOOKS}
+
+# ---- Exchange fees ----
+# Novig, pre-game straight bets, taker side: fee per contract = coeff * P * (1 - P), charged ON TOP of the
+# displayed price P (in dollars: 38% = $0.38). Makers (resting limit orders) pay $0. The live / in-game
+# coefficient is 0.06, but this scanner only prices pre-game lines.
+# Source: support.novig.com "Fees on Novig" and docs.novig.com/fees. Set a book's coefficient to 0 to turn it off.
+BOOK_FEE_COEFF: Dict[str, float] = {"novig": 0.03}
+PERCENT_ODDS_BOOKS = {"novig"}   # books quoted as percentages: show "+163 (38%)" instead of just "+163"
+FETCH_BOOKS: List[str] = sorted(set(SHARP_LABELS) | set(TARGET_BOOKS))
+
+LOG_COLUMNS = [
+    "timestamp_utc", "game_date", "sport", "game_id", "matchup", "player", "market", "line",
+    "side", "target_book", "target_odds", "fair_prob", "fair_odds", "ev_pct", "stake_units",
+    "stake_dollars", "status", "actual_stat", "pnl_units", "pnl_dollars",
+]
+
+# =============================================================================
+# Logging / env helpers
+# =============================================================================
 
 
-class ApiFatal(Exception):
-    """Invalid key / out of credits - stop calling the API this run."""
+def log(msg: str) -> None:
+    ts = dt.datetime.now(dt.timezone.utc).strftime("%H:%M:%S")
+    print(f"[{ts}] {msg}", flush=True)
 
 
-class BudgetStop(Exception):
-    """Per-run credit cap or monthly credit floor reached - stop calling the API this run."""
+def env_flag(name: str) -> bool:
+    return os.getenv(name, "").strip().lower() in ("1", "true", "yes", "y", "on")
 
 
-class FetchError(Exception):
-    """A game's odds could not be fetched (network / 429 / 5xx) - its plays' status is unknown this run."""
+# =============================================================================
+# Time helpers
+# =============================================================================
 
 
-class Budget:
-    def __init__(self) -> None:
-        self.remaining: Optional[int] = None
-        self.spent = 0
-        self.cost_warned = False
+def utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
 
-    def update(self, headers: Dict[str, str]) -> None:
-        try:
-            if headers.get("x-requests-remaining") is not None:
-                self.remaining = int(float(headers["x-requests-remaining"]))
-        except (TypeError, ValueError):
-            pass
 
-    def record_cost(self, headers: Dict[str, str]) -> int:
-        try:
-            last = int(float(headers.get("x-requests-last", 0)))
-        except (TypeError, ValueError):
-            last = 0
-        self.spent += last
-        return last
+def iso_z(t: dt.datetime) -> str:
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    def allow(self, est: int) -> Optional[str]:
-        """Returns a reason string if the call should NOT be made, else None."""
-        if self.spent + est > C.MAX_CREDITS_PER_RUN:
-            return f"per-run credit cap reached ({self.spent}/{C.MAX_CREDITS_PER_RUN})"
-        if self.remaining is not None and self.remaining - est < C.MIN_CREDITS_REMAINING:
-            return f"credit floor reached ({self.remaining} left, floor {C.MIN_CREDITS_REMAINING})"
+
+def parse_iso(s: Any) -> Optional[dt.datetime]:
+    if not s or not isinstance(s, str):
         return None
-
-
-# -----------------------------------------------------------------------------
-# Odds API calls
-# -----------------------------------------------------------------------------
-
-
-def fetch_events(sport: str, budget: Budget) -> Optional[List[Dict[str, Any]]]:
-    """Upcoming events for a sport, or None if the list could not be fetched (state unknown)."""
-    url = f"{C.ODDS_API_BASE}/sports/{C.SPORTS[sport]['odds_key']}/events"
-    res = C.http_get(url, params={"dateFormat": "iso"}, headers=C.odds_headers(), label=f"{sport} events")
-    budget.update(res.headers)
-    if res.status == 401:
-        raise ApiFatal(f"Odds API 401 on events: {res.text}")
-    if res.status != 200 or not isinstance(res.data, list):
-        C.log(f"{sport}: events fetch failed (HTTP {res.status}) {res.text[:150]}")
+    try:
+        t = dt.datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+    except ValueError:
         return None
-    return res.data
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return t
 
 
-def _merge_odds(parts: List[Dict[str, Any]]) -> Dict[str, Any]:
-    merged: Dict[str, Dict[str, Any]] = {}
-    for part in parts:
-        for bm in part.get("bookmakers") or []:
-            key = bm.get("key")
-            if key not in merged:
-                merged[key] = {"key": key, "title": bm.get("title"), "last_update": bm.get("last_update"), "markets": []}
-            merged[key]["markets"].extend(bm.get("markets") or [])
-    return {"bookmakers": list(merged.values())}
+def ct_date_str(t: dt.datetime) -> str:
+    return t.astimezone(CT).strftime("%Y-%m-%d")
 
 
-def _event_odds_once(sport: str, event_id: str, markets: List[str], budget: Budget) -> C.HttpResult:
-    url = f"{C.ODDS_API_BASE}/sports/{C.SPORTS[sport]['odds_key']}/events/{event_id}/odds"
-    params = {
-        "regions": C.ODDS_REGIONS,
-        "bookmakers": ",".join(C.FETCH_BOOKS),
-        "markets": ",".join(markets),
-        "oddsFormat": "american",
-        "dateFormat": "iso",
-    }
-    res = C.http_get(url, params=params, headers=C.odds_headers(), label=f"{sport} {event_id[:8]} odds")
-    budget.update(res.headers)
-    cost = budget.record_cost(res.headers)
-    if res.status == 200 and cost > len(markets) and not budget.cost_warned:
-        budget.cost_warned = True
-        C.log(f"  WARNING: call cost {cost} credits for {len(markets)} markets - expected {len(markets)}. "
-              f"Check the regions/bookmakers params.")
-    if res.status == 401:
-        raise ApiFatal(f"Odds API 401 (bad key or out of credits): {res.text}")
-    return res
+# =============================================================================
+# Odds math
+# =============================================================================
 
 
-def fetch_event_odds(sport: str, event_id: str, budget: Budget) -> Optional[Dict[str, Any]]:
+def valid_american(a: Any) -> bool:
+    try:
+        a = float(a)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(a) and abs(a) >= 100
+
+
+def american_to_decimal(a: float) -> float:
+    a = float(a)
+    if a >= 100:
+        return 1.0 + a / 100.0
+    if a <= -100:
+        return 1.0 + 100.0 / abs(a)
+    raise ValueError(f"invalid american odds: {a}")
+
+
+def decimal_to_american(d: float) -> Optional[int]:
+    if d is None or d <= 1.0:
+        return None
+    if d >= 2.0:
+        return int(round((d - 1.0) * 100.0))
+    return int(round(-100.0 / (d - 1.0)))
+
+
+def implied_prob(a: float) -> float:
+    return 1.0 / american_to_decimal(a)
+
+
+def fmt_american(a: Any) -> str:
+    try:
+        return f"{int(round(float(a))):+d}"
+    except (TypeError, ValueError):
+        return str(a)
+
+
+def book_key(book: Any) -> str:
+    """'Novig' / 'novig' / 'Caesars' / 'williamhill_us' -> the Odds API bookmaker key."""
+    b = str(book or "").strip().lower()
+    if b in BOOK_LABELS:
+        return b
+    for k, label in BOOK_LABELS.items():
+        if label.lower() == b:
+            return k
+    return b
+
+
+def effective_decimal(book: Any, american: Any) -> float:
     """
-    Returns the odds dict, or None when the API confirms there are no props for the game (404/422).
-    Raises FetchError when the result is unknown (network / 429 / 5xx), BudgetStop when out of credits.
+    Decimal odds AFTER the book's taker fee. A contract costs P + c*P*(1-P) and pays $1, so
+    effective decimal = 1 / (P + c*P*(1-P)). Books with no fee configured return the plain decimal odds.
+    Stakes are the all-in cost, so profit on a win = stake * (effective_decimal - 1).
     """
-    markets = list(C.SPORTS[sport]["markets"].keys())
-    reason = budget.allow(len(markets))
-    if reason:
-        raise BudgetStop(reason)
-    res = _event_odds_once(sport, event_id, markets, budget)
-    if res.status == 200 and isinstance(res.data, dict):
-        return res.data
-    if res.status == 422 and len(markets) > 1:
-        # One market key may be rejected for this sport - isolate it instead of losing everything.
-        C.log(f"  422 on combined markets ({res.text[:120]}); retrying one market at a time")
-        parts = []
-        unknown = False
-        for m in markets:
-            if budget.allow(1):
-                unknown = True
-                break
-            r = _event_odds_once(sport, event_id, [m], budget)
-            if r.status == 200 and isinstance(r.data, dict):
-                parts.append(r.data)
-            elif r.status in (404, 422):
-                C.log(f"  market {m}: HTTP {r.status} - skipped")
-            else:
-                unknown = True
-                C.log(f"  market {m}: HTTP {r.status} - unknown")
-        if unknown:
-            raise FetchError(f"{sport} {event_id[:8]}: per-market fallback incomplete")
-        return _merge_odds(parts) if parts else None
-    if res.status in (404, 422):
-        C.log(f"  {sport} {event_id[:8]}: HTTP {res.status} (no props available)")
+    dec = american_to_decimal(american)
+    c = BOOK_FEE_COEFF.get(book_key(book), 0.0)
+    if c <= 0:
+        return dec
+    p = 1.0 / dec
+    return 1.0 / (p + c * p * (1.0 - p))
+
+
+def _pct_str(p100: float) -> str:
+    """38.02 -> '38%', 38.4 -> '38.4%' (how Novig prints its prices)."""
+    r = round(p100)
+    return f"{r}%" if abs(p100 - r) < 0.06 else f"{p100:.1f}%"
+
+
+def fmt_pct(american: Any) -> str:
+    """Implied probability of a quoted price: +163 -> '38%'."""
+    try:
+        return _pct_str(implied_prob(float(american)) * 100.0)
+    except (TypeError, ValueError):
+        return ""
+
+
+def fmt_odds(book: Any, american: Any) -> str:
+    """The book's QUOTED price: '+125 (44.4%)' for percentage-quoted books (Novig); plain '+125' for the rest."""
+    s = fmt_american(american)
+    if book_key(book) in PERCENT_ODDS_BOOKS:
+        pc = fmt_pct(american)
+        if pc:
+            return f"{s} ({pc})"
+    return s
+
+
+def fmt_net_odds(book: Any, american: Any) -> str:
+    """
+    What you actually get AFTER the book's taker fee, e.g. a Novig +125 (44.4%) quote -> '+121 (45.2%)'
+    (the percentage is the all-in cost per $1 payout: price + fee). Same as fmt_odds when the book has no fee.
+    """
+    if BOOK_FEE_COEFF.get(book_key(book), 0.0) <= 0:
+        return fmt_odds(book, american)
+    try:
+        dec = effective_decimal(book, american)
+    except (TypeError, ValueError):
+        return fmt_american(american)
+    am = decimal_to_american(dec)
+    s = fmt_american(am if am is not None else american)
+    return f"{s} ({_pct_str(100.0 / dec)})" if book_key(book) in PERCENT_ODDS_BOOKS else s
+
+
+def power_devig(odds_a: float, odds_b: float) -> Optional[Tuple[float, float]]:
+    """
+    Power devig of a two-way market. Finds k so that qa^k + qb^k = 1
+    (q = raw implied probability), returns fair (pa, pb) = (qa^k, qb^k).
+    Returns None for unusable lines (invalid odds, negative vig, absurd vig).
+    """
+    if not (valid_american(odds_a) and valid_american(odds_b)):
         return None
-    C.log(f"  {sport} {event_id[:8]}: HTTP {res.status} {res.text[:150]}")
-    raise FetchError(f"{sport} {event_id[:8]}: HTTP {res.status}")
+    qa, qb = implied_prob(odds_a), implied_prob(odds_b)
+    total = qa + qb
+    if total < 1.0 or total > MAX_SHARP_OVERROUND:
+        return None
+    if total - 1.0 < 1e-12:
+        return qa / total, qb / total
+
+    def f(k: float) -> float:
+        return qa ** k + qb ** k - 1.0
+
+    lo, hi = 1.0, 2.0
+    while f(hi) > 0.0 and hi < 512.0:
+        lo, hi = hi, hi * 2.0
+    for _ in range(200):
+        mid = (lo + hi) / 2.0
+        if f(mid) > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    k = (lo + hi) / 2.0
+    pa, pb = qa ** k, qb ** k
+    s = pa + pb
+    return pa / s, pb / s
 
 
-# -----------------------------------------------------------------------------
-# Parsing + evaluation
-# -----------------------------------------------------------------------------
+def fair_over_prob(sport: str, target_key: str, sharp_over: Dict[str, float]) -> Tuple[Optional[float], Any]:
+    """
+    Weighted consensus of individually-devigged sharp OVER probabilities.
+    - sharp_over: {book_key: devigged P(over)} for sharp books that posted the same line, two-way.
+    - DraftKings leave-one-out: when target is DraftKings, DK is excluded from the consensus.
+    Returns (p_over, normalized_weights_used) or (None, reason_string).
+    """
+    weights = dict(SPORTS[sport]["weights"])
+    loo = target_key == "draftkings"
+    if loo:
+        weights.pop("draftkings", None)
+    avail = {b: p for b, p in sharp_over.items() if b in weights}
+    need = (1 if DK_ALLOW_SINGLE_ANCHOR else 2) if loo else MIN_SHARP_BOOKS
+    if len(avail) < need:
+        return None, ("dk_loo_insufficient_sharp" if loo else "insufficient_sharp")
+    if MAX_SHARP_DISAGREEMENT is not None and len(avail) >= 2:
+        if max(avail.values()) - min(avail.values()) > MAX_SHARP_DISAGREEMENT:
+            return None, "sharp_disagreement"
+    total_w = sum(weights[b] for b in avail)
+    norm = {b: weights[b] / total_w for b in avail}
+    p = sum(norm[b] * avail[b] for b in avail)
+    return p, norm
 
 
-def collect_quotes(sport: str, odds_data: Dict[str, Any], now: dt.datetime, stats: collections.Counter) -> Dict[Any, Any]:
-    """quotes[(player_norm, market, line)] = {'player': display, 'books': {book: {'over': price, 'under': price}}}"""
-    allowed_markets = C.SPORTS[sport]["markets"]
-    raw: Dict[Any, Dict[str, Any]] = {}
-    for bm in odds_data.get("bookmakers") or []:
-        bk = bm.get("key")
-        if bk not in C.FETCH_BOOKS:
+def ev_fraction(p: float, dec: float) -> float:
+    return p * dec - 1.0
+
+
+# =============================================================================
+# Kelly sizing
+# =============================================================================
+
+
+def floor2(x: float) -> float:
+    return math.floor(x * 100.0 + 1e-9) / 100.0
+
+
+def kelly_units(p: float, dec: float) -> float:
+    """Fractional-Kelly stake in units (1u = 1% of bankroll)."""
+    b = dec - 1.0
+    if b <= 0 or not (0.0 < p < 1.0):
+        return 0.0
+    f = (b * p - (1.0 - p)) / b
+    if f <= 0:
+        return 0.0
+    return f * KELLY_FRACTION * 100.0
+
+
+def size_stake(p: float, dec: float, existing_exposure_units: float) -> float:
+    """Units to stake after per-play and per-player/game caps. 0.0 means skip."""
+    units = min(kelly_units(p, dec), MAX_PER_PLAY_UNITS)
+    headroom = MAX_PER_PLAYER_GAME_UNITS - existing_exposure_units
+    units = floor2(max(0.0, min(units, headroom)))
+    if units < MIN_STAKE_UNITS - 1e-9:
+        return 0.0
+    return units
+
+
+# =============================================================================
+# Name / text normalization
+# =============================================================================
+
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+_CHAR_MAP = str.maketrans({
+    "\u0142": "l", "\u0141": "l", "\u00f8": "o", "\u00d8": "o", "\u0111": "d", "\u0110": "d",
+    "\u00df": "ss", "\u00e6": "ae", "\u00c6": "ae", "\u0153": "oe", "\u0152": "oe", "\u0131": "i",
+})
+
+
+def _ascii(s: str) -> str:
+    s = (s or "").translate(_CHAR_MAP)
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def norm_name(name: Any) -> str:
+    """'Jaren Jackson Jr.' -> 'jaren jackson'; 'P.J. Washington' -> 'pj washington'."""
+    s = _ascii(str(name or "")).lower()
+    s = re.sub(r"[.'\u2019`]", "", s)
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    toks = s.split()
+    while len(toks) > 1 and toks[-1] in NAME_SUFFIXES:
+        toks.pop()
+    return " ".join(toks)
+
+
+def norm_text(s: Any) -> str:
+    s = _ascii(str(s or "")).lower().replace("&", " and ")
+    s = re.sub(r"[.'\u2019`]", "", s)
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    return " ".join(s.split())
+
+
+# =============================================================================
+# HTTP (never raises)
+# =============================================================================
+
+
+class HttpResult:
+    __slots__ = ("status", "data", "headers", "text")
+
+    def __init__(self, status: int = 0, data: Any = None, headers: Optional[Dict[str, str]] = None, text: str = ""):
+        self.status = status
+        self.data = data
+        self.headers = headers or {}
+        self.text = text
+
+
+def _retry_after(headers: Dict[str, str], default: float) -> float:
+    try:
+        return float(headers.get("retry-after", default))
+    except (TypeError, ValueError):
+        return default
+
+
+def http_get(url: str, params: Optional[Dict[str, Any]] = None, headers: Optional[Dict[str, str]] = None,
+             timeout: int = 25, retries: int = 3, backoff: float = 2.0, label: str = "") -> HttpResult:
+    """GET with retries on network errors / 429 / 5xx. Returns HttpResult; status 0 = network failure."""
+    last = HttpResult()
+    for attempt in range(retries + 1):
+        try:
+            r = requests.get(url, params=params, headers=headers, timeout=timeout)
+        except requests.RequestException as e:
+            last = HttpResult(0, None, {}, type(e).__name__)
+            log(f"  network error ({type(e).__name__}) {label} [attempt {attempt + 1}]")
+            if attempt < retries:
+                time.sleep(backoff * (attempt + 1))
             continue
-        for mk in bm.get("markets") or []:
-            mkey = mk.get("key")
-            if mkey not in allowed_markets:
+        hdrs = {k.lower(): v for k, v in r.headers.items()}
+        data = None
+        try:
+            data = r.json()
+        except ValueError:
+            pass
+        last = HttpResult(r.status_code, data, hdrs, (r.text or "")[:500])
+        if r.status_code == 200:
+            return last
+        if r.status_code == 429 or r.status_code >= 500:
+            wait = min(_retry_after(hdrs, backoff * (attempt + 1)), 60.0)
+            log(f"  HTTP {r.status_code} {label}; retry in {wait:.0f}s [attempt {attempt + 1}]")
+            if attempt < retries:
+                time.sleep(wait)
                 continue
-            lu = C.parse_iso(mk.get("last_update") or bm.get("last_update"))
-            if C.MAX_ODDS_AGE_MIN and lu is not None and (now - lu) > dt.timedelta(minutes=C.MAX_ODDS_AGE_MIN):
-                stats["stale_book_market"] += 1
-                continue
-            for oc in mk.get("outcomes") or []:
-                side = str(oc.get("name") or "").strip().lower()
-                player = oc.get("description")
-                point, price = oc.get("point"), oc.get("price")
-                if side not in ("over", "under") or not player or point is None or price is None:
-                    stats["malformed_outcome"] += 1
-                    continue
-                try:
-                    line = float(point)
-                    price = float(price)
-                except (TypeError, ValueError):
-                    stats["malformed_outcome"] += 1
-                    continue
-                if not C.valid_american(price):
-                    stats["invalid_price"] += 1
-                    continue
-                k = (C.norm_name(player), mkey, line)
-                entry = raw.setdefault(k, {"player": str(player).strip(), "books": {}})
-                entry["books"].setdefault(bk, {}).setdefault(side, []).append(price)
-
-    quotes: Dict[Any, Any] = {}
-    for k, entry in raw.items():
-        books: Dict[str, Dict[str, float]] = {}
-        for bk, sides in entry["books"].items():
-            for side, prices in sides.items():
-                if len(set(prices)) == 1:
-                    books.setdefault(bk, {})[side] = prices[0]
-                else:
-                    stats["conflicting_duplicate_prices"] += 1   # ambiguous -> ignore that side
-        quotes[k] = {"player": entry["player"], "books": books}
-    return quotes
+            return last
+        return last
+    return last
 
 
-def evaluate_event(sport: str, event: Dict[str, Any], odds_data: Dict[str, Any], now: dt.datetime,
-                   stats: collections.Counter) -> List[Dict[str, Any]]:
-    commence = C.parse_iso(event.get("commence_time"))
-    if commence is None:
-        return []
-    matchup = f"{event.get('away_team', '?')} @ {event.get('home_team', '?')}"
-    game_date = C.ct_date_str(commence)
-    weights = C.SPORTS[sport]["weights"]
-    out: List[Dict[str, Any]] = []
-
-    for (_pn, mkey, line), q in collect_quotes(sport, odds_data, now, stats).items():
-        books = q["books"]
-
-        # 1) Power-devig every sharp book's two-way line individually
-        sharp_over: Dict[str, float] = {}
-        for b in weights:
-            sides = books.get(b)
-            if not sides or "over" not in sides or "under" not in sides:
-                continue
-            dv = C.power_devig(sides["over"], sides["under"])
-            if dv is None:
-                stats["bad_sharp_line"] += 1
-                continue
-            sharp_over[b] = dv[0]
-
-        # 2) Price every target book against its own (leave-one-out for DK) consensus
-        for tkey, tlabel in C.TARGET_BOOKS.items():
-            sides = books.get(tkey)
-            if not sides:
-                continue
-            p_over, info = C.fair_over_prob(sport, tkey, sharp_over)
-            if p_over is None:
-                stats[f"skip_{info}"] += 1
-                continue
-            for side in ("over", "under"):
-                price = sides.get(side)
-                if price is None:
-                    continue
-                p = p_over if side == "over" else 1.0 - p_over
-                dec = C.effective_decimal(tkey, price)   # after the book's taker fee (Novig); plain decimal otherwise
-                ev = C.ev_fraction(p, dec)
-                if ev < C.MIN_EV_PCT:
-                    stats["below_min_ev"] += 1
-                    continue
-                if ev > C.MAX_EV_PCT:
-                    stats["above_max_ev_filtered"] += 1
-                    continue
-                out.append({
-                    "sport": sport, "game_id": event.get("id", ""), "game_date": game_date, "matchup": matchup,
-                    "commence": commence, "player": q["player"], "market": mkey, "line": line,
-                    "side": side.capitalize(), "target_book": tlabel, "price": price, "p": p, "dec": dec,
-                    "ev": ev, "weights_used": info,
-                    "fee_adj": C.BOOK_FEE_COEFF.get(tkey, 0.0) > 0, "eff_odds": C.decimal_to_american(dec),
-                })
-    return out
+def odds_headers() -> Dict[str, str]:
+    return {"x-api-key": ODDS_API_KEY, "Accept": "application/json"}
 
 
-# -----------------------------------------------------------------------------
-# Rows + Discord
-# -----------------------------------------------------------------------------
+# =============================================================================
+# CSV log helpers
+# =============================================================================
 
 
-def to_row(c: Dict[str, Any], units: float, now: dt.datetime) -> Dict[str, str]:
-    fair_dec = 1.0 / c["p"]
-    fair_am = C.decimal_to_american(fair_dec)
-    return {
-        "timestamp_utc": C.iso_z(now),
-        "game_date": c["game_date"],
-        "sport": c["sport"],
-        "game_id": c["game_id"],
-        "matchup": c["matchup"],
-        "player": c["player"],
-        "market": c["market"],
-        "line": C.fmt_line(c["line"]),
-        "side": c["side"],
-        "target_book": c["target_book"],
-        "target_odds": str(int(round(c["price"]))),
-        "fair_prob": f"{c['p']:.4f}",
-        "fair_odds": "" if fair_am is None else str(fair_am),
-        "ev_pct": f"{c['ev'] * 100:.2f}",
-        "stake_units": f"{units:.2f}",
-        "stake_dollars": f"{units * C.UNIT_SIZE:.2f}",
-        "status": "PENDING",
-        "actual_stat": "",
-        "pnl_units": "",
-        "pnl_dollars": "",
-    }
+def fmt_line(x: Any) -> str:
+    try:
+        return f"{float(x):g}"
+    except (TypeError, ValueError):
+        return str(x).strip()
 
 
-def build_embed(c: Dict[str, Any], row: Dict[str, str], credits_left: Optional[int]) -> Dict[str, Any]:
-    cfg = C.SPORTS[c["sport"]]
-    mlabel = cfg["markets"].get(c["market"], c["market"])
-    ev_pct = c["ev"] * 100
-    color = 0x2ECC71 if ev_pct >= 8 else (0x3498DB if ev_pct >= 5 else 0xF1C40F)
-    w = c["weights_used"]
-    sharp_txt = " + ".join(f"{C.SHARP_LABELS[b]} {w[b] * 100:.0f}%" for b in w) if isinstance(w, dict) else "-"
-    footer = "Devig Machine 2.0"
-    if credits_left is not None:
-        footer += f" | API credits left: {credits_left}"
-    start_ts = int(c["commence"].timestamp())
-    return {
-        "title": C.trim(f"{cfg['emoji']} {c['player']} - {c['side']} {C.fmt_line(c['line'])} {mlabel}", 250),
-        "color": color,
-        "fields": [
-            {"name": "Book", "value": f"**{c['target_book']}** {C.fmt_odds(c['target_book'], row['target_odds'])}", "inline": True},
-            {"name": "Stake", "value": f"**{row['stake_units']}u** (${row['stake_dollars']})", "inline": True},
-            {"name": "EV", "value": f"**+{row['ev_pct']}%**" + (f" after fee ({C.fmt_american(c['eff_odds'])})" if c.get("fee_adj") else ""), "inline": True},
-            {"name": "Fair", "value": f"{c['p'] * 100:.1f}% ({C.fmt_american(row['fair_odds'])})", "inline": True},
-            {"name": "Consensus", "value": C.trim(sharp_txt, 1000), "inline": True},
-            {"name": "Game", "value": C.trim(f"{c['matchup']}\n<t:{start_ts}:f>", 1000), "inline": False},
-        ],
-        "footer": {"text": C.trim(footer, 200)},
-        "timestamp": C.iso_z(C.utc_now()),
-    }
-
-
-# -----------------------------------------------------------------------------
-# Live feed (what is playable RIGHT NOW - read by the website)
-# -----------------------------------------------------------------------------
-
-
-def live_key(p: Dict[str, Any]) -> Any:
+def play_key(row: Dict[str, Any]) -> Tuple[str, str, str, str, str, str]:
     return (
-        str(p.get("game_id", "")).strip(),
-        C.norm_name(p.get("player", "")),
-        str(p.get("market", "")).strip(),
-        C.fmt_line(p.get("line", "")),
-        str(p.get("side", "")).strip().lower(),
-        str(p.get("book", "")).strip().lower(),
+        str(row.get("game_id", "")).strip(),
+        norm_name(row.get("player", "")),
+        str(row.get("market", "")).strip(),
+        fmt_line(row.get("line", "")),
+        str(row.get("side", "")).strip().lower(),
+        str(row.get("target_book", "")).strip().lower(),
     )
 
 
-def _to_int(x: Any) -> Optional[int]:
-    try:
-        return int(round(float(x)))
-    except (TypeError, ValueError):
-        return None
-
-
-def live_entry(c: Dict[str, Any], row: Dict[str, str], now: dt.datetime, is_new: bool) -> Dict[str, Any]:
-    """One live play: CURRENT odds/EV from this scan, plus the stake and first-alert info from the log."""
-    cfg = C.SPORTS[c["sport"]]
-    try:
-        ev_logged = float(row.get("ev_pct") or 0)
-        units = float(row.get("stake_units") or 0)
-        dollars = float(row.get("stake_dollars") or units * C.UNIT_SIZE)
-    except ValueError:
-        ev_logged, units, dollars = 0.0, 0.0, 0.0
-    return {
-        "sport": c["sport"],
-        "game_id": c["game_id"],
-        "game_date": c["game_date"],
-        "matchup": c["matchup"],
-        "commence_utc": C.iso_z(c["commence"]),
-        "player": c["player"],
-        "market": c["market"],
-        "market_label": cfg["markets"].get(c["market"], c["market"]),
-        "line": c["line"],
-        "side": c["side"],
-        "book": c["target_book"],
-        "odds_now": _to_int(c["price"]),
-        "ev_pct_now": round(c["ev"] * 100.0, 2),
-        "fair_prob_now": round(c["p"], 4),
-        "odds_logged": _to_int(row.get("target_odds")),
-        "ev_pct_logged": ev_logged,
-        "stake_units": units,
-        "stake_dollars": dollars,
-        "first_seen_utc": row.get("timestamp_utc", ""),
-        "last_confirmed_utc": C.iso_z(now),
-        "is_new": is_new,
-        "stale": False,
-    }
-
-
-def load_prev_live() -> List[Dict[str, Any]]:
-    try:
-        doc = C.read_json(C.LIVE_PATH)
-        plays = doc.get("plays") if isinstance(doc, dict) else None
-        return [p for p in plays if isinstance(p, dict)] if isinstance(plays, list) else []
-    except (OSError, ValueError):
+def read_log(path: str = LOG_PATH) -> List[Dict[str, str]]:
+    if not os.path.exists(path):
         return []
+    rows: List[Dict[str, str]] = []
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            rows.append({c: (r.get(c) or "") for c in LOG_COLUMNS})
+    return rows
 
 
-def carry_forward(prev: List[Dict[str, Any]], fresh_keys: set, now: dt.datetime, confirmed: set,
-                  upcoming_ids: set, sport_ok: Dict[str, bool]) -> Any:
-    """
-    Decide which plays from the previous live feed that were NOT re-confirmed this scan stay on the page.
-    - Game was read this run and the play is gone  -> DROP (no longer +EV / line moved / book pulled it).
-    - Game started or is within MIN_MINUTES_BEFORE_START -> DROP (not playable).
-    - Game could not be read (API error, credit cap, events list failed) -> KEEP, flagged stale,
-      for at most STALE_CARRY_MAX_MIN after it was last confirmed.
-    Returns (carried_plays, dropped_count).
-    """
-    carried: List[Dict[str, Any]] = []
-    dropped = 0
-    for p in prev:
-        if live_key(p) in fresh_keys:
-            continue
-        start = C.parse_iso(p.get("commence_utc"))
-        seen = C.parse_iso(p.get("last_confirmed_utc"))
-        keep = (
-            start is not None and seen is not None
-            and (start - now).total_seconds() / 60.0 >= C.MIN_MINUTES_BEFORE_START
-            and p.get("game_id") not in confirmed
-            and (not sport_ok.get(str(p.get("sport")), False) or p.get("game_id") in upcoming_ids)
-            and (now - seen).total_seconds() / 60.0 <= C.STALE_CARRY_MAX_MIN
-        )
-        if keep:
-            carried.append({**p, "stale": True, "is_new": False})
-        else:
-            dropped += 1
-    return carried, dropped
-
-
-# -----------------------------------------------------------------------------
-# Main
-# -----------------------------------------------------------------------------
-
-
-def main() -> int:
-    if not C.ODDS_API_KEY:
-        print("::error::ODDS_API_KEY secret is not set")
-        return 1
-
-    dry_run = C.env_flag("DRY_RUN")
-    force = C.env_flag("FORCE_RUN")
-    now = C.utc_now()
-    ct_hour = now.astimezone(C.CT).hour
-    if not force and not (C.SCAN_START_HOUR_CT <= ct_hour < C.SCAN_END_HOUR_CT):
-        C.log(f"Outside scan window ({C.SCAN_START_HOUR_CT}:00-{C.SCAN_END_HOUR_CT}:00 CT, now {ct_hour}:xx CT). "
-              f"Set FORCE_RUN=true to override. Exiting without spending credits.")
-        return 0
-
-    wanted = [s.strip().upper() for s in (os.getenv("SCAN_SPORTS") or "NBA,NHL").split(",") if s.strip()]
-    sports = [s for s in wanted if s in C.SPORTS] or list(C.SPORTS)
-
+def write_log(rows: List[Dict[str, Any]], path: str = LOG_PATH) -> None:
+    """Atomic full rewrite (temp file + os.replace)."""
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(prefix=".plays_", suffix=".tmp", dir=directory)
     try:
-        log_rows = C.read_log()
-    except Exception as e:  # corrupt log: stop rather than risk overwriting it
-        print(f"::error::Could not read {C.LOG_PATH}: {e}")
-        return 1
-
-    logged: Dict[Any, Dict[str, str]] = {C.play_key(r): r for r in log_rows}   # first-sighting rows (never rewritten here)
-    exposure = C.exposure_map(log_rows)
-    prev_live = load_prev_live()
-    budget = Budget()
-    stats: collections.Counter = collections.Counter()
-    candidates: List[Dict[str, Any]] = []
-    sport_ok: Dict[str, bool] = {s: False for s in C.SPORTS}   # events list read successfully this run
-    upcoming_ids: set = set()                                   # games we meant to read this run
-    confirmed: set = set()                                      # games whose odds were read + evaluated this run
-
-    C.log(f"Scan start | sports={sports} dry_run={dry_run} existing_plays={len(log_rows)} prev_live={len(prev_live)}")
-    stop_all = False
-    for sport in sports:
-        if stop_all:
-            break
-        try:
-            events = fetch_events(sport, budget)
-        except ApiFatal as e:
-            print(f"::error::{e}")
-            break
-        if events is None:
-            continue
-        sport_ok[sport] = True
-        upcoming = []
-        for ev in events:
-            ct = C.parse_iso(ev.get("commence_time"))
-            if ct is None or not ev.get("id"):
-                continue
-            mins = (ct - now).total_seconds() / 60.0
-            if mins < C.MIN_MINUTES_BEFORE_START or mins > C.SCAN_LOOKAHEAD_HOURS * 60:
-                continue
-            upcoming.append(ev)
-        C.log(f"{sport}: {len(events)} events listed, {len(upcoming)} in the next {C.SCAN_LOOKAHEAD_HOURS}h")
-        upcoming_ids.update(str(ev["id"]) for ev in upcoming)
-
-        for ev in upcoming:
-            eid = str(ev["id"])
-            try:
-                odds = fetch_event_odds(sport, eid, budget)
-            except ApiFatal as e:
-                print(f"::error::{e}")
-                stop_all = True
-                break
-            except BudgetStop as e:
-                C.log(f"Stopping API calls: {e}")
-                stop_all = True
-                break
-            except FetchError as e:
-                stats["fetch_failed"] += 1
-                C.log(f"  {e} - plays for this game stay unconfirmed")
-                continue
-            except Exception as e:
-                stats["fetch_failed"] += 1
-                C.log(f"  {sport} {eid[:8]}: fetch error {type(e).__name__}: {e}")
-                continue
-            if not odds:
-                stats["events_without_props"] += 1
-                confirmed.add(eid)          # API confirmed there are no props -> nothing playable
-                continue
-            try:
-                found = evaluate_event(sport, ev, odds, now, stats)
-            except Exception as e:
-                C.log(f"  {sport} {eid[:8]}: evaluate error {type(e).__name__}: {e}")
-                traceback.print_exc()
-                continue
-            confirmed.add(eid)
-            stats["events_scanned"] += 1
-            candidates.extend(found)
-
-    # ---- Size + dedupe new plays (best EV gets first claim on player/game exposure) ----
-    # Every candidate here is +EV RIGHT NOW. Already-logged ones are NOT re-logged or re-alerted,
-    # but they stay on the live feed with their current odds/EV for as long as they qualify.
-    candidates.sort(key=lambda c: c["ev"], reverse=True)
-    new_rows: List[Dict[str, str]] = []
-    new_cands: List[Dict[str, Any]] = []
-    live_now: List[Dict[str, Any]] = []
-    for c in candidates:
-        key = C.play_key(c)
-        if key in logged:
-            stats["rescan_still_live"] += 1
-            live_now.append(live_entry(c, logged[key], now, is_new=False))
-            continue
-        ek = (str(c["game_id"]), C.norm_name(c["player"]))
-        units = C.size_stake(c["p"], c["dec"], exposure.get(ek, 0.0))
-        if units <= 0:
-            stats["below_min_stake_or_capped"] += 1
-            continue
-        row = to_row(c, units, now)
-        logged[key] = row
-        exposure[ek] = exposure.get(ek, 0.0) + units
-        new_rows.append(row)
-        new_cands.append(c)
-        live_now.append(live_entry(c, row, now, is_new=True))
-
-    fresh_keys = {live_key(p) for p in live_now}
-    carried, dropped = carry_forward(prev_live, fresh_keys, now, confirmed, upcoming_ids, sport_ok)
-
-    C.log("---- scan summary ----")
-    for k in sorted(stats):
-        C.log(f"  {k}: {stats[k]}")
-    C.log(f"  credits spent this run: {budget.spent} | remaining: {budget.remaining}")
-    C.log(f"  NEW +EV PLAYS: {len(new_rows)}")
-    C.log(f"  LIVE FEED: {len(live_now) + len(carried)} plays "
-          f"({len(live_now) - len(new_rows)} rescanned, {len(new_rows)} new, {len(carried)} unconfirmed/carried) "
-          f"| dropped off: {dropped}")
-
-    for c, r in zip(new_cands, new_rows):
-        C.log(f"  {c['sport']} | {r['player']} {r['side']} {r['line']} {c['market']} @ {r['target_book']} "
-              f"{C.fmt_odds(r['target_book'], r['target_odds'])} | fair {r['fair_prob']} | EV {r['ev_pct']}% | "
-              f"{r['stake_units']}u (${r['stake_dollars']})")
-
-    if dry_run:
-        C.log("DRY_RUN=true -> not writing CSV / live feed, not sending Discord.")
-        return 0
-
-    # 1) CSV first: it is the source of truth for stakes and grading.
-    if new_rows:
-        try:
-            C.append_rows(new_rows)
-            C.log(f"Appended {len(new_rows)} rows to {C.LOG_PATH}")
-        except Exception as e:
-            print(f"::error::Failed to write {C.LOG_PATH}: {e}")
-            return 1
-
-    # 2) Live feed (the website's Open plays). If nothing could be read this run, leave the old file
-    #    untouched so its scan_utc keeps aging and the page can warn that the data is stale.
-    if any(sport_ok.values()):
-        plays_out = sorted(live_now + carried, key=lambda p: p["ev_pct_now"], reverse=True)
-        doc = {
-            "version": 1,
-            "scan_utc": C.iso_z(now),
-            "credits_remaining": budget.remaining,
-            "plays": plays_out,
-        }
-        try:
-            C.write_json(doc, C.LIVE_PATH)
-            C.log(f"Wrote {C.LIVE_PATH} ({len(plays_out)} plays)")
-        except Exception as e:
-            C.log(f"WARNING: could not write {C.LIVE_PATH}: {type(e).__name__}: {e}")
-    else:
-        C.log(f"No sport could be scanned this run; leaving {C.LIVE_PATH} untouched.")
-
-    # 3) Discord: new plays only (rescans never re-alert).
-    if new_rows:
-        embeds = [build_embed(c, r, budget.remaining) for c, r in zip(new_cands, new_rows)]
-        total_u = sum(float(r["stake_units"]) for r in new_rows)
-        C.post_discord(embeds, content=f"**{len(new_rows)} new +EV prop(s)** | {total_u:.2f}u total (${total_u * C.UNIT_SIZE:.2f})")
-    return 0
-
-
-if __name__ == "__main__":
-    try:
-        sys.exit(main())
+        with os.fdopen(fd, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=LOG_COLUMNS, extrasaction="ignore", lineterminator="\n")
+            w.writeheader()
+            for r in rows:
+                w.writerow({c: r.get(c, "") for c in LOG_COLUMNS})
+        os.replace(tmp, path)
     except Exception:
-        traceback.print_exc()
-        sys.exit(1)
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def append_rows(new_rows: List[Dict[str, Any]], path: str = LOG_PATH) -> None:
+    write_log(read_log(path) + list(new_rows), path)
+
+
+def read_json(path: str) -> Any:
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write_json(obj: Any, path: str) -> None:
+    """Atomic JSON write (temp file + os.replace)."""
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(prefix=".live_", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def exposure_map(rows: List[Dict[str, str]]) -> Dict[Tuple[str, str], float]:
+    """Units already staked per (game_id, player) across the whole log (VOID excluded)."""
+    out: Dict[Tuple[str, str], float] = {}
+    for r in rows:
+        if (r.get("status") or "").strip().upper() == "VOID":
+            continue
+        try:
+            u = float(r.get("stake_units") or 0)
+        except ValueError:
+            continue
+        k = (str(r.get("game_id", "")).strip(), norm_name(r.get("player", "")))
+        out[k] = out.get(k, 0.0) + u
+    return out
+
+
+# =============================================================================
+# Discord
+# =============================================================================
+
+
+def trim(s: Any, n: int) -> str:
+    s = str(s)
+    return s if len(s) <= n else s[: n - 1] + "\u2026"
+
+
+def _discord_send(payload: Dict[str, Any]) -> bool:
+    for attempt in range(4):
+        try:
+            r = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=15)
+        except requests.RequestException as e:
+            log(f"  discord network error ({type(e).__name__})")
+            time.sleep(2 * (attempt + 1))
+            continue
+        if r.status_code in (200, 204):
+            return True
+        if r.status_code == 429:
+            wait = 2.0
+            try:
+                wait = float(r.json().get("retry_after", 2.0))
+            except (ValueError, AttributeError):
+                pass
+            log(f"  discord rate limited; waiting {wait:.1f}s")
+            time.sleep(min(wait + 0.25, 30.0))
+            continue
+        if r.status_code >= 500:
+            time.sleep(2 * (attempt + 1))
+            continue
+        log(f"  discord error {r.status_code}: {(r.text or '')[:200]}")
+        return False
+    return False
+
+
+def post_discord(embeds: List[Dict[str, Any]], content: str = "") -> bool:
+    """Send embeds (10 per message). Never raises. Returns True if everything was delivered."""
+    if not DISCORD_WEBHOOK_URL:
+        log("DISCORD_WEBHOOK_URL not set; skipping Discord.")
+        return False
+    if not embeds:
+        return _discord_send({"content": trim(content, 1900)}) if content else True
+    ok_all = True
+    for i in range(0, len(embeds), 10):
+        payload: Dict[str, Any] = {"embeds": embeds[i:i + 10]}
+        if content and i == 0:
+            payload["content"] = trim(content, 1900)
+        ok_all = _discord_send(payload) and ok_all
+        time.sleep(1.0)
+    return ok_all
