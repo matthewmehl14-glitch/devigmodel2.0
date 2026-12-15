@@ -137,3 +137,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-15T19:00:23Z,2026-12-15,NHL,e3dbd05d08eea9108e6d86a0fc7a3846,New York Islanders @ Utah Mammoth,Mathew Barzal,player_shots_on_goal,2.5,Over,Novig,182,0.3677,172,3.69,0.50,7.50,PENDING,,,
 2026-12-15T19:00:23Z,2026-12-15,NHL,9374d22f89ae34b8218d8c85399c96bf,Tampa Bay Lightning @ Pittsburgh Penguins,Bryan Rust,player_shots_on_goal,1.5,Over,Novig,-144,0.6110,-157,3.53,1.26,18.90,PENDING,,,
 2026-12-15T19:00:23Z,2026-12-15,NBA,e57194a2289b9f9bbc6466242a468a0b,San Antonio Spurs @ Cleveland Cavaliers,Tobias Harris,player_points,8.5,Under,Novig,-111,0.5436,-119,3.33,0.92,13.80,PENDING,,,
+2026-12-15T20:00:38Z,2026-12-15,NHL,604c77befce2ad3d059baeb4e53a3f6a,Carolina Hurricanes @ Columbus Blue Jackets,Jackson Blake,player_points,0.5,Under,Novig,167,0.3909,156,4.38,0.65,9.75,PENDING,,,
+2026-12-15T20:00:38Z,2026-12-15,NBA,e57194a2289b9f9bbc6466242a468a0b,San Antonio Spurs @ Cleveland Cavaliers,Dylan Harper,player_points,18.5,Over,Novig,115,0.4815,108,3.52,0.76,11.40,PENDING,,,
+2026-12-15T20:00:38Z,2026-12-15,NHL,30aea35d6ace20c82f0fea822bb8f3c6,Florida Panthers @ Boston Bruins,Morgan Geekie,player_shots_on_goal,2.5,Under,BetMGM,-150,0.6189,-162,3.15,1.18,17.70,PENDING,,,
+2026-12-15T20:00:38Z,2026-12-15,NHL,6a4e48c120817203a59cedb74fbf37ff,Los Angeles Kings @ Detroit Red Wings,Emmitt Finnie,player_shots_on_goal,1.5,Under,BetMGM,120,0.4687,113,3.11,0.64,9.60,PENDING,,,
+2026-12-15T20:00:38Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Ja Morant,player_rebounds,3.5,Over,Novig,153,0.4073,146,3.05,0.49,7.35,PENDING,,,
