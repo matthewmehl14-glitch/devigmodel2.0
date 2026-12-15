@@ -85,6 +85,7 @@ footer{text-align:center}
 
   <section class="card">
     <h2>Open plays <span class="mu" id="oc"></span></h2>
+    <div class="seg" id="sd" style="margin-bottom:12px"><button data-s="all" class="on">All</button><button data-s="over">Overs</button><button data-s="under">Unders</button></div>
     <div class="grid" id="open"></div>
   </section>
 
@@ -112,7 +113,8 @@ const nd=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short'
 const U=x=>(x>0?'+':'')+x.toFixed(2)+'u',D=x=>(x<0?'-':'+')+'$'+Math.abs(x*UNIT).toLocaleString('en-US',{maximumFractionDigits:0}),cls=x=>x>0?'pos':x<0?'neg':'';
 const rec=s=>s.w+'-'+s.l+(s.p?'-'+s.p:'');
 
-let plays=[],sport='All',range=0,bTab='book',evScale=1;
+let plays=[],sport='All',range=0,bTab='book',sideF='all',evScale=1;
+const sd=p=>/\bover\b|^o$/i.test(p.side)?'over':/\bunder\b|^u$/i.test(p.side)?'under':'';
 
 /* ---- CSV ---- */
 function parseCSV(t){t=t.replace(/^\uFEFF/,'');const r=[];let row=[],f='',q=false;
@@ -133,13 +135,13 @@ market:['market','stat','prop','markettype','statcategory'],
 side:['side','pick','selection','bet','direction','overunder'],
 line:['line','point','threshold'],
 book:['book','sportsbook','bookmaker','bookname','targetbook'],
-odds:['odds','price','americanodds','bookodds'],
+odds:['odds','price','americanodds','bookodds','oddsamerican','priceamerican','bookprice','betodds','offeredodds','targetodds','targetprice','playodds'],
 ev:['ev','evpct','evpercent','edge','edgepct'],
 units:['units','stakeunits','stakeu','unitsstaked','stake','risk','kellyunits'],
 dollars:['stakedollars','dollars','stakeusd','wager','stakeamount'],
 result:['result','status','outcome','grade','wl','winloss'],
 pu:['profitunits','unitswon','pnlunits','netunits','profitu','unitsprofit','unitspl','plunits'],
-pd:['profitdollars','profit','pnl','pl','net','netprofit','profitusd']};
+pd:['pnldollars','profitdollars','profit','pnl','pl','net','netprofit','profitusd']};
 
 const num=v=>{const n=parseFloat(String(v).replace(/[$,%+u]/gi,''));return isNaN(n)?null:n};
 const dec=o=>{o=String(o).replace(/[^\d.+-]/g,'');const n=parseFloat(o);if(isNaN(n))return null;if(o.includes('.')&&Math.abs(n)<20)return n;return n>0?1+n/100:1+100/-n};
@@ -148,10 +150,11 @@ if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
 if(/^\d{4}-\d{2}-\d{2}[T ]/.test(v)&&!/(Z|[+-]\d{2}:?\d{2})$/.test(v))return v.slice(0,10);
 const d=new Date(v);return isNaN(d)?'':fD.format(d)};
 const res=v=>{v=String(v||'').trim().toLowerCase();
-if(/^(w|win|won|hit|cash|cashed|1|true)$/.test(v))return'W';
-if(/^(l|loss|lost|lose|miss|missed|0|false)$/.test(v))return'L';
-if(/^(p|push|tie|void|voided|dnp|cancel|canceled|cancelled|refund|refunded)$/.test(v))return'P';
+if(/^(w$|win|won|hit|cash|1$|true$)/.test(v))return'W';
+if(/^(l$|los|miss|0$|false$)/.test(v))return'L';
+if(/^(p$|push|tie|void|dnp|cancel|refund|no[ _-]?(action|data|bet))/.test(v))return'P';
 return''};
+const fo=o=>{o=String(o??'').trim();return/^\d+$/.test(o)?'+'+o:o};
 
 function build(rows){
 const h=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')),ix={};
@@ -162,7 +165,7 @@ const p={date:day(g('date')),sport:g('sport').toUpperCase(),player:g('player'),m
 let u=num(g('units'));if(u==null){const d=num(g('dollars'));u=d==null?1:d/UNIT}
 p.u=Math.abs(u);p.res=res(g('result'));
 let pu=num(g('pu'));if(pu==null){const d=num(g('pd'));if(d!=null)pu=d/UNIT}
-if(!p.res&&pu)p.res=pu>0?'W':'L';
+if(!p.res&&pu!=null)p.res=pu>0?'W':pu<0?'L':'P';
 if(p.res&&pu==null){const d=dec(p.odds);pu=p.res=='W'?(d?p.u*(d-1):0):p.res=='L'?-p.u:0}
 p.pu=p.res?pu:null;return p}).filter(p=>p.player||p.market);
 evScale=out.every(p=>p.ev==null||Math.abs(p.ev)<1)?100:1;return out}
@@ -193,8 +196,10 @@ chart(g);
 
 /* open plays */
 const open=a.filter(p=>!p.res&&(!p.date||p.date>=t)).sort((x,y)=>(y.ev||0)-(x.ev||0)),stale=a.filter(p=>!p.res&&p.date&&p.date<t).length;
-$('#oc').textContent=open.length+' today'+(stale?' · '+stale+' waiting on the grader':'');
-$('#open').innerHTML=open.length?open.map(p=>`<div class="oc"><div class="top"><b>${E(p.player)}</b><span class="chip">${E(p.book)}</span></div><div>${desc(p)}</div><div class="top"><small>${E(p.odds)} · ${p.u.toFixed(2)}u ($${(p.u*UNIT).toFixed(2)})</small><small class="pos">${p.ev!=null?(p.ev>=0?'+':'')+(p.ev*evScale).toFixed(1)+'% EV':''}</small></div></div>`).join(''):'<p class="mu">No open plays right now. New scanner plays show up here on their own.</p>';
+const shown=sideF=='all'?open:open.filter(p=>sd(p)==sideF);
+$('#oc').textContent=(sideF=='all'?open.length:shown.length+' of '+open.length)+' today'+(stale?' · '+stale+' waiting on the grader':'');
+[...$('#sd').children].forEach(b=>b.classList.toggle('on',b.dataset.s==sideF));
+$('#open').innerHTML=shown.length?shown.map(p=>`<div class="oc"><div class="top"><b>${E(p.player)}</b><span class="chip">${E(p.book)}</span></div><div>${desc(p)}</div><div class="top"><small>${(p.odds?E(fo(p.odds))+' · ':'')+p.u.toFixed(2)}u ($${(p.u*UNIT).toFixed(2)})</small><small class="pos">${p.ev!=null?(p.ev>=0?'+':'')+(p.ev*evScale).toFixed(1)+'% EV':''}</small></div></div>`).join(''):'<p class="mu">'+(open.length?'No open '+sideF+'s right now.':'No open plays right now. New scanner plays show up here on their own.')+'</p>';
 
 /* last 30 days */
 const g30=g.filter(p=>p.date>=c30);
@@ -206,7 +211,7 @@ $('#bars').innerHTML=`<svg width="${W}" height="${H}"><line x1="0" x2="${W}" y1=
 return`<rect x="${i*bw+2}" y="${up?H/2-h:H/2}" width="${bw-4}" height="${h}" rx="3" fill="${up?'#5ee7ff':'#ff7a95'}"><title>${nd(x.d)}: ${U(x.s.net)} (${rec(x.s)})</title></rect>`}).join('')+'</svg>';
 const bd={};g30.forEach(p=>(bd[p.date]=bd[p.date]||[]).push(p));
 $('#days').innerHTML=Object.keys(bd).sort().reverse().map(d=>{const s=sum(bd[d]);
-return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nbsp;<b class="${cls(s.net)}">${U(s.net)}</b></span></summary>${bd[d].map(p=>`<div class="pl"><div><b>${E(p.player)}</b><small>${desc(p)} · ${E(p.book)} ${E(p.odds)}</small></div><div class="r"><span class="chip ${p.res}">${p.res}</span><small class="${cls(p.pu)}">${U(p.pu)}</small></div></div>`).join('')}</details>`}).join('')||'<p class="mu">No graded plays in the last 30 days yet.</p>';
+return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nbsp;<b class="${cls(s.net)}">${U(s.net)}</b></span></summary>${bd[d].map(p=>`<div class="pl"><div><b>${E(p.player)}</b><small>${desc(p)} · ${E(p.book)} ${E(fo(p.odds))}</small></div><div class="r"><span class="chip ${p.res}">${p.res}</span><small class="${cls(p.pu)}">${U(p.pu)}</small></div></div>`).join('')}</details>`}).join('')||'<p class="mu">No graded plays in the last 30 days yet.</p>';
 
 /* breakdown */
 const kf=p=>p[bTab]||'-',grp={};g.forEach(p=>(grp[kf(p)]=grp[kf(p)]||[]).push(p));
@@ -225,7 +230,7 @@ if(pts.length<2){el.innerHTML='<p class="mu" style="padding:60px 0;text-align:ce
 const n=pts.length,ys=pts.map(p=>p.y),lo=Math.min(0,...ys),hi=Math.max(0,...ys),pad=(hi-lo||1)*.14;
 const X=i=>m.l+i*(W-m.l-m.r)/(n-1),Y=v=>m.t+(hi+pad-v)*(H-m.t-m.b)/(hi-lo+2*pad);
 const dg=hi-lo>=10?0:1;
-let grid='';for(let j=0;j<4;j++){const v=lo-pad+(hi-lo+2*pad)*j/3;grid+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#16264a"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="#7f93b8" font-size="11">${v.toFixed(dg)}</text>`}
+let grid='';for(let j=0;j<4;j++){const v=lo-pad+(hi-lo+2*pad)*j/3;grid+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#16264a"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="#7f93b8" font-size="11">${(Math.abs(v)<.005?0:v).toFixed(dg)}</text>`}
 const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join('');
 const lx=ks.length?`<text x="${m.l}" y="${H-6}" fill="#7f93b8" font-size="11">${nd(ks[0])}</text><text x="${W-m.r}" y="${H-6}" text-anchor="end" fill="#7f93b8" font-size="11">${nd(ks[ks.length-1])}</text>`:'';
 el.innerHTML=`<svg width="${W}" height="${H}"><defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5aa9ff" stop-opacity=".32"/><stop offset="1" stop-color="#5aa9ff" stop-opacity="0"/></linearGradient><filter id="gl" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>${grid}<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3b6cc4" stroke-dasharray="4 4"/><path d="${line}L${X(n-1)} ${H-m.b}L${X(0)} ${H-m.b}Z" fill="url(#ag)"/><path d="${line}" fill="none" stroke="#5aa9ff" stroke-width="6" opacity=".6" filter="url(#gl)"/><path d="${line}" fill="none" stroke="#9fd8ff" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(n-1)}" cy="${Y(c)}" r="4.5" fill="#fff" stroke="#5aa9ff" stroke-width="2"/>${lx}<g id="hv" style="display:none"><line y1="${m.t}" y2="${H-m.b}" stroke="#5aa9ff" stroke-opacity=".5"/><circle r="5" fill="#050914" stroke="#9fd8ff" stroke-width="2"/></g></svg><div class="tip" id="tip"></div>`;
@@ -242,6 +247,7 @@ svg.onpointerleave=()=>{hv.style.display='none';tip.style.display='none'};
 /* ---- events ---- */
 $('#sports').onclick=e=>{if(e.target.tagName=='BUTTON'){sport=e.target.textContent;render()}};
 $('#ranges').onclick=e=>{const r=e.target.dataset.r;if(r==null)return;range=+r;[...$('#ranges').children].forEach(b=>b.classList.toggle('on',b==e.target));render()};
+$('#sd').onclick=e=>{const s=e.target.dataset.s;if(!s)return;sideF=s;render()};
 $('#bt').onclick=e=>{const t=e.target.dataset.t;if(!t)return;bTab=t;[...$('#bt').children].forEach(b=>b.classList.toggle('on',b==e.target));render()};
 addEventListener('resize',()=>{if(plays.length)render()});
 
