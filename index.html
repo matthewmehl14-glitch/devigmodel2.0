@@ -103,7 +103,7 @@ footer{text-align:center}
     <div id="bk"></div>
   </section>
 
-  <footer><small>1u = $15 · times in CT · refreshes every minute</small></footer>
+  <footer><small>1u = $15 · times in CT · Novig EV is after its pre-game taker fee · refreshes every minute</small></footer>
 </div>
 
 <script>
@@ -160,6 +160,9 @@ if(/^(l$|los|miss|0$|false$)/.test(v))return'L';
 if(/^(p$|push|tie|void|dnp|cancel|refund|no[ _-]?(action|data|bet))/.test(v))return'P';
 return''};
 const fo=o=>{o=String(o??'').trim();return/^\d+$/.test(o)?'+'+o:o};
+/* Novig quotes percentages now: show "+163 (38%)" for Novig, plain American for every other book */
+const pc=o=>{o=parseFloat(String(o).replace(/[^\d.+-]/g,''));if(isNaN(o)||Math.abs(o)<100)return'';const p=(o>0?100/(o+100):-o/(-o+100))*100,r=Math.round(p);return Math.abs(p-r)<.06?r+'%':p.toFixed(1)+'%'};
+const od=(o,b)=>{const s=fo(o),q=/novig/i.test(b||'')?pc(o):'';return q?s+' ('+q+')':s};
 
 function build(rows){
 const h=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')),ix={};
@@ -207,12 +210,12 @@ if(live){
 const sc=Date.parse(live.scan_utc),age=isNaN(sc)?null:Math.max(0,Math.round((nowMs-sc)/6e4));
 if(age!=null&&age>LIVE_STALE_MIN)lw='Last scan was '+ago(age)+' ago ('+tm(live.scan_utc)+' CT), so these odds may have moved.';
 open=live.plays.filter(p=>(sport=='All'||p.sport==sport)&&Date.parse(p.commence_utc)>nowMs).sort((x,y)=>y.ev_pct_now-x.ev_pct_now).map(p=>({
-player:p.player,book:p.book,side:p.side,line:p.line,market:p.market_label||p.market,odds:fo(p.odds_now),u:+p.stake_units||0,ev:p.ev_pct_now,
-ft:p.stale?'Unconfirmed · last checked '+tm(p.last_confirmed_utc):(p.odds_logged!=null&&p.odds_logged!==p.odds_now?'Alerted at '+fo(p.odds_logged)+' · ':'')+'Checked '+tm(p.last_confirmed_utc),
+player:p.player,book:p.book,side:p.side,line:p.line,market:p.market_label||p.market,odds:od(p.odds_now,p.book),u:+p.stake_units||0,ev:p.ev_pct_now,
+ft:p.stale?'Unconfirmed · last checked '+tm(p.last_confirmed_utc):(p.odds_logged!=null&&p.odds_logged!==p.odds_now?'Alerted at '+od(p.odds_logged,p.book)+' · ':'')+'Checked '+tm(p.last_confirmed_utc),
 dim:!!p.stale}));
 }else{
 open=a.filter(p=>!p.res&&(!p.date||p.date>=t)).sort((x,y)=>(y.ev||0)-(x.ev||0)).map(p=>({
-player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:fo(p.odds),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:'',dim:false}));
+player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:od(p.odds,p.book),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:'',dim:false}));
 }
 const shown=sideF=='all'?open:open.filter(p=>sd(p)==sideF);
 $('#oc').textContent=(sideF=='all'?open.length:shown.length+' of '+open.length)+(live?' live now · scan '+tm(live.scan_utc)+' CT':' today')+(stale?' · '+stale+' waiting on the grader':'');
@@ -230,7 +233,7 @@ $('#bars').innerHTML=`<svg width="${W}" height="${H}"><line x1="0" x2="${W}" y1=
 return`<rect x="${i*bw+2}" y="${up?H/2-h:H/2}" width="${bw-4}" height="${h}" rx="3" fill="${up?'#5ee7ff':'#ff7a95'}"><title>${nd(x.d)}: ${U(x.s.net)} (${rec(x.s)})</title></rect>`}).join('')+'</svg>';
 const bd={};g30.forEach(p=>(bd[p.date]=bd[p.date]||[]).push(p));
 $('#days').innerHTML=Object.keys(bd).sort().reverse().map(d=>{const s=sum(bd[d]);
-return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nbsp;<b class="${cls(s.net)}">${U(s.net)}</b></span></summary>${bd[d].map(p=>`<div class="pl"><div><b>${E(p.player)}</b><small>${desc(p)} · ${E(p.book)} ${E(fo(p.odds))}</small></div><div class="r"><span class="chip ${p.res}">${p.res}</span><small class="${cls(p.pu)}">${U(p.pu)}</small></div></div>`).join('')}</details>`}).join('')||'<p class="mu">No graded plays in the last 30 days yet.</p>';
+return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nbsp;<b class="${cls(s.net)}">${U(s.net)}</b></span></summary>${bd[d].map(p=>`<div class="pl"><div><b>${E(p.player)}</b><small>${desc(p)} · ${E(p.book)} ${E(od(p.odds,p.book))}</small></div><div class="r"><span class="chip ${p.res}">${p.res}</span><small class="${cls(p.pu)}">${U(p.pu)}</small></div></div>`).join('')}</details>`}).join('')||'<p class="mu">No graded plays in the last 30 days yet.</p>';
 
 /* breakdown */
 const kf=p=>p[bTab]||'-',grp={};g.forEach(p=>(grp[kf(p)]=grp[kf(p)]||[]).push(p));
