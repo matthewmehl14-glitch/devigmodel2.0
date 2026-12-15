@@ -251,7 +251,7 @@ def evaluate_event(sport: str, event: Dict[str, Any], odds_data: Dict[str, Any],
                 if price is None:
                     continue
                 p = p_over if side == "over" else 1.0 - p_over
-                dec = C.american_to_decimal(price)
+                dec = C.effective_decimal(tkey, price)   # after the book's taker fee (Novig); plain decimal otherwise
                 ev = C.ev_fraction(p, dec)
                 if ev < C.MIN_EV_PCT:
                     stats["below_min_ev"] += 1
@@ -264,6 +264,7 @@ def evaluate_event(sport: str, event: Dict[str, Any], odds_data: Dict[str, Any],
                     "commence": commence, "player": q["player"], "market": mkey, "line": line,
                     "side": side.capitalize(), "target_book": tlabel, "price": price, "p": p, "dec": dec,
                     "ev": ev, "weights_used": info,
+                    "fee_adj": C.BOOK_FEE_COEFF.get(tkey, 0.0) > 0, "eff_odds": C.decimal_to_american(dec),
                 })
     return out
 
@@ -315,9 +316,9 @@ def build_embed(c: Dict[str, Any], row: Dict[str, str], credits_left: Optional[i
         "title": C.trim(f"{cfg['emoji']} {c['player']} - {c['side']} {C.fmt_line(c['line'])} {mlabel}", 250),
         "color": color,
         "fields": [
-            {"name": "Book", "value": f"**{c['target_book']}** {C.fmt_american(row['target_odds'])}", "inline": True},
+            {"name": "Book", "value": f"**{c['target_book']}** {C.fmt_odds(c['target_book'], row['target_odds'])}", "inline": True},
             {"name": "Stake", "value": f"**{row['stake_units']}u** (${row['stake_dollars']})", "inline": True},
-            {"name": "EV", "value": f"**+{row['ev_pct']}%**", "inline": True},
+            {"name": "EV", "value": f"**+{row['ev_pct']}%**" + (f" after fee ({C.fmt_american(c['eff_odds'])})" if c.get("fee_adj") else ""), "inline": True},
             {"name": "Fair", "value": f"{c['p'] * 100:.1f}% ({C.fmt_american(row['fair_odds'])})", "inline": True},
             {"name": "Consensus", "value": C.trim(sharp_txt, 1000), "inline": True},
             {"name": "Game", "value": C.trim(f"{c['matchup']}\n<t:{start_ts}:f>", 1000), "inline": False},
@@ -561,7 +562,7 @@ def main() -> int:
 
     for c, r in zip(new_cands, new_rows):
         C.log(f"  {c['sport']} | {r['player']} {r['side']} {r['line']} {c['market']} @ {r['target_book']} "
-              f"{C.fmt_american(r['target_odds'])} | fair {r['fair_prob']} | EV {r['ev_pct']}% | "
+              f"{C.fmt_odds(r['target_book'], r['target_odds'])} | fair {r['fair_prob']} | EV {r['ev_pct']}% | "
               f"{r['stake_units']}u (${r['stake_dollars']})")
 
     if dry_run:
