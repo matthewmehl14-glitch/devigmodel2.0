@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import json
 import math
 import os
 import re
@@ -29,6 +30,7 @@ DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 
 # ---- Files / time ----
 LOG_PATH = os.getenv("PLAYS_LOG_PATH", "plays_log.csv")
+LIVE_PATH = os.getenv("LIVE_PLAYS_PATH", "live_plays.json")   # what is playable RIGHT NOW (feeds the website)
 CT = ZoneInfo("America/Chicago")
 
 # ---- Edge filters ----
@@ -57,6 +59,7 @@ SCAN_START_HOUR_CT = 9           # scanner only runs 09:00 <= hour < 23:00 Centr
 SCAN_END_HOUR_CT = 23            # set 0 / 24 for 24-hour scanning; env FORCE_RUN=1 bypasses
 MIN_CREDITS_REMAINING = 300      # stop scanning if Odds API credits left would fall below this
 MAX_CREDITS_PER_RUN = 150        # hard cap on credits spent by a single scanner run
+STALE_CARRY_MAX_MIN = 120        # if a game could not be re-scanned, keep its last live plays (flagged stale) this long
 
 # ---- Grader operations ----
 VOID_AFTER_DAYS = 3              # play older than this with no matching/started game -> VOID
@@ -432,6 +435,28 @@ def write_log(rows: List[Dict[str, Any]], path: str = LOG_PATH) -> None:
 
 def append_rows(new_rows: List[Dict[str, Any]], path: str = LOG_PATH) -> None:
     write_log(read_log(path) + list(new_rows), path)
+
+
+def read_json(path: str) -> Any:
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write_json(obj: Any, path: str) -> None:
+    """Atomic JSON write (temp file + os.replace)."""
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(prefix=".live_", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def exposure_map(rows: List[Dict[str, str]]) -> Dict[Tuple[str, str], float]:
