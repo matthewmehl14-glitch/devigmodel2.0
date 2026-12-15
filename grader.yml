@@ -1,0 +1,61 @@
+name: Grader
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print grades only: no CSV write, no Discord)"
+        required: false
+        type: boolean
+        default: false
+  # Optional native GitHub scheduler: 5:00 AM CST = 11:00 UTC (6:00 AM during daylight time).
+  # GitHub's scheduler can run late; cron-job.org -> workflow_dispatch is more reliable.
+  # schedule:
+  #   - cron: "0 11 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plays-log
+  cancel-in-progress: false
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run grader
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python grader.py
+
+      - name: Commit and push plays_log.csv
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f plays_log.csv ]; then echo "No plays_log.csv yet"; exit 0; fi
+          git add plays_log.csv
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "grader: update plays_log.csv"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Pushed"; exit 0
+            fi
+            echo "Push attempt $i failed; retrying..."; sleep $((i * 4))
+          done
+          echo "::error::Could not push plays_log.csv"; exit 1

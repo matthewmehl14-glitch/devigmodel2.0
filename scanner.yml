@@ -1,0 +1,70 @@
+name: Scanner
+
+on:
+  workflow_dispatch:
+    inputs:
+      sports:
+        description: "Sports to scan: NBA,NHL (or just NBA / NHL)"
+        required: false
+        default: "NBA,NHL"
+      dry_run:
+        description: "Dry run (print plays only: no CSV write, no Discord)"
+        required: false
+        type: boolean
+        default: false
+      force_run:
+        description: "Ignore the scan-hours window (SCAN_START_HOUR_CT / SCAN_END_HOUR_CT in common.py)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Scanner and grader share one queue so they never push plays_log.csv at the same time.
+concurrency:
+  group: plays-log
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run scanner
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SCAN_SPORTS: ${{ github.event.inputs.sports }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          FORCE_RUN: ${{ github.event.inputs.force_run }}
+        run: python scanner.py
+
+      - name: Commit and push plays_log.csv
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f plays_log.csv ]; then echo "No plays_log.csv yet"; exit 0; fi
+          git add plays_log.csv
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "scanner: update plays_log.csv"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Pushed"; exit 0
+            fi
+            echo "Push attempt $i failed; retrying..."; sleep $((i * 4))
+          done
+          echo "::error::Could not push plays_log.csv"; exit 1
