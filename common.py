@@ -104,6 +104,14 @@ TARGET_BOOKS: Dict[str, str] = {
 }
 SHARP_LABELS: Dict[str, str] = {"fanduel": "FanDuel", "pinnacle": "Pinnacle", "draftkings": "DraftKings"}
 BOOK_LABELS: Dict[str, str] = {**SHARP_LABELS, **TARGET_BOOKS}
+
+# ---- Exchange fees ----
+# Novig, pre-game straight bets, taker side: fee per contract = coeff * P * (1 - P), charged ON TOP of the
+# displayed price P (in dollars: 38% = $0.38). Makers (resting limit orders) pay $0. The live / in-game
+# coefficient is 0.06, but this scanner only prices pre-game lines.
+# Source: support.novig.com "Fees on Novig" and docs.novig.com/fees. Set a book's coefficient to 0 to turn it off.
+BOOK_FEE_COEFF: Dict[str, float] = {"novig": 0.03}
+PERCENT_ODDS_BOOKS = {"novig"}   # books quoted as percentages: show "+163 (38%)" instead of just "+163"
 FETCH_BOOKS: List[str] = sorted(set(SHARP_LABELS) | set(TARGET_BOOKS))
 
 LOG_COLUMNS = [
@@ -194,6 +202,51 @@ def fmt_american(a: Any) -> str:
         return f"{int(round(float(a))):+d}"
     except (TypeError, ValueError):
         return str(a)
+
+
+def book_key(book: Any) -> str:
+    """'Novig' / 'novig' / 'Caesars' / 'williamhill_us' -> the Odds API bookmaker key."""
+    b = str(book or "").strip().lower()
+    if b in BOOK_LABELS:
+        return b
+    for k, label in BOOK_LABELS.items():
+        if label.lower() == b:
+            return k
+    return b
+
+
+def effective_decimal(book: Any, american: Any) -> float:
+    """
+    Decimal odds AFTER the book's taker fee. A contract costs P + c*P*(1-P) and pays $1, so
+    effective decimal = 1 / (P + c*P*(1-P)). Books with no fee configured return the plain decimal odds.
+    Stakes are the all-in cost, so profit on a win = stake * (effective_decimal - 1).
+    """
+    dec = american_to_decimal(american)
+    c = BOOK_FEE_COEFF.get(book_key(book), 0.0)
+    if c <= 0:
+        return dec
+    p = 1.0 / dec
+    return 1.0 / (p + c * p * (1.0 - p))
+
+
+def fmt_pct(american: Any) -> str:
+    """Implied probability as Novig shows it: 38.02% -> '38%', 38.4% -> '38.4%'."""
+    try:
+        p = implied_prob(float(american)) * 100.0
+    except (TypeError, ValueError):
+        return ""
+    r = round(p)
+    return f"{r}%" if abs(p - r) < 0.06 else f"{p:.1f}%"
+
+
+def fmt_odds(book: Any, american: Any) -> str:
+    """'+163 (38%)' for percentage-quoted books (Novig); plain '+163' for everyone else."""
+    s = fmt_american(american)
+    if book_key(book) in PERCENT_ODDS_BOOKS:
+        pc = fmt_pct(american)
+        if pc:
+            return f"{s} ({pc})"
+    return s
 
 
 def power_devig(odds_a: float, odds_b: float) -> Optional[Tuple[float, float]]:
