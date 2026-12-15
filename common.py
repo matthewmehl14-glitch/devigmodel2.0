@@ -229,24 +229,44 @@ def effective_decimal(book: Any, american: Any) -> float:
     return 1.0 / (p + c * p * (1.0 - p))
 
 
+def _pct_str(p100: float) -> str:
+    """38.02 -> '38%', 38.4 -> '38.4%' (how Novig prints its prices)."""
+    r = round(p100)
+    return f"{r}%" if abs(p100 - r) < 0.06 else f"{p100:.1f}%"
+
+
 def fmt_pct(american: Any) -> str:
-    """Implied probability as Novig shows it: 38.02% -> '38%', 38.4% -> '38.4%'."""
+    """Implied probability of a quoted price: +163 -> '38%'."""
     try:
-        p = implied_prob(float(american)) * 100.0
+        return _pct_str(implied_prob(float(american)) * 100.0)
     except (TypeError, ValueError):
         return ""
-    r = round(p)
-    return f"{r}%" if abs(p - r) < 0.06 else f"{p:.1f}%"
 
 
 def fmt_odds(book: Any, american: Any) -> str:
-    """'+163 (38%)' for percentage-quoted books (Novig); plain '+163' for everyone else."""
+    """The book's QUOTED price: '+125 (44.4%)' for percentage-quoted books (Novig); plain '+125' for the rest."""
     s = fmt_american(american)
     if book_key(book) in PERCENT_ODDS_BOOKS:
         pc = fmt_pct(american)
         if pc:
             return f"{s} ({pc})"
     return s
+
+
+def fmt_net_odds(book: Any, american: Any) -> str:
+    """
+    What you actually get AFTER the book's taker fee, e.g. a Novig +125 (44.4%) quote -> '+121 (45.2%)'
+    (the percentage is the all-in cost per $1 payout: price + fee). Same as fmt_odds when the book has no fee.
+    """
+    if BOOK_FEE_COEFF.get(book_key(book), 0.0) <= 0:
+        return fmt_odds(book, american)
+    try:
+        dec = effective_decimal(book, american)
+    except (TypeError, ValueError):
+        return fmt_american(american)
+    am = decimal_to_american(dec)
+    s = fmt_american(am if am is not None else american)
+    return f"{s} ({_pct_str(100.0 / dec)})" if book_key(book) in PERCENT_ODDS_BOOKS else s
 
 
 def power_devig(odds_a: float, odds_b: float) -> Optional[Tuple[float, float]]:
