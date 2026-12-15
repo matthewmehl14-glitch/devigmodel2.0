@@ -103,7 +103,7 @@ footer{text-align:center}
     <div id="bk"></div>
   </section>
 
-  <footer><small>1u = $15 · times in CT · Novig EV is after its pre-game taker fee · refreshes every minute</small></footer>
+  <footer><small>1u = $15 · times in CT · Novig odds and EV are after its pre-game taker fee · refreshes every minute</small></footer>
 </div>
 
 <script>
@@ -160,9 +160,16 @@ if(/^(l$|los|miss|0$|false$)/.test(v))return'L';
 if(/^(p$|push|tie|void|dnp|cancel|refund|no[ _-]?(action|data|bet))/.test(v))return'P';
 return''};
 const fo=o=>{o=String(o??'').trim();return/^\d+$/.test(o)?'+'+o:o};
-/* Novig quotes percentages now: show "+163 (38%)" for Novig, plain American for every other book */
-const pc=o=>{o=parseFloat(String(o).replace(/[^\d.+-]/g,''));if(isNaN(o)||Math.abs(o)<100)return'';const p=(o>0?100/(o+100):-o/(-o+100))*100,r=Math.round(p);return Math.abs(p-r)<.06?r+'%':p.toFixed(1)+'%'};
-const od=(o,b)=>{const s=fo(o),q=/novig/i.test(b||'')?pc(o):'';return q?s+' ('+q+')':s};
+/* Novig quotes percentages and charges a taker fee.
+   od() = what you actually get after the fee, e.g. quote +125 -> "+121 (45.2%)" (percent = all-in cost per $1 payout)
+   qt() = the quote as Novig lists it, "+125 (44.4%)". Fee rates come from live_plays.json ("fees"), else the default below. */
+const FEE0={novig:.03};let FEE=FEE0;
+const dd=o=>{o=parseFloat(String(o).replace(/[^\d.+-]/g,''));return isNaN(o)||Math.abs(o)<100?null:o>0?1+o/100:1+100/-o};
+const am=d=>d>=2?'+'+Math.round((d-1)*100):String(Math.round(-100/(d-1)));
+const pct=p=>{const r=Math.round(p);return Math.abs(p-r)<.06?r+'%':p.toFixed(1)+'%'};
+const fee=b=>FEE[String(b||'').toLowerCase()]||0,pcb=b=>/novig/i.test(b||'');
+const od=(o,b)=>{const d=dd(o);if(!d)return fo(o);const c=fee(b),q=1/d,n=c?1/(q+c*q*(1-q)):d;return(c?am(n):fo(o))+(pcb(b)?' ('+pct(100/n)+')':'')};
+const qt=(o,b)=>{const d=dd(o);return d?fo(o)+(pcb(b)?' ('+pct(100/d)+')':''):fo(o)};
 
 function build(rows){
 const h=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')),ix={};
@@ -211,11 +218,11 @@ const sc=Date.parse(live.scan_utc),age=isNaN(sc)?null:Math.max(0,Math.round((now
 if(age!=null&&age>LIVE_STALE_MIN)lw='Last scan was '+ago(age)+' ago ('+tm(live.scan_utc)+' CT), so these odds may have moved.';
 open=live.plays.filter(p=>(sport=='All'||p.sport==sport)&&Date.parse(p.commence_utc)>nowMs).sort((x,y)=>y.ev_pct_now-x.ev_pct_now).map(p=>({
 player:p.player,book:p.book,side:p.side,line:p.line,market:p.market_label||p.market,odds:od(p.odds_now,p.book),u:+p.stake_units||0,ev:p.ev_pct_now,
-ft:p.stale?'Unconfirmed · last checked '+tm(p.last_confirmed_utc):(p.odds_logged!=null&&p.odds_logged!==p.odds_now?'Alerted at '+od(p.odds_logged,p.book)+' · ':'')+'Checked '+tm(p.last_confirmed_utc),
+ft:(fee(p.book)?'Quote '+qt(p.odds_now,p.book)+' · ':'')+(p.stale?'Unconfirmed · last checked '+tm(p.last_confirmed_utc):(p.odds_logged!=null&&p.odds_logged!==p.odds_now?'Alerted at '+od(p.odds_logged,p.book)+' · ':'')+'Checked '+tm(p.last_confirmed_utc)),
 dim:!!p.stale}));
 }else{
 open=a.filter(p=>!p.res&&(!p.date||p.date>=t)).sort((x,y)=>(y.ev||0)-(x.ev||0)).map(p=>({
-player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:od(p.odds,p.book),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:'',dim:false}));
+player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:od(p.odds,p.book),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:fee(p.book)?'Quote '+qt(p.odds,p.book):'',dim:false}));
 }
 const shown=sideF=='all'?open:open.filter(p=>sd(p)==sideF);
 $('#oc').textContent=(sideF=='all'?open.length:shown.length+' of '+open.length)+(live?' live now · scan '+tm(live.scan_utc)+' CT':' today')+(stale?' · '+stale+' waiting on the grader':'');
@@ -282,6 +289,7 @@ const rows=parseCSV(await r.text());
 plays=rows.length>1?build(rows):[];
 live=null;
 try{const lr=await fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'});if(lr.ok){const j=await lr.json();if(j&&Array.isArray(j.plays))live=j}}catch(e){}
+FEE=Object.assign({},FEE0,(live&&live.fees)||{});
 $('#msg').innerHTML='';
 $('#upd').textContent='Live · updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})+' CT';
 render();
