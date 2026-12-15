@@ -142,3 +142,6 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-15T20:00:38Z,2026-12-15,NHL,30aea35d6ace20c82f0fea822bb8f3c6,Florida Panthers @ Boston Bruins,Morgan Geekie,player_shots_on_goal,2.5,Under,BetMGM,-150,0.6189,-162,3.15,1.18,17.70,PENDING,,,
 2026-12-15T20:00:38Z,2026-12-15,NHL,6a4e48c120817203a59cedb74fbf37ff,Los Angeles Kings @ Detroit Red Wings,Emmitt Finnie,player_shots_on_goal,1.5,Under,BetMGM,120,0.4687,113,3.11,0.64,9.60,PENDING,,,
 2026-12-15T20:00:38Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Ja Morant,player_rebounds,3.5,Over,Novig,153,0.4073,146,3.05,0.49,7.35,PENDING,,,
+2026-12-15T22:49:31Z,2026-12-15,NHL,6a4e48c120817203a59cedb74fbf37ff,Los Angeles Kings @ Detroit Red Wings,Artemi Panarin,player_points,0.5,Under,Novig,203,0.3494,186,3.77,0.47,7.05,PENDING,,,
+2026-12-15T22:49:31Z,2026-12-15,NHL,87892bead4d633eba4f3d36524f1e420,Washington Capitals @ Dallas Stars,Wyatt Johnston,player_points,0.5,Under,Novig,174,0.3852,160,3.57,0.52,7.80,PENDING,,,
+2026-12-15T22:49:31Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Nikola Jokic,player_points,25.5,Over,Novig,115,0.4890,104,3.48,0.78,11.70,PENDING,,,
