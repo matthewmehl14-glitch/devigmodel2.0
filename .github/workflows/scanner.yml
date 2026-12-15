@@ -43,6 +43,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Fails the run (red X) if scanner.py is the wrong file, instead of "succeeding" and doing nothing.
+      - name: Verify scanner.py is the scanner
+        run: |
+          if ! grep -q "^def main" scanner.py || ! grep -q "def evaluate_event" scanner.py; then
+            echo "::error::scanner.py is not the scanner (wrong file pasted into it?). Replace its contents with the scanner.py file."
+            exit 1
+          fi
+          if ! grep -q "^def fmt_net_odds" common.py; then
+            echo "::error::common.py is out of date (missing fmt_net_odds). Replace its contents with the latest common.py file."
+            exit 1
+          fi
+
       - name: Run scanner
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
