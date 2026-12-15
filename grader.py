@@ -273,7 +273,7 @@ def apply_result(row: Dict[str, str], status: str, actual: Optional[float], note
     units = float(row.get("stake_units") or 0)
     odds = float(row.get("target_odds") or 0)
     if status == "WIN":
-        pnl = units * (C.american_to_decimal(odds) - 1.0)
+        pnl = units * (C.effective_decimal(row.get("target_book", ""), odds) - 1.0)   # Novig: after taker fee
     elif status == "LOSS":
         pnl = -units
     else:
