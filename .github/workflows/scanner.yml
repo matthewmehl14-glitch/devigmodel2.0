@@ -52,19 +52,20 @@ jobs:
           FORCE_RUN: ${{ github.event.inputs.force_run }}
         run: python scanner.py
 
-      - name: Commit and push plays_log.csv
+      - name: Commit and push plays_log.csv + live_plays.json
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -f plays_log.csv ]; then echo "No plays_log.csv yet"; exit 0; fi
-          git add plays_log.csv
+          for f in plays_log.csv live_plays.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
-          git commit -m "scanner: update plays_log.csv"
+          git commit -m "scanner: update plays_log.csv / live_plays.json"
           for i in 1 2 3 4 5; do
             if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
               echo "Pushed"; exit 0
             fi
             echo "Push attempt $i failed; retrying..."; sleep $((i * 4))
           done
-          echo "::error::Could not push plays_log.csv"; exit 1
+          echo "::error::Could not push scanner files"; exit 1
