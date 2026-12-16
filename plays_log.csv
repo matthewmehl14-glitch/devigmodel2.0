@@ -146,3 +146,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-15T22:49:31Z,2026-12-15,NHL,87892bead4d633eba4f3d36524f1e420,Washington Capitals @ Dallas Stars,Wyatt Johnston,player_points,0.5,Under,Novig,174,0.3852,160,3.57,0.52,7.80,PENDING,,,
 2026-12-15T22:49:31Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Nikola Jokic,player_points,25.5,Over,Novig,115,0.4890,104,3.48,0.78,11.70,PENDING,,,
 2026-12-16T00:00:24Z,2026-12-15,NHL,1d03c5fc611756bac357ee659a2bf1ed,Winnipeg Jets @ St Louis Blues,Josh Morrissey,player_points,0.5,Over,Novig,-113,0.5549,-125,3.14,0.91,13.65,PENDING,,,
+2026-12-16T01:00:27Z,2026-12-15,NBA,e57194a2289b9f9bbc6466242a468a0b,San Antonio Spurs @ Cleveland Cavaliers,Victor Wembanyama,player_points_rebounds_assists,50.5,Over,Novig,122,0.4863,106,6.22,1.08,16.20,PENDING,,,
+2026-12-16T01:00:27Z,2026-12-15,NBA,e57194a2289b9f9bbc6466242a468a0b,San Antonio Spurs @ Cleveland Cavaliers,Peyton Watson,player_points,10.5,Over,Novig,117,0.4921,103,5.08,1.11,16.65,PENDING,,,
+2026-12-16T01:00:27Z,2026-12-15,NHL,7420ee046067516712007d7236f11e93,Seattle Kraken @ Nashville Predators,Kaapo Kakko,player_shots_on_goal,1.5,Under,Novig,-122,0.5806,-138,4.25,1.33,19.95,PENDING,,,
+2026-12-16T01:00:27Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Julian Strawther,player_rebounds,2.5,Over,Novig,-102,0.5322,-114,3.86,1.01,15.15,PENDING,,,
+2026-12-16T01:00:27Z,2026-12-15,NBA,e57194a2289b9f9bbc6466242a468a0b,San Antonio Spurs @ Cleveland Cavaliers,Donovan Mitchell,player_assists,4.5,Under,Novig,104,0.5127,-105,3.01,0.74,11.10,PENDING,,,
