@@ -145,3 +145,4 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-15T22:49:31Z,2026-12-15,NHL,6a4e48c120817203a59cedb74fbf37ff,Los Angeles Kings @ Detroit Red Wings,Artemi Panarin,player_points,0.5,Under,Novig,203,0.3494,186,3.77,0.47,7.05,PENDING,,,
 2026-12-15T22:49:31Z,2026-12-15,NHL,87892bead4d633eba4f3d36524f1e420,Washington Capitals @ Dallas Stars,Wyatt Johnston,player_points,0.5,Under,Novig,174,0.3852,160,3.57,0.52,7.80,PENDING,,,
 2026-12-15T22:49:31Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Nikola Jokic,player_points,25.5,Over,Novig,115,0.4890,104,3.48,0.78,11.70,PENDING,,,
+2026-12-16T00:00:24Z,2026-12-15,NHL,1d03c5fc611756bac357ee659a2bf1ed,Winnipeg Jets @ St Louis Blues,Josh Morrissey,player_points,0.5,Over,Novig,-113,0.5549,-125,3.14,0.91,13.65,PENDING,,,
