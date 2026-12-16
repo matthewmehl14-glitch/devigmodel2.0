@@ -6,6 +6,10 @@ Grades every PENDING play whose game_date (Central) is before today, using ESPN'
 scoreboard + box score JSON. Designed to run at ~5:00 AM CST (11:00 UTC) so "yesterday" is final.
 Catches up automatically on any older PENDING plays that were missed.
 
+Manual option: set GRADE_TODAY=true (the "include_today" box on the Grader workflow) to also grade
+today's plays, but only the ones whose game is already final. Games still in progress or not
+started stay PENDING and get picked up by a later run. The scheduled 5 AM run leaves this off.
+
 Result rules:
   WIN / LOSS / PUSH  - player played, stat compared to line
   VOID               - player DNP / 0 minutes / not in box score, game postponed or cancelled,
@@ -14,7 +18,7 @@ Result rules:
                        matched confidently (listed under "needs review" in the Discord recap)
 
 Env: DISCORD_WEBHOOK_URL
-Optional env: DRY_RUN (true/false), PLAYS_LOG_PATH
+Optional env: DRY_RUN (true/false), GRADE_TODAY (true/false), PLAYS_LOG_PATH
 """
 from __future__ import annotations
 
@@ -441,14 +445,16 @@ def main() -> int:
         print(f"::error::Could not read {C.LOG_PATH}: {e}")
         return 1
 
+    grade_today = C.env_flag("GRADE_TODAY")
     today_ct = dt.datetime.now(C.CT).date()
     today_str = today_ct.strftime("%Y-%m-%d")
     pending = [r for r in rows
                if (r.get("status") or "").strip().upper() == "PENDING"
                and r.get("sport") in C.SPORTS
                and r.get("game_date")
-               and r["game_date"] < today_str]
-    C.log(f"Grader start | today(CT)={today_str} | rows={len(rows)} | pending to grade={len(pending)} | dry_run={dry_run}")
+               and (r["game_date"] <= today_str if grade_today else r["game_date"] < today_str)]
+    C.log(f"Grader start | today(CT)={today_str} | rows={len(rows)} | pending to grade={len(pending)} "
+          f"| include_today={grade_today} | dry_run={dry_run}")
     if not pending:
         return 0
 
