@@ -1,58 +1,9 @@
 {
  "version": 1,
- "scan_utc": "2026-12-16T03:00:21Z",
- "credits_remaining": 84346,
+ "scan_utc": "2026-12-16T04:00:24Z",
+ "credits_remaining": 84318,
  "fees": {
   "novig": 0.03
  },
- "plays": [
-  {
-   "sport": "NBA",
-   "game_id": "bade1318616ed803656414ff90a37fb5",
-   "game_date": "2026-12-15",
-   "matchup": "Denver Nuggets @ Portland Trail Blazers",
-   "commence_utc": "2026-12-16T04:10:00Z",
-   "player": "Julian Strawther",
-   "market": "player_points",
-   "market_label": "Points",
-   "line": 8.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": 122,
-   "ev_pct_now": 3.85,
-   "fair_prob_now": 0.4755,
-   "odds_logged": 113,
-   "ev_pct_logged": 3.61,
-   "stake_units": 0.79,
-   "stake_dollars": 11.85,
-   "first_seen_utc": "2026-12-15T18:00:30Z",
-   "last_confirmed_utc": "2026-12-16T03:00:21Z",
-   "is_new": false,
-   "stale": false
-  },
-  {
-   "sport": "NBA",
-   "game_id": "bade1318616ed803656414ff90a37fb5",
-   "game_date": "2026-12-15",
-   "matchup": "Denver Nuggets @ Portland Trail Blazers",
-   "commence_utc": "2026-12-16T04:10:00Z",
-   "player": "Nikola Jokic",
-   "market": "player_points",
-   "market_label": "Points",
-   "line": 25.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": 115,
-   "ev_pct_now": 3.81,
-   "fair_prob_now": 0.4906,
-   "odds_logged": 115,
-   "ev_pct_logged": 3.48,
-   "stake_units": 0.78,
-   "stake_dollars": 11.7,
-   "first_seen_utc": "2026-12-15T22:49:31Z",
-   "last_confirmed_utc": "2026-12-16T03:00:21Z",
-   "is_new": false,
-   "stale": false
-  }
- ]
+ "plays": []
 }
