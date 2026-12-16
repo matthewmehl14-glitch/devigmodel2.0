@@ -47,11 +47,13 @@ tr.thin td{opacity:.5}
 .k small{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
 .oc{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#09112b;box-shadow:inset 3px 0 0 var(--blue)}
+.oc.dim{opacity:.55;box-shadow:inset 3px 0 0 var(--push)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid #2b4a8f;color:var(--blue);background:#6cb4ff12}
 .chip.W{color:var(--cyan);border-color:#5ee7ff55;background:#5ee7ff14}
 .chip.L{color:var(--loss);border-color:#ff7a9555;background:#ff7a9514}
 .chip.P{color:var(--push);border-color:#82949b55;background:#8294b812}
+.warn{color:#ffc46b;font-size:12.5px;margin:0 0 10px;padding:8px 12px;border:1px solid #ffc46b44;border-radius:10px;background:#ffc46b10}
 details{border-top:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;gap:10px;padding:11px 0;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -91,6 +93,7 @@ footer{text-align:center}
   <section class="card">
     <h2>Open plays <span class="mu" id="oc"></span></h2>
     <div class="seg" id="sd" style="margin-bottom:12px"><button data-s="all" class="on">All</button><button data-s="over">Overs</button><button data-s="under">Unders</button></div>
+    <p class="warn" id="lw" hidden></p>
     <div class="grid" id="open"></div>
   </section>
 
@@ -109,7 +112,7 @@ footer{text-align:center}
 </div>
 
 <script>
-const CSV_URL='plays_log.csv',UNIT=15,TZ='America/Chicago',REFRESH=60000;
+const CSV_URL='plays_log.csv',LIVE_URL='live_plays.json',UNIT=15,TZ='America/Chicago',REFRESH=60000,LIVE_STALE_MIN=90;
 const $=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fD=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}),today=()=>fD.format(new Date());
@@ -117,12 +120,14 @@ const sh=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice
 const nd=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
 const U=x=>(x>0?'+':'')+x.toFixed(2)+'u',D=x=>(x<0?'-':'+')+'$'+Math.abs(x*UNIT).toLocaleString('en-US',{maximumFractionDigits:0}),cls=x=>x>0?'pos':x<0?'neg':'';
 const rec=s=>s.w+'-'+s.l+(s.p?'-'+s.p:'');
+const tm=iso=>{const d=new Date(iso);return isNaN(d)?'-':d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})};
+const ago=m=>m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m';
 
-let plays=[],sport='All',range=0,bTab='book',sideF='all',evScale=1;
+let plays=[],live=null,sport='All',range=0,bTab='book',sideF='all',evScale=1;
 const sd=p=>/\bover\b|^o$/i.test(p.side)?'over':/\bunder\b|^u$/i.test(p.side)?'under':'';
 
 /* ---- CSV ---- */
-function parseCSV(t){t=t.replace(/^\uFEFF/,'');const r=[];let row=[],f='',q=false;
+function parseCSV(t){t=t.replace(/^﻿/,'');const r=[];let row=[],f='',q=false;
 for(let i=0;i<t.length;i++){const c=t[i];
 if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
 else if(c=='"')q=true;
@@ -160,6 +165,16 @@ if(/^(l$|los|miss|0$|false$)/.test(v))return'L';
 if(/^(p$|push|tie|void|dnp|cancel|refund|no[ _-]?(action|data|bet))/.test(v))return'P';
 return''};
 const fo=o=>{o=String(o??'').trim();return/^\d+$/.test(o)?'+'+o:o};
+/* Novig quotes percentages and charges a taker fee.
+   od() = what you actually get after the fee, e.g. quote +125 -> "+121 (45.2%)" (percent = all-in cost per $1 payout)
+   qt() = the quote as Novig lists it, "+125 (44.4%)". Fee rates come from live_plays.json ("fees"), else the default below. */
+const FEE0={novig:.03};let FEE=FEE0;
+const dd=o=>{o=parseFloat(String(o).replace(/[^\d.+-]/g,''));return isNaN(o)||Math.abs(o)<100?null:o>0?1+o/100:1+100/-o};
+const am=d=>d>=2?'+'+Math.round((d-1)*100):String(Math.round(-100/(d-1)));
+const pct=p=>{const r=Math.round(p);return Math.abs(p-r)<.06?r+'%':p.toFixed(1)+'%'};
+const fee=b=>FEE[String(b||'').toLowerCase()]||0,pcb=b=>/novig/i.test(b||'');
+const od=(o,b)=>{const d=dd(o);if(!d)return fo(o);const c=fee(b),q=1/d,n=c?1/(q+c*q*(1-q)):d;return(c?am(n):fo(o))+(pcb(b)?' ('+pct(100/n)+')':'')};
+const qt=(o,b)=>{const d=dd(o);return d?fo(o)+(pcb(b)?' ('+pct(100/d)+')':''):fo(o)};
 
 function build(rows){
 const h=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')),ix={};
@@ -199,12 +214,26 @@ $('#kpis').innerHTML=[
 
 chart(g);
 
-/* open plays */
-const open=a.filter(p=>!p.res&&(!p.date||p.date>=t)).sort((x,y)=>(y.ev||0)-(x.ev||0)),stale=a.filter(p=>!p.res&&p.date&&p.date<t).length;
+/* open plays: the scanner's live feed. Every scan re-prices every play, so a play stays here only while it is
+   still +EV and its game has not started. Falls back to the CSV's ungraded rows until live_plays.json exists. */
+const stale=a.filter(p=>!p.res&&p.date&&p.date<t).length,nowMs=Date.now();
+let open,lw='';
+if(live){
+const sc=Date.parse(live.scan_utc),age=isNaN(sc)?null:Math.max(0,Math.round((nowMs-sc)/6e4));
+if(age!=null&&age>LIVE_STALE_MIN)lw='Last scan was '+ago(age)+' ago ('+tm(live.scan_utc)+' CT), so these odds may have moved.';
+open=live.plays.filter(p=>(sport=='All'||p.sport==sport)&&Date.parse(p.commence_utc)>nowMs).sort((x,y)=>y.ev_pct_now-x.ev_pct_now).map(p=>({
+player:p.player,book:p.book,side:p.side,line:p.line,market:p.market_label||p.market,odds:od(p.odds_now,p.book),u:+p.stake_units||0,ev:p.ev_pct_now,
+ft:(fee(p.book)?'Quote '+qt(p.odds_now,p.book)+' · ':'')+(p.stale?'Unconfirmed · last checked '+tm(p.last_confirmed_utc):(p.odds_logged!=null&&p.odds_logged!==p.odds_now?'Alerted at '+od(p.odds_logged,p.book)+' · ':'')+'Checked '+tm(p.last_confirmed_utc)),
+dim:!!p.stale}));
+}else{
+open=a.filter(p=>!p.res&&(!p.date||p.date>=t)).sort((x,y)=>(y.ev||0)-(x.ev||0)).map(p=>({
+player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:od(p.odds,p.book),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:fee(p.book)?'Quote '+qt(p.odds,p.book):'',dim:false}));
+}
 const shown=sideF=='all'?open:open.filter(p=>sd(p)==sideF);
-$('#oc').textContent=(sideF=='all'?open.length:shown.length+' of '+open.length)+' today'+(stale?' · '+stale+' waiting on the grader':'');
+$('#oc').textContent=(sideF=='all'?open.length:shown.length+' of '+open.length)+(live?' live now · scan '+tm(live.scan_utc)+' CT':' today')+(stale?' · '+stale+' waiting on the grader':'');
+$('#lw').textContent=lw;$('#lw').hidden=!lw;
 [...$('#sd').children].forEach(b=>b.classList.toggle('on',b.dataset.s==sideF));
-$('#open').innerHTML=shown.length?shown.map(p=>`<div class="oc"><div class="top"><b>${E(p.player)}</b><span class="chip">${E(p.book)}</span></div><div>${desc(p)}</div><div class="top"><small>${(p.odds?E(fo(p.odds))+' · ':'')+p.u.toFixed(2)}u ($${(p.u*UNIT).toFixed(2)})</small><small class="pos">${p.ev!=null?(p.ev>=0?'+':'')+(p.ev*evScale).toFixed(1)+'% EV':''}</small></div></div>`).join(''):'<p class="mu">'+(open.length?'No open '+sideF+'s right now.':'No open plays right now. New scanner plays show up here on their own.')+'</p>';
+$('#open').innerHTML=shown.length?shown.map(p=>`<div class="oc${p.dim?' dim':''}"><div class="top"><b>${E(p.player)}</b><span class="chip">${E(p.book)}</span></div><div>${desc(p)}</div><div class="top"><small>${(p.odds?E(p.odds)+' · ':'')+p.u.toFixed(2)}u ($${(p.u*UNIT).toFixed(2)})</small><small class="pos">${p.ev!=null?(p.ev>=0?'+':'')+p.ev.toFixed(1)+'% EV':''}</small></div>${p.ft?`<small>${E(p.ft)}</small>`:''}</div>`).join(''):'<p class="mu">'+(open.length?'No '+sideF+'s live right now.':live?'No live +EV plays right now. New scanner plays show up here on their own.':'No open plays right now. New scanner plays show up here on their own.')+'</p>';
 
 /* last 30 days */
 const g30=g.filter(p=>p.date>=c30);
@@ -216,7 +245,7 @@ $('#bars').innerHTML=`<svg width="${W}" height="${H}"><line x1="0" x2="${W}" y1=
 return`<rect x="${i*bw+2}" y="${up?H/2-h:H/2}" width="${bw-4}" height="${h}" rx="3" fill="${up?'#5ee7ff':'#ff7a95'}"><title>${nd(x.d)}: ${U(x.s.net)} (${rec(x.s)})</title></rect>`}).join('')+'</svg>';
 const bd={};g30.forEach(p=>(bd[p.date]=bd[p.date]||[]).push(p));
 $('#days').innerHTML=Object.keys(bd).sort().reverse().map(d=>{const s=sum(bd[d]);
-return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nbsp;<b class="${cls(s.net)}">${U(s.net)}</b></span></summary>${bd[d].map(p=>`<div class="pl"><div><b>${E(p.player)}</b><small>${desc(p)} · ${E(p.book)} ${E(fo(p.odds))}</small></div><div class="r"><span class="chip ${p.res}">${p.res}</span><small class="${cls(p.pu)}">${U(p.pu)}</small></div></div>`).join('')}</details>`}).join('')||'<p class="mu">No graded plays in the last 30 days yet.</p>';
+return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nbsp;<b class="${cls(s.net)}">${U(s.net)}</b></span></summary>${bd[d].map(p=>`<div class="pl"><div><b>${E(p.player)}</b><small>${desc(p)} · ${E(p.book)} ${E(od(p.odds,p.book))}</small></div><div class="r"><span class="chip ${p.res}">${p.res}</span><small class="${cls(p.pu)}">${U(p.pu)}</small></div></div>`).join('')}</details>`}).join('')||'<p class="mu">No graded plays in the last 30 days yet.</p>';
 
 /* breakdown */
 /* buckets: k = row label, o = sort order (odds/edge/side read low to high; other tabs sort by units) */
@@ -264,7 +293,7 @@ $('#sports').onclick=e=>{if(e.target.tagName=='BUTTON'){sport=e.target.textConte
 $('#ranges').onclick=e=>{const r=e.target.dataset.r;if(r==null)return;range=+r;[...$('#ranges').children].forEach(b=>b.classList.toggle('on',b==e.target));render()};
 $('#sd').onclick=e=>{const s=e.target.dataset.s;if(!s)return;sideF=s;render()};
 $('#bt').onclick=e=>{const t=e.target.dataset.t;if(!t)return;bTab=t;[...$('#bt').children].forEach(b=>b.classList.toggle('on',b==e.target));render()};
-addEventListener('resize',()=>{if(plays.length)render()});
+addEventListener('resize',()=>{if(plays.length||live)render()});
 
 /* ---- load ---- */
 async function load(){
@@ -273,6 +302,9 @@ const r=await fetch(CSV_URL+'?t='+Date.now(),{cache:'no-store'});
 if(!r.ok)throw new Error(r.status);
 const rows=parseCSV(await r.text());
 plays=rows.length>1?build(rows):[];
+live=null;
+try{const lr=await fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'});if(lr.ok){const j=await lr.json();if(j&&Array.isArray(j.plays))live=j}}catch(e){}
+FEE=Object.assign({},FEE0,(live&&live.fees)||{});
 $('#msg').innerHTML='';
 $('#upd').textContent='Live · updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})+' CT';
 render();
