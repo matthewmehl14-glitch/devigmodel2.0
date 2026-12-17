@@ -152,215 +152,215 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-16T01:00:27Z,2026-12-15,NBA,bade1318616ed803656414ff90a37fb5,Denver Nuggets @ Portland Trail Blazers,Julian Strawther,player_rebounds,2.5,Over,Novig,-102,0.5322,-114,3.86,1.01,15.15,LOSS,1,-1.01,-15.15
 2026-12-16T01:00:27Z,2026-12-15,NBA,e57194a2289b9f9bbc6466242a468a0b,San Antonio Spurs @ Cleveland Cavaliers,Donovan Mitchell,player_assists,4.5,Under,Novig,104,0.5127,-105,3.01,0.74,11.10,LOSS,7,-0.74,-11.10
 2026-12-16T02:00:23Z,2026-12-15,NHL,e3dbd05d08eea9108e6d86a0fc7a3846,New York Islanders @ Utah Mammoth,Nick Schmaltz,player_shots_on_goal,2.5,Over,Novig,174,0.3864,159,3.88,0.57,8.55,WIN,3,0.96,14.44
-2026-12-16T17:00:27Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jackson LaCombe,player_shots_on_goal,1.5,Over,Novig,138,0.4598,117,7.56,1.41,21.15,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Alex Wennberg,player_shots_on_goal,1.5,Over,Novig,167,0.4045,147,6.01,0.92,13.80,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Dejounte Murray,player_assists,4.5,Over,Novig,115,0.5002,-100,5.85,1.31,19.65,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Tyler Toffoli,player_shots_on_goal,1.5,Under,Novig,100,0.5353,-115,5.49,1.41,21.15,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Luka Doncic,player_assists,7.5,Over,Novig,141,0.4439,125,5.13,0.93,13.95,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Giannis Antetokounmpo,player_points_rebounds_assists,46.5,Over,Novig,122,0.4810,108,5.05,1.06,15.90,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Darius Acuff Jr.,player_rebounds,3.5,Over,Novig,102,0.5272,-112,4.91,1.23,18.45,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Mathew Barzal,player_shots_on_goal,2.5,Over,Novig,178,0.3843,160,4.81,0.69,10.35,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Nate Ament,player_rebounds,3.5,Over,Novig,102,0.5261,-111,4.69,1.18,17.70,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Walker Kessler,player_points,12.5,Over,Novig,125,0.4727,112,4.62,0.95,14.25,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Aaron Nesmith,player_assists,2.5,Over,Novig,160,0.4095,144,4.55,0.73,10.95,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Ausar Thompson,player_assists,5.5,Over,Novig,117,0.4893,104,4.49,0.98,14.70,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Danny Wolf,player_points,9.5,Over,Novig,125,0.4721,112,4.49,0.92,13.80,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Miles Bridges,player_points,14.5,Over,Novig,111,0.5025,-101,4.38,1.01,15.15,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Anthony Davis,player_assists,2.5,Over,Novig,138,0.4462,124,4.38,0.81,12.15,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Max Strus,player_assists,2.5,Over,Novig,156,0.4147,141,4.25,0.70,10.50,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Bam Adebayo,player_rebounds,8.5,Over,Novig,-108,0.5490,-122,4.22,1.17,17.55,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Luca Cagnoni,player_shots_on_goal,1.5,Over,Novig,144,0.4347,130,4.22,0.75,11.25,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,eca1b2343384636713f0f0e21860024e,New York Rangers @ Philadelphia Flyers,Matvei Michkov,player_shots_on_goal,2.5,Over,Novig,174,0.3873,158,4.13,0.61,9.15,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Jayson Tatum,player_rebounds,8.5,Over,Novig,144,0.4343,130,4.11,0.73,10.95,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,eca1b2343384636713f0f0e21860024e,New York Rangers @ Philadelphia Flyers,Travis Konecny,player_shots_on_goal,2.5,Over,Novig,156,0.4134,142,3.92,0.64,9.60,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Jayson Tatum,player_assists,7.5,Over,Novig,153,0.4180,139,3.87,0.65,9.75,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Mason Marchment,player_shots_on_goal,1.5,Over,Novig,111,0.5000,100,3.86,0.89,13.35,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Walker Kessler,player_rebounds,11.5,Over,Novig,133,0.4533,121,3.85,0.74,11.10,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Bobby Portis,player_rebounds,4.5,Over,Novig,113,0.4952,102,3.83,0.87,13.05,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Anthony Davis,player_rebounds,10.5,Over,Novig,113,0.4948,102,3.75,0.85,12.75,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jonathan Lekkerimäki,player_points,0.5,Over,BetMGM,105,0.5055,-102,3.63,0.86,12.90,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Pascal Siakam,player_points,22.5,Over,Novig,122,0.4743,111,3.59,0.75,11.25,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Jack Eichel,player_shots_on_goal,3.5,Over,Novig,144,0.4319,132,3.56,0.63,9.45,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Matas Buzelis,player_rebounds,5.5,Over,Novig,117,0.4847,106,3.51,0.77,11.55,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Will Smith,player_shots_on_goal,2.5,Over,Novig,178,0.3794,164,3.49,0.50,7.50,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Alex Wennberg,player_points,0.5,Under,BetMGM,-150,0.6210,-164,3.49,1.08,16.20,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,James Harden,player_rebounds,4.5,Over,Novig,130,0.4572,119,3.39,0.67,10.05,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,OG Anunoby,player_points_rebounds_assists,24.5,Over,Novig,113,0.4930,103,3.35,0.76,11.40,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jake LaRavia,player_rebounds,4.5,Over,Novig,130,0.4566,119,3.27,0.64,9.60,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Brock Boeser,player_points,0.5,Over,Novig,-133,0.5961,-148,3.11,1.06,15.90,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Brandon Miller,player_rebounds,4.5,Under,Novig,-115,0.5589,-127,3.06,0.90,13.50,PENDING,,,
-2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Dmitry Orlov,player_shots_on_goal,1.5,Over,Novig,217,0.3317,201,3.04,0.36,5.40,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Darius Garland,player_assists,6.5,Over,Novig,108,0.5158,-107,5.63,1.34,20.10,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Andrew Nembhard,player_assists,6.5,Over,Novig,-111,0.5606,-128,5.07,1.44,21.60,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Draymond Green,player_assists,5.5,Over,Novig,138,0.4484,123,4.88,0.91,13.65,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Alex Caruso,player_rebounds,4.5,Under,BetMGM,-140,0.6110,-157,4.75,1.50,22.50,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Trey Murphy III,player_assists,2.5,Under,Novig,111,0.5031,-101,4.51,1.04,15.60,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Isaiah Hartenstein,player_points_rebounds_assists,23.5,Over,Novig,117,0.4891,104,4.45,0.97,14.55,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Jayson Tatum,player_points,27.5,Over,Novig,120,0.4814,108,4.20,0.62,9.30,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kel'el Ware,player_points,13.5,Over,Novig,120,0.4805,108,4.02,0.86,12.90,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Lauri Markkanen,player_points,19.5,Over,Novig,108,0.5064,-103,3.71,0.88,13.20,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NHL,eca1b2343384636713f0f0e21860024e,New York Rangers @ Philadelphia Flyers,Adam Fox,player_shots_on_goal,1.5,Over,Novig,113,0.4945,102,3.68,0.83,12.45,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Cale Makar,player_shots_on_goal,2.5,Over,Novig,-120,0.5727,-134,3.59,1.10,16.50,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Fred VanVleet,player_rebounds,2.5,Under,BetMGM,-105,0.5297,-113,3.42,0.89,13.35,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Dylan Harper,player_points,19.5,Over,Novig,130,0.4571,119,3.38,0.66,9.90,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Terrence Shannon Jr.,player_assists,2.5,Under,BetMGM,-160,0.6361,-175,3.37,1.34,20.10,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Kyshawn George,player_assists,3.5,Over,Novig,-117,0.5648,-130,3.32,1.00,15.00,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Michael Porter Jr.,player_points_rebounds_assists,27.5,Over,Novig,104,0.5136,-106,3.19,0.78,11.70,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Zach LaVine,player_rebounds,3.5,Over,Novig,115,0.4876,105,3.17,0.71,10.65,PENDING,,,
-2026-12-16T18:00:30Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Gabriel Landeskog,player_points,0.5,Over,BetMGM,-125,0.5727,-134,3.09,0.96,14.40,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Kyrie Irving,player_points_rebounds_assists,29.5,Under,Novig,120,0.4995,100,8.13,1.50,22.50,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Cooper Flagg,player_points,27.5,Over,Novig,120,0.4978,101,7.76,1.50,22.50,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Saddiq Bey,player_points,8.5,Under,Novig,104,0.5297,-113,6.44,1.50,22.50,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Kyrie Irving,player_assists,5.5,Over,Novig,153,0.4254,135,5.71,0.50,7.50,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Day'Ron Sharpe,player_assists,3.5,Over,Novig,144,0.4393,128,5.32,0.95,14.25,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Kiefer Sherwood,player_shots_on_goal,1.5,Under,Novig,-106,0.5442,-119,4.24,1.15,17.25,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Jalen Suggs,player_points,14.5,Under,Novig,100,0.5282,-112,4.07,1.04,15.60,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Zach Edey,player_points,10.5,Over,Novig,133,0.4534,121,3.87,0.74,11.10,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Tyler Herro,player_assists,4.5,Over,DraftKings,104,0.5090,-104,3.83,0.92,13.80,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Dejounte Murray,player_points_rebounds_assists,21.5,Under,Novig,111,0.4990,100,3.66,0.69,10.35,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Amen Thompson,player_assists,3.5,Under,BetMGM,-120,0.5654,-130,3.66,1.09,16.35,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Kevin Huerter,player_assists,2.5,Over,Novig,-111,0.5529,-124,3.64,1.03,15.45,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Kevin Huerter,player_rebounds,2.5,Over,BetMGM,-125,0.5751,-135,3.52,0.97,14.55,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Ivan Barbashev,player_shots_on_goal,1.5,Over,Novig,106,0.5100,-104,3.46,0.84,12.60,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Darius Acuff Jr.,player_points,24.5,Over,Novig,120,0.4768,110,3.22,0.69,10.35,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Duncan Robinson,player_rebounds,2.5,Over,Novig,135,0.4467,124,3.20,0.60,9.00,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Desmond Bane,player_points_rebounds_assists,28.5,Under,Novig,113,0.4916,103,3.07,0.69,10.35,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Patrick Williams,player_points,5.5,Over,Novig,-102,0.5281,-112,3.06,0.80,12.00,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Ayo Dosunmu,player_assists,3.5,Over,DraftKings,105,0.5025,-101,3.02,0.71,10.65,PENDING,,,
-2026-12-16T19:00:28Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_points,14.5,Over,Novig,104,0.5127,-105,3.01,0.74,11.10,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Naz Reid,player_rebounds,8.5,Over,Novig,141,0.4455,124,5.51,1.00,15.00,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Aday Mara,player_rebounds,9.5,Over,Novig,130,0.4637,116,4.87,0.96,14.40,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Daniss Jenkins,player_rebounds,3.5,Over,Novig,130,0.4624,116,4.58,0.90,13.50,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Donovan Mitchell,player_points,25.5,Over,Novig,117,0.4894,104,4.52,0.99,14.85,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Day'Ron Sharpe,player_rebounds,8.5,Over,Novig,115,0.4931,103,4.33,0.97,14.55,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Noah Clowney,player_points,9.5,Over,Novig,122,0.4776,109,4.30,0.90,13.50,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Payton Pritchard,player_points_rebounds_assists,25.5,Over,Novig,108,0.5086,-104,4.18,0.99,14.85,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Anthony Black,player_assists,4.5,Over,Novig,-125,0.5859,-141,4.07,1.31,19.65,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Darius Garland,player_points,19.5,Over,Novig,113,0.4943,102,3.65,0.66,9.90,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Pelle Larsson,player_points,10.5,Over,Novig,120,0.4788,109,3.63,0.78,11.70,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Kyshawn George,player_rebounds,4.5,Over,Novig,100,0.5254,-111,3.53,0.91,13.65,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jonathan Lekkerimäki,player_points,0.5,Over,Novig,108,0.5055,-102,3.53,0.84,12.60,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Mikel Brown Jr.,player_rebounds,2.5,Over,Novig,-104,0.5350,-115,3.42,0.91,13.65,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Norman Powell,player_points,22.5,Under,Novig,113,0.4932,103,3.41,0.77,11.55,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kevin Durant,player_assists,4.5,Under,DraftKings,-133,0.5901,-144,3.38,1.12,16.80,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Goga Bitadze,player_rebounds,8.5,Over,Novig,144,0.4310,132,3.33,0.59,8.85,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Desmond Bane,player_rebounds,3.5,Over,Novig,-127,0.5856,-141,3.31,1.08,16.20,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Gabriel Landeskog,player_points,0.5,Over,Novig,-120,0.5712,-133,3.30,1.02,15.30,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Ryan Poehling,player_shots_on_goal,1.5,Over,Novig,133,0.4505,122,3.20,0.61,9.15,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Elias Pettersson,player_shots_on_goal,1.5,Under,Novig,104,0.5131,-105,3.10,0.76,11.40,PENDING,,,
-2026-12-16T20:00:23Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Jalen Smith,player_rebounds,7.5,Over,Novig,104,0.5128,-105,3.03,0.75,11.25,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jalen Duren,player_points,13.5,Over,Novig,122,0.4827,107,5.43,1.14,17.10,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Miles Bridges,player_assists,2.5,Over,Novig,100,0.5337,-114,5.16,0.99,14.85,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Tre Jones,player_assists,4.5,Over,Novig,111,0.5058,-102,5.07,1.17,17.55,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Domantas Sabonis,player_rebounds,11.5,Over,Novig,120,0.4841,107,4.80,1.02,15.30,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Giannis Antetokounmpo,player_rebounds,12.5,Over,Novig,135,0.4527,121,4.58,0.87,13.05,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Michael Porter Jr.,player_rebounds,6.5,Over,Novig,111,0.5020,-101,4.28,0.99,14.85,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Cooper Flagg,player_points,26.5,Over,Novig,104,0.5172,-107,3.92,0.50,7.50,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Karl-Anthony Towns,player_rebounds,12.5,Over,Novig,100,0.5269,-111,3.82,0.98,14.70,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Derik Queen,player_assists,2.5,Over,Novig,117,0.4859,106,3.76,0.82,12.30,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,De'Andre Hunter,player_points,14.5,Over,Novig,113,0.4944,102,3.66,0.83,12.45,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Keyonte George,player_points,18.5,Under,Novig,125,0.4682,114,3.61,0.74,11.10,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,James Harden,player_assists,6.5,Under,DraftKings,100,0.5180,-107,3.59,0.89,13.35,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Andrew Wiggins,player_rebounds,2.5,Over,Novig,120,0.4783,109,3.54,0.76,11.40,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jeremiah Fears,player_rebounds,3.5,Under,Novig,-106,0.5400,-117,3.44,0.94,14.10,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Zach Edey,player_points,9.5,Over,Novig,-104,0.5348,-115,3.38,0.90,13.50,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,R.J. Barrett,player_rebounds,4.5,Under,Novig,106,0.5087,-104,3.19,0.77,11.55,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Andrew Wiggins,player_points,7.5,Over,Novig,127,0.4622,116,3.18,0.64,9.60,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Isaiah Hartenstein,player_rebounds,11.5,Over,Novig,125,0.4658,115,3.09,0.63,9.45,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Daniel Gafford,player_points,13.5,Over,Novig,122,0.4720,112,3.09,0.65,9.75,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Mikel Brown Jr.,player_points,15.5,Over,Novig,102,0.5179,-107,3.05,0.77,11.55,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Jared McCain,player_points,15.5,Over,Novig,113,0.4915,103,3.05,0.69,10.35,PENDING,,,
-2026-12-16T21:00:27Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Moussa Diabate,player_points_rebounds_assists,22.5,Over,Novig,106,0.5077,-103,3.00,0.72,10.80,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Marcus Smart,player_points,7.5,Over,BetMGM,100,0.5289,-112,5.79,1.44,21.60,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Marcus Smart,player_points,7.5,Over,Novig,102,0.5289,-112,5.25,0.56,8.40,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Baylor Scheierman,player_rebounds,4.5,Over,BetMGM,120,0.4763,110,4.78,0.99,14.85,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kevin Durant,player_points_rebounds_assists,32.5,Over,Novig,117,0.4906,104,4.76,0.88,13.20,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Trae Young,player_assists,7.5,Over,Novig,-102,0.5336,-114,4.12,1.08,16.20,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Caleb Martin,player_points,7.5,Over,Novig,130,0.4603,117,4.10,0.81,12.15,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Derik Queen,player_points_rebounds_assists,20.5,Over,Novig,104,0.5181,-107,4.09,1.01,15.15,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Jabari Smith Jr,player_rebounds,6.5,Under,BetMGM,-120,0.5666,-131,3.87,1.16,17.40,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Brandin Podziemski,player_rebounds,5.5,Over,Novig,127,0.4645,115,3.70,0.74,11.10,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Paul George,player_rebounds,4.5,Over,Novig,-125,0.5837,-140,3.69,1.18,17.70,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Josh Hart,player_points,9.5,Over,Novig,122,0.4747,111,3.68,0.77,11.55,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Josh Hart,player_rebounds,7.5,Over,Novig,133,0.4520,121,3.55,0.68,10.20,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Naz Reid,player_rebounds,7.5,Over,Novig,-113,0.5560,-125,3.34,0.97,14.55,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Bam Adebayo,player_points,18.5,Over,Novig,100,0.5244,-110,3.32,0.83,12.45,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Cutter Gauthier,player_shots_on_goal,3.5,Over,Novig,-125,0.5809,-139,3.19,1.02,15.30,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Coby White,player_points,20.5,Over,Novig,111,0.4966,101,3.15,0.73,10.95,PENDING,,,
-2026-12-16T22:00:25Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Brice Sensabaugh,player_points,10.5,Under,Novig,111,0.4959,102,3.02,0.70,10.50,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Amen Thompson,player_assists,3.5,Under,Novig,-104,0.5504,-122,6.40,0.91,13.65,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Alex Caruso,player_rebounds,3.5,Over,Novig,-117,0.5755,-136,5.28,0.50,7.50,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Derrick Jones,player_rebounds,3.5,Over,Novig,-113,0.5655,-130,5.11,1.48,22.20,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Danny Wolf,player_points,8.5,Over,Novig,104,0.5230,-110,5.09,1.08,16.20,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Brandon Ingram,player_points_rebounds_assists,30.5,Over,Novig,113,0.4993,100,4.69,1.06,15.90,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Trae Young,player_points,14.5,Over,Novig,104,0.5198,-108,4.43,0.92,13.80,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Matas Buzelis,player_points,16.5,Over,Novig,117,0.4888,105,4.37,0.96,14.40,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jaden McDaniels,player_assists,3.5,Over,DraftKings,115,0.4849,106,4.26,0.92,13.80,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Ryan Conwell,player_points_rebounds_assists,11.5,Over,Novig,111,0.5019,-101,4.25,0.98,14.70,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Charles Bassey,player_rebounds,7.5,Over,Novig,108,0.5081,-103,4.07,0.97,14.55,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jordan Goodwin,player_assists,2.5,Over,Novig,125,0.4697,113,3.95,0.81,12.15,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Coby White,player_rebounds,3.5,Over,Novig,133,0.4536,120,3.91,0.75,11.25,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Tre Jones,player_points,12.5,Over,Novig,125,0.4689,113,3.78,0.77,11.55,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Brook Lopez,player_points,9.5,Over,Novig,111,0.4987,101,3.58,0.83,12.45,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,AJ Dybantsa,player_points,16.5,Over,DraftKings,-103,0.5253,-111,3.54,0.91,13.65,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Ja'Kobe Walter,player_points,9.5,Over,BetMGM,110,0.4923,103,3.37,0.76,11.40,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,De'Anthony Melton,player_rebounds,3.5,Over,Novig,-115,0.5605,-128,3.35,0.99,14.85,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Dylan Harper,player_rebounds,4.5,Over,Novig,100,0.5244,-110,3.34,0.85,12.75,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Bo Horvat,player_points,0.5,Over,Novig,-106,0.5387,-117,3.18,0.86,12.90,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Isaiah Jackson,player_rebounds,4.5,Over,Novig,122,0.4724,112,3.17,0.66,9.90,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Jusuf Nurkic,player_assists,5.5,Over,Novig,100,0.5233,-110,3.12,0.80,12.00,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Domantas Sabonis,player_points_rebounds_assists,27.5,Over,Novig,115,0.4870,105,3.05,0.68,10.20,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kel'el Ware,player_rebounds,9.5,Under,BetMGM,100,0.5150,-106,3.01,0.75,11.25,PENDING,,,
-2026-12-16T23:00:33Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Anthony Davis,player_rebounds,10.5,Under,DraftKings,-124,0.5702,-133,3.00,0.34,5.10,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Duncan Robinson,player_points,14.5,Over,Novig,115,0.5012,-100,6.05,1.35,20.25,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Payton Pritchard,player_rebounds,3.5,Over,Novig,138,0.4514,122,5.59,1.01,15.15,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jordan Goodwin,player_points_rebounds_assists,16.5,Over,Novig,122,0.4803,108,4.89,1.03,15.45,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jordan Goodwin,player_points,8.5,Over,Novig,113,0.5000,-100,4.83,0.16,2.40,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Nic Claxton,player_points,6.5,Under,Novig,122,0.4792,109,4.67,0.98,14.70,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Trey Murphy III,player_rebounds,4.5,Over,Novig,100,0.5291,-112,4.26,0.96,14.40,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,LaMelo Ball,player_assists,6.5,Over,BetMGM,100,0.5211,-109,4.22,1.05,15.75,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jalen Green,player_rebounds,3.5,Over,Novig,113,0.4968,101,4.17,0.95,14.25,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Isaiah Jackson,player_points,6.5,Over,Novig,115,0.4916,103,4.03,0.90,13.50,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_assists,1.5,Under,Novig,178,0.3812,162,3.98,0.57,8.55,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Max Strus,player_rebounds,3.5,Over,Novig,-102,0.5328,-114,3.97,1.04,15.60,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jeremiah Fears,player_assists,4.5,Over,Novig,-104,0.5373,-116,3.87,1.03,15.45,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Alex Killorn,player_shots_on_goal,1.5,Over,Novig,111,0.5000,100,3.86,0.89,13.35,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Bilal Coulibaly,player_points,5.5,Over,Novig,113,0.4951,102,3.81,0.86,12.90,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Karl-Anthony Towns,player_points_rebounds_assists,38.5,Over,Novig,115,0.4903,104,3.76,0.84,12.60,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Jarrett Allen,player_rebounds,7.5,Over,Novig,-111,0.5531,-124,3.67,1.04,15.60,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Daniss Jenkins,player_rebounds,3.5,Over,BetMGM,115,0.4819,108,3.60,0.78,11.70,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Domantas Sabonis,player_points,11.5,Over,Novig,122,0.4742,111,3.55,0.30,4.50,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Kenrich Williams,player_rebounds,4.5,Over,Novig,135,0.4482,123,3.55,0.67,10.05,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Charles Bassey,player_points,10.5,Over,Novig,104,0.5153,-106,3.53,0.87,13.05,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Keegan Murray,player_assists,1.5,Over,Novig,104,0.5142,-106,3.31,0.81,12.15,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Khaman Maluach,player_points,8.5,Under,BetMGM,-120,0.5633,-129,3.27,0.98,14.70,PENDING,,,
-2026-12-16T23:41:56Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Fred VanVleet,player_assists,5.5,Under,DraftKings,106,0.5005,-100,3.11,0.73,10.95,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Baylor Scheierman,player_rebounds,5.5,Over,Novig,135,0.4611,117,6.52,1.01,15.15,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,T.J. McConnell,player_assists,4.5,Under,BetMGM,-110,0.5544,-124,5.84,1.50,22.50,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Josh Giddey,player_rebounds,6.5,Over,Novig,-104,0.5370,-116,3.81,1.02,15.30,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Ivica Zubac,player_assists,2.5,Under,BetMGM,-155,0.6300,-170,3.64,1.41,21.15,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Linus Karlsson,player_shots_on_goal,1.5,Under,Novig,-115,0.5621,-128,3.63,1.07,16.05,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Donovan Mitchell,player_points,24.5,Over,Novig,100,0.5252,-111,3.49,0.89,13.35,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Dylan Harper,player_points,18.5,Over,Novig,106,0.5095,-104,3.37,0.49,7.35,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Julian Champagnie,player_rebounds,5.5,Over,Novig,133,0.4511,122,3.33,0.64,9.60,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Tristan da Silva,player_points_rebounds_assists,20.5,Under,Novig,115,0.4873,105,3.12,0.69,10.35,PENDING,,,
-2026-12-17T00:00:24Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Jakob Poeltl,player_rebounds,8.5,Over,Novig,125,0.4656,115,3.03,0.62,9.30,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Matisse Thybulle,player_rebounds,2.5,Over,BetMGM,138,0.4442,125,5.73,1.03,15.45,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jalen Green,player_assists,2.5,Over,Novig,-122,0.5881,-143,5.60,1.05,15.75,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Alperen Sengun,player_assists,7.5,Over,Novig,113,0.5015,-101,5.15,1.17,17.55,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jonathan Lekkerimäki,player_shots_on_goal,1.5,Over,Novig,113,0.5000,100,4.83,0.30,4.50,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Alperen Sengun,player_rebounds,9.5,Over,Novig,130,0.4617,117,4.42,0.83,12.45,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Keegan Murray,player_rebounds,5.5,Over,Novig,150,0.4251,135,4.39,0.75,11.25,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Cutter Gauthier,player_points,1.5,Under,Novig,-133,0.6035,-152,4.39,0.98,14.70,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Zach LaVine,player_points,17.5,Over,Novig,125,0.4716,112,4.38,0.90,13.50,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Mikael Granlund,player_shots_on_goal,1.5,Under,Novig,150,0.4235,136,4.00,0.68,10.20,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Zach LaVine,player_rebounds,3.5,Under,BetMGM,-125,0.5740,-135,3.33,0.39,5.85,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Davion Mitchell,player_points_rebounds_assists,23.5,Over,Novig,108,0.5045,-102,3.32,0.79,11.85,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Keyonte George,player_rebounds,3.5,Over,Novig,-104,0.5337,-114,3.16,0.84,12.60,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_rebounds,5.5,Over,Novig,115,0.4874,105,3.14,0.69,10.35,PENDING,,,
-2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Shai Gilgeous-Alexander,player_points_rebounds_assists,41.5,Over,Novig,106,0.5079,-103,3.05,0.74,11.10,PENDING,,,
-2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Austin Reaves,player_rebounds,4.5,Over,Novig,160,0.4208,138,7.42,1.19,17.85,PENDING,,,
-2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Ayo Dosunmu,player_rebounds,3.5,Over,Novig,-108,0.5551,-125,5.39,1.29,19.35,PENDING,,,
-2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jaden McDaniels,player_rebounds,5.5,Under,BetMGM,110,0.4981,101,4.61,1.04,15.60,PENDING,,,
-2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Luka Doncic,player_rebounds,6.5,Over,Novig,-108,0.5449,-120,3.45,0.95,14.25,PENDING,,,
-2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Rudy Gobert,player_assists,1.5,Under,BetMGM,130,0.4493,123,3.34,0.64,9.60,PENDING,,,
+2026-12-16T17:00:27Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jackson LaCombe,player_shots_on_goal,1.5,Over,Novig,138,0.4598,117,7.56,1.41,21.15,LOSS,0,-1.41,-21.15
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Alex Wennberg,player_shots_on_goal,1.5,Over,Novig,167,0.4045,147,6.01,0.92,13.80,LOSS,0,-0.92,-13.80
+2026-12-16T17:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Dejounte Murray,player_assists,4.5,Over,Novig,115,0.5002,-100,5.85,1.31,19.65,LOSS,1,-1.31,-19.65
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Tyler Toffoli,player_shots_on_goal,1.5,Under,Novig,100,0.5353,-115,5.49,1.41,21.15,WIN,1,1.37,20.52
+2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Luka Doncic,player_assists,7.5,Over,Novig,141,0.4439,125,5.13,0.93,13.95,LOSS,4,-0.93,-13.95
+2026-12-16T17:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Giannis Antetokounmpo,player_points_rebounds_assists,46.5,Over,Novig,122,0.4810,108,5.05,1.06,15.90,LOSS,35,-1.06,-15.90
+2026-12-16T17:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Darius Acuff Jr.,player_rebounds,3.5,Over,Novig,102,0.5272,-112,4.91,1.23,18.45,LOSS,3,-1.23,-18.45
+2026-12-16T17:00:27Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Mathew Barzal,player_shots_on_goal,2.5,Over,Novig,178,0.3843,160,4.81,0.69,10.35,LOSS,2,-0.69,-10.35
+2026-12-16T17:00:27Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Nate Ament,player_rebounds,3.5,Over,Novig,102,0.5261,-111,4.69,1.18,17.70,VOID,DNP,0.00,0.00
+2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Walker Kessler,player_points,12.5,Over,Novig,125,0.4727,112,4.62,0.95,14.25,LOSS,7,-0.95,-14.25
+2026-12-16T17:00:27Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Aaron Nesmith,player_assists,2.5,Over,Novig,160,0.4095,144,4.55,0.73,10.95,LOSS,2,-0.73,-10.95
+2026-12-16T17:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Ausar Thompson,player_assists,5.5,Over,Novig,117,0.4893,104,4.49,0.98,14.70,LOSS,5,-0.98,-14.70
+2026-12-16T17:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Danny Wolf,player_points,9.5,Over,Novig,125,0.4721,112,4.49,0.92,13.80,WIN,10,1.12,16.74
+2026-12-16T17:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Miles Bridges,player_points,14.5,Over,Novig,111,0.5025,-101,4.38,1.01,15.15,LOSS,12,-1.01,-15.15
+2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Anthony Davis,player_assists,2.5,Over,Novig,138,0.4462,124,4.38,0.81,12.15,WIN,3,1.08,16.27
+2026-12-16T17:00:27Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Max Strus,player_assists,2.5,Over,Novig,156,0.4147,141,4.25,0.70,10.50,LOSS,0,-0.70,-10.50
+2026-12-16T17:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Bam Adebayo,player_rebounds,8.5,Over,Novig,-108,0.5490,-122,4.22,1.17,17.55,LOSS,5,-1.17,-17.55
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Luca Cagnoni,player_shots_on_goal,1.5,Over,Novig,144,0.4347,130,4.22,0.75,11.25,LOSS,1,-0.75,-11.25
+2026-12-16T17:00:27Z,2026-12-16,NHL,eca1b2343384636713f0f0e21860024e,New York Rangers @ Philadelphia Flyers,Matvei Michkov,player_shots_on_goal,2.5,Over,Novig,174,0.3873,158,4.13,0.61,9.15,LOSS,2,-0.61,-9.15
+2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Jayson Tatum,player_rebounds,8.5,Over,Novig,144,0.4343,130,4.11,0.73,10.95,LOSS,7,-0.73,-10.95
+2026-12-16T17:00:27Z,2026-12-16,NHL,eca1b2343384636713f0f0e21860024e,New York Rangers @ Philadelphia Flyers,Travis Konecny,player_shots_on_goal,2.5,Over,Novig,156,0.4134,142,3.92,0.64,9.60,LOSS,1,-0.64,-9.60
+2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Jayson Tatum,player_assists,7.5,Over,Novig,153,0.4180,139,3.87,0.65,9.75,LOSS,6,-0.65,-9.75
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Mason Marchment,player_shots_on_goal,1.5,Over,Novig,111,0.5000,100,3.86,0.89,13.35,LOSS,0,-0.89,-13.35
+2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Walker Kessler,player_rebounds,11.5,Over,Novig,133,0.4533,121,3.85,0.74,11.10,WIN,12,0.96,14.33
+2026-12-16T17:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Bobby Portis,player_rebounds,4.5,Over,Novig,113,0.4952,102,3.83,0.87,13.05,LOSS,4,-0.87,-13.05
+2026-12-16T17:00:27Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Anthony Davis,player_rebounds,10.5,Over,Novig,113,0.4948,102,3.75,0.85,12.75,WIN,19,0.93,13.98
+2026-12-16T17:00:27Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jonathan Lekkerimäki,player_points,0.5,Over,BetMGM,105,0.5055,-102,3.63,0.86,12.90,LOSS,0,-0.86,-12.90
+2026-12-16T17:00:27Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Pascal Siakam,player_points,22.5,Over,Novig,122,0.4743,111,3.59,0.75,11.25,LOSS,14,-0.75,-11.25
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Jack Eichel,player_shots_on_goal,3.5,Over,Novig,144,0.4319,132,3.56,0.63,9.45,LOSS,3,-0.63,-9.45
+2026-12-16T17:00:27Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Matas Buzelis,player_rebounds,5.5,Over,Novig,117,0.4847,106,3.51,0.77,11.55,LOSS,3,-0.77,-11.55
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Will Smith,player_shots_on_goal,2.5,Over,Novig,178,0.3794,164,3.49,0.50,7.50,LOSS,1,-0.50,-7.50
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Alex Wennberg,player_points,0.5,Under,BetMGM,-150,0.6210,-164,3.49,1.08,16.20,WIN,0,0.72,10.80
+2026-12-16T17:00:27Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,James Harden,player_rebounds,4.5,Over,Novig,130,0.4572,119,3.39,0.67,10.05,LOSS,4,-0.67,-10.05
+2026-12-16T17:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,OG Anunoby,player_points_rebounds_assists,24.5,Over,Novig,113,0.4930,103,3.35,0.76,11.40,WIN,32,0.83,12.50
+2026-12-16T17:00:27Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jake LaRavia,player_rebounds,4.5,Over,Novig,130,0.4566,119,3.27,0.64,9.60,LOSS,4,-0.64,-9.60
+2026-12-16T17:00:27Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Brock Boeser,player_points,0.5,Over,Novig,-133,0.5961,-148,3.11,1.06,15.90,LOSS,0,-1.06,-15.90
+2026-12-16T17:00:27Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Brandon Miller,player_rebounds,4.5,Under,Novig,-115,0.5589,-127,3.06,0.90,13.50,LOSS,13,-0.90,-13.50
+2026-12-16T17:00:27Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Dmitry Orlov,player_shots_on_goal,1.5,Over,Novig,217,0.3317,201,3.04,0.36,5.40,WIN,3,0.76,11.37
+2026-12-16T18:00:30Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Darius Garland,player_assists,6.5,Over,Novig,108,0.5158,-107,5.63,1.34,20.10,LOSS,6,-1.34,-20.10
+2026-12-16T18:00:30Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Andrew Nembhard,player_assists,6.5,Over,Novig,-111,0.5606,-128,5.07,1.44,21.60,LOSS,6,-1.44,-21.60
+2026-12-16T18:00:30Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Draymond Green,player_assists,5.5,Over,Novig,138,0.4484,123,4.88,0.91,13.65,LOSS,5,-0.91,-13.65
+2026-12-16T18:00:30Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Alex Caruso,player_rebounds,4.5,Under,BetMGM,-140,0.6110,-157,4.75,1.50,22.50,WIN,3,1.07,16.07
+2026-12-16T18:00:30Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Trey Murphy III,player_assists,2.5,Under,Novig,111,0.5031,-101,4.51,1.04,15.60,LOSS,3,-1.04,-15.60
+2026-12-16T18:00:30Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Isaiah Hartenstein,player_points_rebounds_assists,23.5,Over,Novig,117,0.4891,104,4.45,0.97,14.55,VOID,DNP,0.00,0.00
+2026-12-16T18:00:30Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Jayson Tatum,player_points,27.5,Over,Novig,120,0.4814,108,4.20,0.62,9.30,WIN,36,0.72,10.83
+2026-12-16T18:00:30Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kel'el Ware,player_points,13.5,Over,Novig,120,0.4805,108,4.02,0.86,12.90,LOSS,7,-0.86,-12.90
+2026-12-16T18:00:30Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Lauri Markkanen,player_points,19.5,Over,Novig,108,0.5064,-103,3.71,0.88,13.20,LOSS,11,-0.88,-13.20
+2026-12-16T18:00:30Z,2026-12-16,NHL,eca1b2343384636713f0f0e21860024e,New York Rangers @ Philadelphia Flyers,Adam Fox,player_shots_on_goal,1.5,Over,Novig,113,0.4945,102,3.68,0.83,12.45,LOSS,1,-0.83,-12.45
+2026-12-16T18:00:30Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Cale Makar,player_shots_on_goal,2.5,Over,Novig,-120,0.5727,-134,3.59,1.10,16.50,WIN,5,0.89,13.34
+2026-12-16T18:00:30Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Fred VanVleet,player_rebounds,2.5,Under,BetMGM,-105,0.5297,-113,3.42,0.89,13.35,LOSS,3,-0.89,-13.35
+2026-12-16T18:00:30Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Dylan Harper,player_points,19.5,Over,Novig,130,0.4571,119,3.38,0.66,9.90,LOSS,17,-0.66,-9.90
+2026-12-16T18:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Terrence Shannon Jr.,player_assists,2.5,Under,BetMGM,-160,0.6361,-175,3.37,1.34,20.10,VOID,DNP,0.00,0.00
+2026-12-16T18:00:30Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Kyshawn George,player_assists,3.5,Over,Novig,-117,0.5648,-130,3.32,1.00,15.00,LOSS,1,-1.00,-15.00
+2026-12-16T18:00:30Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Michael Porter Jr.,player_points_rebounds_assists,27.5,Over,Novig,104,0.5136,-106,3.19,0.78,11.70,LOSS,21,-0.78,-11.70
+2026-12-16T18:00:30Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Zach LaVine,player_rebounds,3.5,Over,Novig,115,0.4876,105,3.17,0.71,10.65,LOSS,3,-0.71,-10.65
+2026-12-16T18:00:30Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Gabriel Landeskog,player_points,0.5,Over,BetMGM,-125,0.5727,-134,3.09,0.96,14.40,LOSS,0,-0.96,-14.40
+2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Kyrie Irving,player_points_rebounds_assists,29.5,Under,Novig,120,0.4995,100,8.13,1.50,22.50,WIN,11,1.75,26.20
+2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Cooper Flagg,player_points,27.5,Over,Novig,120,0.4978,101,7.76,1.50,22.50,WIN,35,1.75,26.20
+2026-12-16T19:00:28Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Saddiq Bey,player_points,8.5,Under,Novig,104,0.5297,-113,6.44,1.50,22.50,LOSS,15,-1.50,-22.50
+2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Kyrie Irving,player_assists,5.5,Over,Novig,153,0.4254,135,5.71,0.50,7.50,LOSS,4,-0.50,-7.50
+2026-12-16T19:00:28Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Day'Ron Sharpe,player_assists,3.5,Over,Novig,144,0.4393,128,5.32,0.95,14.25,WIN,6,1.33,19.92
+2026-12-16T19:00:28Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Kiefer Sherwood,player_shots_on_goal,1.5,Under,Novig,-106,0.5442,-119,4.24,1.15,17.25,LOSS,3,-1.15,-17.25
+2026-12-16T19:00:28Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Jalen Suggs,player_points,14.5,Under,Novig,100,0.5282,-112,4.07,1.04,15.60,WIN,11,1.01,15.14
+2026-12-16T19:00:28Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Zach Edey,player_points,10.5,Over,Novig,133,0.4534,121,3.87,0.74,11.10,LOSS,6,-0.74,-11.10
+2026-12-16T19:00:28Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Tyler Herro,player_assists,4.5,Over,DraftKings,104,0.5090,-104,3.83,0.92,13.80,LOSS,1,-0.92,-13.80
+2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Dejounte Murray,player_points_rebounds_assists,21.5,Under,Novig,111,0.4990,100,3.66,0.69,10.35,WIN,12,0.74,11.15
+2026-12-16T19:00:28Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Amen Thompson,player_assists,3.5,Under,BetMGM,-120,0.5654,-130,3.66,1.09,16.35,LOSS,5,-1.09,-16.35
+2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Kevin Huerter,player_assists,2.5,Over,Novig,-111,0.5529,-124,3.64,1.03,15.45,WIN,3,0.90,13.51
+2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Kevin Huerter,player_rebounds,2.5,Over,BetMGM,-125,0.5751,-135,3.52,0.97,14.55,WIN,3,0.78,11.64
+2026-12-16T19:00:28Z,2026-12-16,NHL,8c681e403be2a64a5d683474c05c3487,San Jose Sharks @ Vegas Golden Knights,Ivan Barbashev,player_shots_on_goal,1.5,Over,Novig,106,0.5100,-104,3.46,0.84,12.60,LOSS,0,-0.84,-12.60
+2026-12-16T19:00:28Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Darius Acuff Jr.,player_points,24.5,Over,Novig,120,0.4768,110,3.22,0.69,10.35,LOSS,10,-0.69,-10.35
+2026-12-16T19:00:28Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Duncan Robinson,player_rebounds,2.5,Over,Novig,135,0.4467,124,3.20,0.60,9.00,WIN,3,0.79,11.79
+2026-12-16T19:00:28Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Desmond Bane,player_points_rebounds_assists,28.5,Under,Novig,113,0.4916,103,3.07,0.69,10.35,WIN,28,0.76,11.35
+2026-12-16T19:00:28Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Patrick Williams,player_points,5.5,Over,Novig,-102,0.5281,-112,3.06,0.80,12.00,WIN,11,0.76,11.42
+2026-12-16T19:00:28Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Ayo Dosunmu,player_assists,3.5,Over,DraftKings,105,0.5025,-101,3.02,0.71,10.65,LOSS,3,-0.71,-10.65
+2026-12-16T19:00:28Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_points,14.5,Over,Novig,104,0.5127,-105,3.01,0.74,11.10,WIN,18,0.75,11.20
+2026-12-16T20:00:23Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Naz Reid,player_rebounds,8.5,Over,Novig,141,0.4455,124,5.51,1.00,15.00,LOSS,6,-1.00,-15.00
+2026-12-16T20:00:23Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Aday Mara,player_rebounds,9.5,Over,Novig,130,0.4637,116,4.87,0.96,14.40,LOSS,8,-0.96,-14.40
+2026-12-16T20:00:23Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Daniss Jenkins,player_rebounds,3.5,Over,Novig,130,0.4624,116,4.58,0.90,13.50,WIN,5,1.14,17.03
+2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Donovan Mitchell,player_points,25.5,Over,Novig,117,0.4894,104,4.52,0.99,14.85,LOSS,18,-0.99,-14.85
+2026-12-16T20:00:23Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Day'Ron Sharpe,player_rebounds,8.5,Over,Novig,115,0.4931,103,4.33,0.97,14.55,WIN,11,1.08,16.24
+2026-12-16T20:00:23Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Noah Clowney,player_points,9.5,Over,Novig,122,0.4776,109,4.30,0.90,13.50,LOSS,3,-0.90,-13.50
+2026-12-16T20:00:23Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Payton Pritchard,player_points_rebounds_assists,25.5,Over,Novig,108,0.5086,-104,4.18,0.99,14.85,VOID,DNP,0.00,0.00
+2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Anthony Black,player_assists,4.5,Over,Novig,-125,0.5859,-141,4.07,1.31,19.65,LOSS,1,-1.31,-19.65
+2026-12-16T20:00:23Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Darius Garland,player_points,19.5,Over,Novig,113,0.4943,102,3.65,0.66,9.90,LOSS,10,-0.66,-9.90
+2026-12-16T20:00:23Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Pelle Larsson,player_points,10.5,Over,Novig,120,0.4788,109,3.63,0.78,11.70,LOSS,8,-0.78,-11.70
+2026-12-16T20:00:23Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Kyshawn George,player_rebounds,4.5,Over,Novig,100,0.5254,-111,3.53,0.91,13.65,LOSS,2,-0.91,-13.65
+2026-12-16T20:00:23Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jonathan Lekkerimäki,player_points,0.5,Over,Novig,108,0.5055,-102,3.53,0.84,12.60,LOSS,0,-0.84,-12.60
+2026-12-16T20:00:23Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Mikel Brown Jr.,player_rebounds,2.5,Over,Novig,-104,0.5350,-115,3.42,0.91,13.65,LOSS,2,-0.91,-13.65
+2026-12-16T20:00:23Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Norman Powell,player_points,22.5,Under,Novig,113,0.4932,103,3.41,0.77,11.55,WIN,14,0.84,12.67
+2026-12-16T20:00:23Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kevin Durant,player_assists,4.5,Under,DraftKings,-133,0.5901,-144,3.38,1.12,16.80,WIN,3,0.84,12.63
+2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Goga Bitadze,player_rebounds,8.5,Over,Novig,144,0.4310,132,3.33,0.59,8.85,WIN,9,0.82,12.37
+2026-12-16T20:00:23Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Desmond Bane,player_rebounds,3.5,Over,Novig,-127,0.5856,-141,3.31,1.08,16.20,LOSS,3,-1.08,-16.20
+2026-12-16T20:00:23Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Gabriel Landeskog,player_points,0.5,Over,Novig,-120,0.5712,-133,3.30,1.02,15.30,LOSS,0,-1.02,-15.30
+2026-12-16T20:00:23Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Ryan Poehling,player_shots_on_goal,1.5,Over,Novig,133,0.4505,122,3.20,0.61,9.15,LOSS,1,-0.61,-9.15
+2026-12-16T20:00:23Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Elias Pettersson,player_shots_on_goal,1.5,Under,Novig,104,0.5131,-105,3.10,0.76,11.40,WIN,0,0.77,11.51
+2026-12-16T20:00:23Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Jalen Smith,player_rebounds,7.5,Over,Novig,104,0.5128,-105,3.03,0.75,11.25,WIN,8,0.76,11.35
+2026-12-16T21:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jalen Duren,player_points,13.5,Over,Novig,122,0.4827,107,5.43,1.14,17.10,LOSS,11,-1.14,-17.10
+2026-12-16T21:00:27Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Miles Bridges,player_assists,2.5,Over,Novig,100,0.5337,-114,5.16,0.99,14.85,WIN,3,0.96,14.41
+2026-12-16T21:00:27Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Tre Jones,player_assists,4.5,Over,Novig,111,0.5058,-102,5.07,1.17,17.55,WIN,11,1.26,18.91
+2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Domantas Sabonis,player_rebounds,11.5,Over,Novig,120,0.4841,107,4.80,1.02,15.30,LOSS,10,-1.02,-15.30
+2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Giannis Antetokounmpo,player_rebounds,12.5,Over,Novig,135,0.4527,121,4.58,0.87,13.05,WIN,20,1.14,17.10
+2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Michael Porter Jr.,player_rebounds,6.5,Over,Novig,111,0.5020,-101,4.28,0.99,14.85,LOSS,5,-0.99,-14.85
+2026-12-16T21:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Cooper Flagg,player_points,26.5,Over,Novig,104,0.5172,-107,3.92,0.50,7.50,WIN,35,0.50,7.57
+2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Karl-Anthony Towns,player_rebounds,12.5,Over,Novig,100,0.5269,-111,3.82,0.98,14.70,LOSS,11,-0.98,-14.70
+2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Derik Queen,player_assists,2.5,Over,Novig,117,0.4859,106,3.76,0.82,12.30,LOSS,1,-0.82,-12.30
+2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,De'Andre Hunter,player_points,14.5,Over,Novig,113,0.4944,102,3.66,0.83,12.45,LOSS,14,-0.83,-12.45
+2026-12-16T21:00:27Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Keyonte George,player_points,18.5,Under,Novig,125,0.4682,114,3.61,0.74,11.10,WIN,17,0.90,13.47
+2026-12-16T21:00:27Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,James Harden,player_assists,6.5,Under,DraftKings,100,0.5180,-107,3.59,0.89,13.35,LOSS,7,-0.89,-13.35
+2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Andrew Wiggins,player_rebounds,2.5,Over,Novig,120,0.4783,109,3.54,0.76,11.40,LOSS,2,-0.76,-11.40
+2026-12-16T21:00:27Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jeremiah Fears,player_rebounds,3.5,Under,Novig,-106,0.5400,-117,3.44,0.94,14.10,LOSS,5,-0.94,-14.10
+2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Zach Edey,player_points,9.5,Over,Novig,-104,0.5348,-115,3.38,0.90,13.50,LOSS,6,-0.90,-13.50
+2026-12-16T21:00:27Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,R.J. Barrett,player_rebounds,4.5,Under,Novig,106,0.5087,-104,3.19,0.77,11.55,WIN,4,0.79,11.88
+2026-12-16T21:00:27Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Andrew Wiggins,player_points,7.5,Over,Novig,127,0.4622,116,3.18,0.64,9.60,LOSS,3,-0.64,-9.60
+2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Isaiah Hartenstein,player_rebounds,11.5,Over,Novig,125,0.4658,115,3.09,0.63,9.45,VOID,DNP,0.00,0.00
+2026-12-16T21:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Daniel Gafford,player_points,13.5,Over,Novig,122,0.4720,112,3.09,0.65,9.75,LOSS,9,-0.65,-9.75
+2026-12-16T21:00:27Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Mikel Brown Jr.,player_points,15.5,Over,Novig,102,0.5179,-107,3.05,0.77,11.55,WIN,21,0.76,11.43
+2026-12-16T21:00:27Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Jared McCain,player_points,15.5,Over,Novig,113,0.4915,103,3.05,0.69,10.35,WIN,16,0.76,11.35
+2026-12-16T21:00:27Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Moussa Diabate,player_points_rebounds_assists,22.5,Over,Novig,106,0.5077,-103,3.00,0.72,10.80,LOSS,20,-0.72,-10.80
+2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Marcus Smart,player_points,7.5,Over,BetMGM,100,0.5289,-112,5.79,1.44,21.60,LOSS,7,-1.44,-21.60
+2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Marcus Smart,player_points,7.5,Over,Novig,102,0.5289,-112,5.25,0.56,8.40,LOSS,7,-0.56,-8.40
+2026-12-16T22:00:25Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Baylor Scheierman,player_rebounds,4.5,Over,BetMGM,120,0.4763,110,4.78,0.99,14.85,WIN,7,1.19,17.82
+2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kevin Durant,player_points_rebounds_assists,32.5,Over,Novig,117,0.4906,104,4.76,0.88,13.20,LOSS,25,-0.88,-13.20
+2026-12-16T22:00:25Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Trae Young,player_assists,7.5,Over,Novig,-102,0.5336,-114,4.12,1.08,16.20,WIN,12,1.03,15.41
+2026-12-16T22:00:25Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Caleb Martin,player_points,7.5,Over,Novig,130,0.4603,117,4.10,0.81,12.15,WIN,11,1.02,15.33
+2026-12-16T22:00:25Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Derik Queen,player_points_rebounds_assists,20.5,Over,Novig,104,0.5181,-107,4.09,1.01,15.15,LOSS,12,-1.01,-15.15
+2026-12-16T22:00:25Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Jabari Smith Jr,player_rebounds,6.5,Under,BetMGM,-120,0.5666,-131,3.87,1.16,17.40,LOSS,10,-1.16,-17.40
+2026-12-16T22:00:25Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Brandin Podziemski,player_rebounds,5.5,Over,Novig,127,0.4645,115,3.70,0.74,11.10,LOSS,4,-0.74,-11.10
+2026-12-16T22:00:25Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Paul George,player_rebounds,4.5,Over,Novig,-125,0.5837,-140,3.69,1.18,17.70,VOID,DNP,0.00,0.00
+2026-12-16T22:00:25Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Josh Hart,player_points,9.5,Over,Novig,122,0.4747,111,3.68,0.77,11.55,WIN,18,0.91,13.68
+2026-12-16T22:00:25Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Josh Hart,player_rebounds,7.5,Over,Novig,133,0.4520,121,3.55,0.68,10.20,LOSS,4,-0.68,-10.20
+2026-12-16T22:00:25Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Naz Reid,player_rebounds,7.5,Over,Novig,-113,0.5560,-125,3.34,0.97,14.55,LOSS,6,-0.97,-14.55
+2026-12-16T22:00:25Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Bam Adebayo,player_points,18.5,Over,Novig,100,0.5244,-110,3.32,0.83,12.45,WIN,30,0.81,12.08
+2026-12-16T22:00:25Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Cutter Gauthier,player_shots_on_goal,3.5,Over,Novig,-125,0.5809,-139,3.19,1.02,15.30,WIN,8,0.79,11.88
+2026-12-16T22:00:25Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Coby White,player_points,20.5,Over,Novig,111,0.4966,101,3.15,0.73,10.95,WIN,21,0.79,11.80
+2026-12-16T22:00:25Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Brice Sensabaugh,player_points,10.5,Under,Novig,111,0.4959,102,3.02,0.70,10.50,LOSS,13,-0.70,-10.50
+2026-12-16T23:00:33Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Amen Thompson,player_assists,3.5,Under,Novig,-104,0.5504,-122,6.40,0.91,13.65,LOSS,5,-0.91,-13.65
+2026-12-16T23:00:33Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Alex Caruso,player_rebounds,3.5,Over,Novig,-117,0.5755,-136,5.28,0.50,7.50,LOSS,3,-0.50,-7.50
+2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Derrick Jones,player_rebounds,3.5,Over,Novig,-113,0.5655,-130,5.11,1.48,22.20,LOSS,3,-1.48,-22.20
+2026-12-16T23:00:33Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Danny Wolf,player_points,8.5,Over,Novig,104,0.5230,-110,5.09,1.08,16.20,WIN,10,1.09,16.35
+2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Brandon Ingram,player_points_rebounds_assists,30.5,Over,Novig,113,0.4993,100,4.69,1.06,15.90,LOSS,17,-1.06,-15.90
+2026-12-16T23:00:33Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Trae Young,player_points,14.5,Over,Novig,104,0.5198,-108,4.43,0.92,13.80,WIN,17,0.93,13.93
+2026-12-16T23:00:33Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Matas Buzelis,player_points,16.5,Over,Novig,117,0.4888,105,4.37,0.96,14.40,WIN,19,1.09,16.35
+2026-12-16T23:00:33Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jaden McDaniels,player_assists,3.5,Over,DraftKings,115,0.4849,106,4.26,0.92,13.80,WIN,4,1.06,15.87
+2026-12-16T23:00:33Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Ryan Conwell,player_points_rebounds_assists,11.5,Over,Novig,111,0.5019,-101,4.25,0.98,14.70,WIN,15,1.06,15.84
+2026-12-16T23:00:33Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Charles Bassey,player_rebounds,7.5,Over,Novig,108,0.5081,-103,4.07,0.97,14.55,LOSS,6,-0.97,-14.55
+2026-12-16T23:00:33Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jordan Goodwin,player_assists,2.5,Over,Novig,125,0.4697,113,3.95,0.81,12.15,WIN,7,0.98,14.74
+2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Coby White,player_rebounds,3.5,Over,Novig,133,0.4536,120,3.91,0.75,11.25,WIN,5,0.97,14.52
+2026-12-16T23:00:33Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Tre Jones,player_points,12.5,Over,Novig,125,0.4689,113,3.78,0.77,11.55,WIN,13,0.93,14.01
+2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Brook Lopez,player_points,9.5,Over,Novig,111,0.4987,101,3.58,0.83,12.45,LOSS,7,-0.83,-12.45
+2026-12-16T23:00:33Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,AJ Dybantsa,player_points,16.5,Over,DraftKings,-103,0.5253,-111,3.54,0.91,13.65,WIN,19,0.88,13.25
+2026-12-16T23:00:33Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Ja'Kobe Walter,player_points,9.5,Over,BetMGM,110,0.4923,103,3.37,0.76,11.40,WIN,12,0.84,12.54
+2026-12-16T23:00:33Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,De'Anthony Melton,player_rebounds,3.5,Over,Novig,-115,0.5605,-128,3.35,0.99,14.85,VOID,DNP,0.00,0.00
+2026-12-16T23:00:33Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Dylan Harper,player_rebounds,4.5,Over,Novig,100,0.5244,-110,3.34,0.85,12.75,LOSS,4,-0.85,-12.75
+2026-12-16T23:00:33Z,2026-12-16,NHL,7271b9962406c9e10dd72674d962e942,New York Islanders @ Colorado Avalanche,Bo Horvat,player_points,0.5,Over,Novig,-106,0.5387,-117,3.18,0.86,12.90,LOSS,0,-0.86,-12.90
+2026-12-16T23:00:33Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Isaiah Jackson,player_rebounds,4.5,Over,Novig,122,0.4724,112,3.17,0.66,9.90,WIN,7,0.78,11.72
+2026-12-16T23:00:33Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Jusuf Nurkic,player_assists,5.5,Over,Novig,100,0.5233,-110,3.12,0.80,12.00,LOSS,2,-0.80,-12.00
+2026-12-16T23:00:33Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Domantas Sabonis,player_points_rebounds_assists,27.5,Over,Novig,115,0.4870,105,3.05,0.68,10.20,LOSS,24,-0.68,-10.20
+2026-12-16T23:00:33Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Kel'el Ware,player_rebounds,9.5,Under,BetMGM,100,0.5150,-106,3.01,0.75,11.25,WIN,9,0.75,11.25
+2026-12-16T23:00:33Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Anthony Davis,player_rebounds,10.5,Under,DraftKings,-124,0.5702,-133,3.00,0.34,5.10,LOSS,19,-0.34,-5.10
+2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Duncan Robinson,player_points,14.5,Over,Novig,115,0.5012,-100,6.05,1.35,20.25,WIN,17,1.51,22.60
+2026-12-16T23:41:56Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Payton Pritchard,player_rebounds,3.5,Over,Novig,138,0.4514,122,5.59,1.01,15.15,VOID,DNP,0.00,0.00
+2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jordan Goodwin,player_points_rebounds_assists,16.5,Over,Novig,122,0.4803,108,4.89,1.03,15.45,WIN,21,1.22,18.29
+2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Jordan Goodwin,player_points,8.5,Over,Novig,113,0.5000,-100,4.83,0.16,2.40,LOSS,6,-0.16,-2.40
+2026-12-16T23:41:56Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Nic Claxton,player_points,6.5,Under,Novig,122,0.4792,109,4.67,0.98,14.70,WIN,6,1.16,17.40
+2026-12-16T23:41:56Z,2026-12-16,NBA,2b68e7dbac365b07cf0f50bb3b6ae033,Dallas Mavericks @ Brooklyn Nets,Trey Murphy III,player_rebounds,4.5,Over,Novig,100,0.5291,-112,4.26,0.96,14.40,WIN,5,0.93,13.97
+2026-12-16T23:41:56Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,LaMelo Ball,player_assists,6.5,Over,BetMGM,100,0.5211,-109,4.22,1.05,15.75,WIN,17,1.05,15.75
+2026-12-16T23:41:56Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jalen Green,player_rebounds,3.5,Over,Novig,113,0.4968,101,4.17,0.95,14.25,LOSS,2,-0.95,-14.25
+2026-12-16T23:41:56Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Isaiah Jackson,player_points,6.5,Over,Novig,115,0.4916,103,4.03,0.90,13.50,LOSS,4,-0.90,-13.50
+2026-12-16T23:41:56Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_assists,1.5,Under,Novig,178,0.3812,162,3.98,0.57,8.55,LOSS,2,-0.57,-8.55
+2026-12-16T23:41:56Z,2026-12-16,NBA,7cf4e4adc40a4d2ac7eeaae1ef52e091,Los Angeles Clippers @ Charlotte Hornets,Max Strus,player_rebounds,3.5,Over,Novig,-102,0.5328,-114,3.97,1.04,15.60,LOSS,3,-1.04,-15.60
+2026-12-16T23:41:56Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jeremiah Fears,player_assists,4.5,Over,Novig,-104,0.5373,-116,3.87,1.03,15.45,WIN,5,0.96,14.42
+2026-12-16T23:41:56Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Alex Killorn,player_shots_on_goal,1.5,Over,Novig,111,0.5000,100,3.86,0.89,13.35,WIN,2,0.96,14.38
+2026-12-16T23:41:56Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Bilal Coulibaly,player_points,5.5,Over,Novig,113,0.4951,102,3.81,0.86,12.90,WIN,6,0.94,14.15
+2026-12-16T23:41:56Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Karl-Anthony Towns,player_points_rebounds_assists,38.5,Over,Novig,115,0.4903,104,3.76,0.84,12.60,LOSS,31,-0.84,-12.60
+2026-12-16T23:41:56Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Jarrett Allen,player_rebounds,7.5,Over,Novig,-111,0.5531,-124,3.67,1.04,15.60,LOSS,7,-1.04,-15.60
+2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Daniss Jenkins,player_rebounds,3.5,Over,BetMGM,115,0.4819,108,3.60,0.78,11.70,WIN,5,0.90,13.45
+2026-12-16T23:41:56Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Domantas Sabonis,player_points,11.5,Over,Novig,122,0.4742,111,3.55,0.30,4.50,WIN,12,0.36,5.33
+2026-12-16T23:41:56Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Kenrich Williams,player_rebounds,4.5,Over,Novig,135,0.4482,123,3.55,0.67,10.05,LOSS,3,-0.67,-10.05
+2026-12-16T23:41:56Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Charles Bassey,player_points,10.5,Over,Novig,104,0.5153,-106,3.53,0.87,13.05,LOSS,4,-0.87,-13.05
+2026-12-16T23:41:56Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Keegan Murray,player_assists,1.5,Over,Novig,104,0.5142,-106,3.31,0.81,12.15,LOSS,0,-0.81,-12.15
+2026-12-16T23:41:56Z,2026-12-16,NBA,2d35573021ca035b35bd0414818bedd9,Phoenix Suns @ Detroit Pistons,Khaman Maluach,player_points,8.5,Under,BetMGM,-120,0.5633,-129,3.27,0.98,14.70,LOSS,15,-0.98,-14.70
+2026-12-16T23:41:56Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Fred VanVleet,player_assists,5.5,Under,DraftKings,106,0.5005,-100,3.11,0.73,10.95,WIN,5,0.77,11.61
+2026-12-17T00:00:24Z,2026-12-16,NBA,049474ab261099ef149b8dd94d7668fa,Washington Wizards @ Boston Celtics,Baylor Scheierman,player_rebounds,5.5,Over,Novig,135,0.4611,117,6.52,1.01,15.15,WIN,7,1.32,19.85
+2026-12-17T00:00:24Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,T.J. McConnell,player_assists,4.5,Under,BetMGM,-110,0.5544,-124,5.84,1.50,22.50,LOSS,7,-1.50,-22.50
+2026-12-17T00:00:24Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Josh Giddey,player_rebounds,6.5,Over,Novig,-104,0.5370,-116,3.81,1.02,15.30,WIN,10,0.95,14.28
+2026-12-17T00:00:24Z,2026-12-16,NBA,acd153129308ebf0636ee9f5f501fb72,Golden State Warriors @ Indiana Pacers,Ivica Zubac,player_assists,2.5,Under,BetMGM,-155,0.6300,-170,3.64,1.41,21.15,WIN,2,0.91,13.65
+2026-12-17T00:00:24Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Linus Karlsson,player_shots_on_goal,1.5,Under,Novig,-115,0.5621,-128,3.63,1.07,16.05,WIN,1,0.90,13.54
+2026-12-17T00:00:24Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Donovan Mitchell,player_points,24.5,Over,Novig,100,0.5252,-111,3.49,0.89,13.35,LOSS,18,-0.89,-13.35
+2026-12-17T00:00:24Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Dylan Harper,player_points,18.5,Over,Novig,106,0.5095,-104,3.37,0.49,7.35,LOSS,17,-0.49,-7.35
+2026-12-17T00:00:24Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Julian Champagnie,player_rebounds,5.5,Over,Novig,133,0.4511,122,3.33,0.64,9.60,WIN,7,0.83,12.39
+2026-12-17T00:00:24Z,2026-12-16,NBA,f1c980f857dd11d640f972dc5a5f09e3,Cleveland Cavaliers @ Orlando Magic,Tristan da Silva,player_points_rebounds_assists,20.5,Under,Novig,115,0.4873,105,3.12,0.69,10.35,WIN,8,0.77,11.55
+2026-12-17T00:00:24Z,2026-12-16,NBA,8f086ea69c49c3442192198a95bc79e8,San Antonio Spurs @ Toronto Raptors,Jakob Poeltl,player_rebounds,8.5,Over,Novig,125,0.4656,115,3.03,0.62,9.30,LOSS,4,-0.62,-9.30
+2026-12-17T01:00:21Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Matisse Thybulle,player_rebounds,2.5,Over,BetMGM,138,0.4442,125,5.73,1.03,15.45,WIN,4,1.42,21.32
+2026-12-17T01:00:21Z,2026-12-16,NBA,70168519507adc9713c8efb4db3d0947,New York Knicks @ New Orleans Pelicans,Jalen Green,player_assists,2.5,Over,Novig,-122,0.5881,-143,5.60,1.05,15.75,WIN,6,0.84,12.53
+2026-12-17T01:00:21Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Alperen Sengun,player_assists,7.5,Over,Novig,113,0.5015,-101,5.15,1.17,17.55,LOSS,5,-1.17,-17.55
+2026-12-17T01:00:21Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Jonathan Lekkerimäki,player_shots_on_goal,1.5,Over,Novig,113,0.5000,100,4.83,0.30,4.50,LOSS,1,-0.30,-4.50
+2026-12-17T01:00:21Z,2026-12-16,NBA,7e166451c3b8a399a026860b1dd00ab6,Milwaukee Bucks @ Houston Rockets,Alperen Sengun,player_rebounds,9.5,Over,Novig,130,0.4617,117,4.42,0.83,12.45,LOSS,6,-0.83,-12.45
+2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Keegan Murray,player_rebounds,5.5,Over,Novig,150,0.4251,135,4.39,0.75,11.25,LOSS,0,-0.75,-11.25
+2026-12-17T01:00:21Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Cutter Gauthier,player_points,1.5,Under,Novig,-133,0.6035,-152,4.39,0.98,14.70,WIN,1,0.72,10.73
+2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Zach LaVine,player_points,17.5,Over,Novig,125,0.4716,112,4.38,0.90,13.50,LOSS,14,-0.90,-13.50
+2026-12-17T01:00:21Z,2026-12-16,NHL,a49a0cb4d2d6fcae0b51bc1552a1bd5b,Vancouver Canucks @ Anaheim Ducks,Mikael Granlund,player_shots_on_goal,1.5,Under,Novig,150,0.4235,136,4.00,0.68,10.20,WIN,0,0.99,14.85
+2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Zach LaVine,player_rebounds,3.5,Under,BetMGM,-125,0.5740,-135,3.33,0.39,5.85,WIN,3,0.31,4.68
+2026-12-17T01:00:21Z,2026-12-16,NBA,22473e82c56f0132a1d7b7f6a17369b2,Miami Heat @ Memphis Grizzlies,Davion Mitchell,player_points_rebounds_assists,23.5,Over,Novig,108,0.5045,-102,3.32,0.79,11.85,WIN,32,0.83,12.42
+2026-12-17T01:00:21Z,2026-12-16,NBA,e746cc4d682ab4de0e5f5f8d43e995c2,Utah Jazz @ Chicago Bulls,Keyonte George,player_rebounds,3.5,Over,Novig,-104,0.5337,-114,3.16,0.84,12.60,LOSS,2,-0.84,-12.60
+2026-12-17T01:00:21Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_rebounds,5.5,Over,Novig,115,0.4874,105,3.14,0.69,10.35,LOSS,5,-0.69,-10.35
+2026-12-17T01:00:21Z,2026-12-16,NBA,17d31bfbbb6873458ab165e698b20714,Sacramento Kings @ Oklahoma City Thunder,Shai Gilgeous-Alexander,player_points_rebounds_assists,41.5,Over,Novig,106,0.5079,-103,3.05,0.74,11.10,LOSS,37,-0.74,-11.10
+2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Austin Reaves,player_rebounds,4.5,Over,Novig,160,0.4208,138,7.42,1.19,17.85,WIN,10,1.85,27.72
+2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Ayo Dosunmu,player_rebounds,3.5,Over,Novig,-108,0.5551,-125,5.39,1.29,19.35,WIN,10,1.16,17.39
+2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Jaden McDaniels,player_rebounds,5.5,Under,BetMGM,110,0.4981,101,4.61,1.04,15.60,WIN,5,1.14,17.16
+2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Luka Doncic,player_rebounds,6.5,Over,Novig,-108,0.5449,-120,3.45,0.95,14.25,LOSS,4,-0.95,-14.25
+2026-12-17T02:00:30Z,2026-12-16,NBA,16f867fb5d297f5c60361395cdce6950,Los Angeles Lakers @ Minnesota Timberwolves,Rudy Gobert,player_assists,1.5,Under,BetMGM,130,0.4493,123,3.34,0.64,9.60,LOSS,3,-0.64,-9.60
