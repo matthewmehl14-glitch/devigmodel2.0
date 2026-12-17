@@ -418,3 +418,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-17T19:00:22Z,2026-12-17,NHL,9f389d3b654443ab556f79e892f6ae37,Los Angeles Kings @ Pittsburgh Penguins,Tommy Novak,player_shots_on_goal,1.5,Under,Novig,-102,0.5290,-112,3.23,0.84,12.60,PENDING,,,
 2026-12-17T19:00:22Z,2026-12-17,NBA,bbac99a30df5c40cf51a325fe9bc2847,Dallas Mavericks @ Philadelphia 76ers,Caleb Martin,player_points,7.5,Over,Novig,102,0.5179,-107,3.06,0.77,11.55,PENDING,,,
 2026-12-17T19:00:22Z,2026-12-17,NBA,1dd29cca19d34e7c3ce46c2f17be593f,Atlanta Hawks @ Denver Nuggets,Jamal Murray,player_rebounds,4.5,Over,Novig,125,0.4656,115,3.04,0.62,9.30,PENDING,,,
+2026-12-17T20:00:38Z,2026-12-17,NHL,3bf64a67ae15fbffa53486b06dcd0ffc,Carolina Hurricanes @ Utah Mammoth,Dmitry Simashev,player_shots_on_goal,1.5,Over,Novig,178,0.3928,155,7.14,1.03,15.45,PENDING,,,
+2026-12-17T20:00:38Z,2026-12-17,NBA,bbac99a30df5c40cf51a325fe9bc2847,Dallas Mavericks @ Philadelphia 76ers,Joel Embiid,player_points,20.5,Over,Novig,113,0.5010,-100,5.04,1.14,17.10,PENDING,,,
+2026-12-17T20:00:38Z,2026-12-17,NHL,bda63b60d7d323a16cece54a23287ede,St Louis Blues @ Boston Bruins,JJ Peterka,player_points,0.5,Over,BetMGM,-125,0.5753,-135,3.56,1.11,16.65,PENDING,,,
+2026-12-17T20:00:38Z,2026-12-17,NHL,f36d84cfb242735cb3fb2b8cdf3befea,Seattle Kraken @ Columbus Blue Jackets,Luca Del Bel Belluz,player_shots_on_goal,1.5,Over,Novig,186,0.3686,171,3.40,0.47,7.05,PENDING,,,
+2026-12-17T20:00:38Z,2026-12-17,NBA,bbac99a30df5c40cf51a325fe9bc2847,Dallas Mavericks @ Philadelphia 76ers,Naji Marshall,player_assists,3.5,Over,Novig,138,0.4418,126,3.36,0.62,9.30,PENDING,,,
