@@ -441,3 +441,4 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-17T22:00:24Z,2026-12-17,NBA,bbac99a30df5c40cf51a325fe9bc2847,Dallas Mavericks @ Philadelphia 76ers,Kentavious Caldwell-Pope,player_points,5.5,Under,BetMGM,-111,0.5441,-119,3.44,0.95,14.25,PENDING,,,
 2026-12-17T22:00:24Z,2026-12-17,NHL,bda63b60d7d323a16cece54a23287ede,St Louis Blues @ Boston Bruins,Pavel Zacha,player_shots_on_goal,1.5,Over,Novig,-130,0.5915,-145,3.30,0.50,7.50,PENDING,,,
 2026-12-17T22:00:24Z,2026-12-17,NHL,1ff4f5e390985f6c07a0829fa5ff616e,Detroit Red Wings @ Washington Capitals,Emmitt Finnie,player_shots_on_goal,1.5,Over,Novig,-106,0.5382,-117,3.09,0.84,12.60,PENDING,,,
+2026-12-17T23:00:32Z,2026-12-17,NHL,bda63b60d7d323a16cece54a23287ede,St Louis Blues @ Boston Bruins,Morgan Geekie,player_points,0.5,Over,Novig,-127,0.5872,-142,3.59,1.17,17.55,PENDING,,,
