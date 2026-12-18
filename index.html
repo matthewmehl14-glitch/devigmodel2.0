@@ -127,14 +127,19 @@ const ago=m=>m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m';
 
 let plays=[],live=null,sport='All',range=0,bTab='book',sideF='all',evScale=1;
 const sd=p=>/\bover\b|^o$/i.test(p.side)?'over':/\bunder\b|^u$/i.test(p.side)?'under':'';
-/* Neon green border on open plays that match ALL of: this sport, one of these markets, quoted odds in this range
-   (inclusive), and EV of at least minEv %. Odds are the book's quote (target_odds), the same number the Breakdown
-   "Odds" tab buckets by, not Novig's after-fee price shown on the card. EV is the after-fee EV shown on the card,
-   compared at the card's 1-decimal rounding (a card reading "+4.0% EV" qualifies). */
-const HOT={sport:'NBA',markets:['player_rebounds','player_points_rebounds_assists','player_assists'],min:120,max:139,minEv:4};
+/* Odds band used by BOTH the Breakdown "Odds" tab and the green-border rule below: 20-point bands on the book's
+   quoted American odds (target_odds / the card's "Quote"), e.g. +120 to +139. One function, so they always agree. */
+const oddsBkt=v=>{const o=parseFloat(String(v??'').replace(/[^\d.+-]/g,''));
+if(isNaN(o)||Math.abs(o)<100)return{k:'-',o:1e9};
+const l=100+Math.floor((Math.abs(o)-100)/20)*20;
+return o>0?{k:'+'+l+' to +'+(l+19),o:l}:{k:'-'+l+' to -'+(l+19),o:-l}};
+/* Neon green border on open plays that match ALL of: this sport, one of these markets, one of these Breakdown odds
+   bands (write them exactly as the Odds tab shows them), and EV of at least minEv %. EV is the after-fee EV shown
+   on the card, compared at the card's 1-decimal rounding (a card reading "+4.0% EV" qualifies). */
+const HOT={sport:'NBA',markets:['player_rebounds','player_points_rebounds_assists','player_assists'],odds:['+120 to +139'],minEv:4};
 const mk=m=>String(m||'').toLowerCase().replace(/^player_/,'').replace(/[^a-z]/g,''),HOTM=new Set(HOT.markets.map(mk));
-const hot=(s,m,o,ev)=>{o=parseFloat(String(o??'').replace(/[^\d.+-]/g,''));ev=ev==null?NaN:Math.round(+ev*10)/10;
-return String(s||'').toUpperCase()==HOT.sport&&HOTM.has(mk(m))&&o>=HOT.min&&o<=HOT.max&&ev>=HOT.minEv};
+const hot=(s,m,o,ev)=>{ev=ev==null?NaN:Math.round(+ev*10)/10;
+return String(s||'').toUpperCase()==HOT.sport&&HOTM.has(mk(m))&&HOT.odds.includes(oddsBkt(o).k)&&ev>=HOT.minEv};
 
 /* ---- CSV ---- */
 function parseCSV(t){t=t.replace(/^﻿/,'');const r=[];let row=[],f='',q=false;
@@ -261,10 +266,7 @@ return`<details><summary><span>${nd(d)}</span><span><small>${rec(s)}</small> &nb
 /* buckets: k = row label, o = sort order (odds/edge/side read low to high; other tabs sort by units) */
 const bkt={
 side:p=>{const s=sd(p);return s?{k:s=='over'?'Overs':'Unders',o:s=='over'?0:1}:{k:'-',o:2}},
-odds:p=>{const o=parseFloat(String(p.odds).replace(/[^\d.+-]/g,''));
-if(isNaN(o)||Math.abs(o)<100)return{k:'-',o:1e9};
-const l=100+Math.floor((Math.abs(o)-100)/20)*20;
-return o>0?{k:'+'+l+' to +'+(l+19),o:l}:{k:'-'+l+' to -'+(l+19),o:-l}},
+odds:p=>oddsBkt(p.odds),
 edge:p=>{if(p.ev==null)return{k:'-',o:1e9};const l=Math.floor(p.ev*evScale/2)*2;return{k:l+'–'+(l+2)+'%',o:l}}};
 const bf=bkt[bTab]||(p=>({k:p[bTab]||'-'})),grp={};
 g.forEach(p=>{const b=bf(p);(grp[b.k]=grp[b.k]||{o:b.o,a:[]}).a.push(p)});
