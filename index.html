@@ -127,12 +127,14 @@ const ago=m=>m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m';
 
 let plays=[],live=null,sport='All',range=0,bTab='book',sideF='all',evScale=1;
 const sd=p=>/\bover\b|^o$/i.test(p.side)?'over':/\bunder\b|^u$/i.test(p.side)?'under':'';
-/* Neon green border on open plays that match ALL of: this sport, one of these markets, and quoted odds in this range
-   (inclusive). Odds are the book's quote (target_odds), the same number the Breakdown "Odds" tab buckets by,
-   not Novig's after-fee price shown on the card. */
-const HOT={sport:'NBA',markets:['player_rebounds','player_points_rebounds_assists','player_assists'],min:120,max:139};
+/* Neon green border on open plays that match ALL of: this sport, one of these markets, quoted odds in this range
+   (inclusive), and EV of at least minEv %. Odds are the book's quote (target_odds), the same number the Breakdown
+   "Odds" tab buckets by, not Novig's after-fee price shown on the card. EV is the after-fee EV shown on the card,
+   compared at the card's 1-decimal rounding (a card reading "+4.0% EV" qualifies). */
+const HOT={sport:'NBA',markets:['player_rebounds','player_points_rebounds_assists','player_assists'],min:120,max:139,minEv:4};
 const mk=m=>String(m||'').toLowerCase().replace(/^player_/,'').replace(/[^a-z]/g,''),HOTM=new Set(HOT.markets.map(mk));
-const hot=(s,m,o)=>{o=parseFloat(String(o??'').replace(/[^\d.+-]/g,''));return String(s||'').toUpperCase()==HOT.sport&&HOTM.has(mk(m))&&o>=HOT.min&&o<=HOT.max};
+const hot=(s,m,o,ev)=>{o=parseFloat(String(o??'').replace(/[^\d.+-]/g,''));ev=ev==null?NaN:Math.round(+ev*10)/10;
+return String(s||'').toUpperCase()==HOT.sport&&HOTM.has(mk(m))&&o>=HOT.min&&o<=HOT.max&&ev>=HOT.minEv};
 
 /* ---- CSV ---- */
 function parseCSV(t){t=t.replace(/^﻿/,'');const r=[];let row=[],f='',q=false;
@@ -232,10 +234,10 @@ if(age!=null&&age>LIVE_STALE_MIN)lw='Last scan was '+ago(age)+' ago ('+tm(live.s
 open=live.plays.filter(p=>(sport=='All'||p.sport==sport)&&Date.parse(p.commence_utc)>nowMs).sort((x,y)=>y.ev_pct_now-x.ev_pct_now).map(p=>({
 player:p.player,book:p.book,side:p.side,line:p.line,market:p.market_label||p.market,odds:od(p.odds_now,p.book),u:+p.stake_units||0,ev:p.ev_pct_now,
 ft:(fee(p.book)?'Quote '+qt(p.odds_now,p.book)+' · ':'')+(p.stale?'Unconfirmed · last checked '+tm(p.last_confirmed_utc):(p.odds_logged!=null&&p.odds_logged!==p.odds_now?'Alerted at '+od(p.odds_logged,p.book)+' · ':'')+'Checked '+tm(p.last_confirmed_utc)),
-dim:!!p.stale,hot:hot(p.sport,p.market,p.odds_now)}));
+dim:!!p.stale,hot:hot(p.sport,p.market,p.odds_now,p.ev_pct_now)}));
 }else{
 open=a.filter(p=>!p.res&&(!p.date||p.date>=t)).sort((x,y)=>(y.ev||0)-(x.ev||0)).map(p=>({
-player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:od(p.odds,p.book),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:fee(p.book)?'Quote '+qt(p.odds,p.book):'',dim:false,hot:hot(p.sport,p.market,p.odds)}));
+player:p.player,book:p.book,side:p.side,line:p.line,market:p.market,odds:od(p.odds,p.book),u:p.u,ev:p.ev!=null?p.ev*evScale:null,ft:fee(p.book)?'Quote '+qt(p.odds,p.book):'',dim:false,hot:hot(p.sport,p.market,p.odds,p.ev!=null?p.ev*evScale:null)}));
 }
 const shown=sideF=='all'?open:open.filter(p=>sd(p)==sideF);
 $('#oc').textContent=(sideF=='all'?open.length:shown.length+' of '+open.length)+(live?' live now · scan '+tm(live.scan_utc)+' CT':' today')+(stale?' · '+stale+' waiting on the grader':'');
