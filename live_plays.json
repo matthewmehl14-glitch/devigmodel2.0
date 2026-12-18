@@ -1,58 +1,9 @@
 {
  "version": 1,
- "scan_utc": "2026-12-18T02:00:30Z",
- "credits_remaining": 81580,
+ "scan_utc": "2026-12-18T03:00:30Z",
+ "credits_remaining": 81558,
  "fees": {
   "novig": 0.03
  },
- "plays": [
-  {
-   "sport": "NHL",
-   "game_id": "3bf64a67ae15fbffa53486b06dcd0ffc",
-   "game_date": "2026-12-17",
-   "matchup": "Carolina Hurricanes @ Utah Mammoth",
-   "commence_utc": "2026-12-18T02:10:00Z",
-   "player": "Taylor Hall",
-   "market": "player_shots_on_goal",
-   "market_label": "SOG",
-   "line": 1.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": -115,
-   "ev_pct_now": 4.51,
-   "fair_prob_now": 0.5668,
-   "odds_logged": -117,
-   "ev_pct_logged": 4.37,
-   "stake_units": 1.31,
-   "stake_dollars": 19.65,
-   "first_seen_utc": "2026-12-17T17:00:36Z",
-   "last_confirmed_utc": "2026-12-18T02:00:30Z",
-   "is_new": false,
-   "stale": false
-  },
-  {
-   "sport": "NBA",
-   "game_id": "1dd29cca19d34e7c3ce46c2f17be593f",
-   "game_date": "2026-12-17",
-   "matchup": "Atlanta Hawks @ Denver Nuggets",
-   "commence_utc": "2026-12-18T02:10:00Z",
-   "player": "Nickeil Alexander-Walker",
-   "market": "player_points",
-   "market_label": "Points",
-   "line": 22.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": 113,
-   "ev_pct_now": 3.22,
-   "fair_prob_now": 0.4923,
-   "odds_logged": 117,
-   "ev_pct_logged": 5.13,
-   "stake_units": 1.12,
-   "stake_dollars": 16.8,
-   "first_seen_utc": "2026-12-17T22:00:24Z",
-   "last_confirmed_utc": "2026-12-18T02:00:30Z",
-   "is_new": false,
-   "stale": false
-  }
- ]
+ "plays": []
 }
