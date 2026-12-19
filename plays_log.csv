@@ -712,3 +712,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-19T21:00:29Z,2026-12-19,NHL,2718c7abe48af87a32158f117d72fc5f,Dallas Stars @ Winnipeg Jets,Viggo Bjorck,player_shots_on_goal,1.5,Over,Novig,186,0.3694,171,3.62,0.50,7.50,PENDING,,,
 2026-12-19T21:00:29Z,2026-12-19,NBA,eb144fd68b70fe42e639abfb73c195cd,Orlando Magic @ Atlanta Hawks,Corey Kispert,player_points,12.5,Over,BetMGM,100,0.5173,-107,3.46,0.86,12.90,PENDING,,,
 2026-12-19T21:00:29Z,2026-12-19,NHL,f804559f7a84c9dfcf69df29367704eb,San Jose Sharks @ Vancouver Canucks,Linus Karlsson,player_shots_on_goal,1.5,Over,Novig,-115,0.5597,-127,3.19,0.94,14.10,PENDING,,,
+2026-12-19T22:00:26Z,2026-12-19,NBA,eb144fd68b70fe42e639abfb73c195cd,Orlando Magic @ Atlanta Hawks,Nickeil Alexander-Walker,player_rebounds,3.5,Under,BetMGM,-111,0.5481,-121,4.19,1.16,17.40,PENDING,,,
+2026-12-19T22:00:26Z,2026-12-19,NBA,eb144fd68b70fe42e639abfb73c195cd,Orlando Magic @ Atlanta Hawks,Kingston Flemings,player_points,12.5,Over,Novig,-102,0.5310,-113,3.62,0.95,14.25,PENDING,,,
+2026-12-19T22:00:26Z,2026-12-19,NBA,6fd275fee7cbf5509870e05b57267375,Portland Trail Blazers @ Charlotte Hornets,Moussa Diabate,player_points,9.5,Over,Novig,113,0.4934,103,3.45,0.78,11.70,PENDING,,,
+2026-12-19T22:00:26Z,2026-12-19,NBA,6fd275fee7cbf5509870e05b57267375,Portland Trail Blazers @ Charlotte Hornets,Grayson Allen,player_points_rebounds_assists,19.5,Over,Novig,113,0.4923,103,3.22,0.73,10.95,PENDING,,,
+2026-12-19T22:00:26Z,2026-12-19,NBA,6fd275fee7cbf5509870e05b57267375,Portland Trail Blazers @ Charlotte Hornets,Moussa Diabate,player_rebounds,9.5,Under,Novig,-106,0.5382,-117,3.10,0.24,3.60,PENDING,,,
