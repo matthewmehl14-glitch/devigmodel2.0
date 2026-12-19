@@ -707,3 +707,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-19T20:00:25Z,2026-12-19,NHL,0610068b49061396b19528ef8d03a7f7,Utah Mammoth @ Edmonton Oilers,Anders Lee,player_shots_on_goal,1.5,Over,Novig,-111,0.5512,-123,3.31,0.94,14.10,PENDING,,,
 2026-12-19T20:00:25Z,2026-12-19,NBA,eda6e3b9d9b1bbf5672382761b9196bf,Chicago Bulls @ Dallas Mavericks,Matas Buzelis,player_rebounds,5.5,Over,Novig,138,0.4415,127,3.27,0.61,9.15,PENDING,,,
 2026-12-19T20:00:25Z,2026-12-19,NBA,8da3d43eeaf0f9bfd42607bad6dd5899,Los Angeles Lakers @ Denver Nuggets,DeMar DeRozan,player_points,10.5,Over,Novig,111,0.4964,101,3.11,0.72,10.80,PENDING,,,
+2026-12-19T21:00:29Z,2026-12-19,NHL,8b5e0f0f038018d3a7fa55c2e4ec1227,Los Angeles Kings @ Columbus Blue Jackets,Brandt Clarke,player_shots_on_goal,1.5,Under,Novig,133,0.4581,118,4.94,0.95,14.25,PENDING,,,
+2026-12-19T21:00:29Z,2026-12-19,NHL,f804559f7a84c9dfcf69df29367704eb,San Jose Sharks @ Vancouver Canucks,Jonathan Lekkerimäki,player_shots_on_goal,1.5,Over,Novig,-122,0.5775,-137,3.68,1.15,17.25,PENDING,,,
+2026-12-19T21:00:29Z,2026-12-19,NHL,2718c7abe48af87a32158f117d72fc5f,Dallas Stars @ Winnipeg Jets,Viggo Bjorck,player_shots_on_goal,1.5,Over,Novig,186,0.3694,171,3.62,0.50,7.50,PENDING,,,
+2026-12-19T21:00:29Z,2026-12-19,NBA,eb144fd68b70fe42e639abfb73c195cd,Orlando Magic @ Atlanta Hawks,Corey Kispert,player_points,12.5,Over,BetMGM,100,0.5173,-107,3.46,0.86,12.90,PENDING,,,
+2026-12-19T21:00:29Z,2026-12-19,NHL,f804559f7a84c9dfcf69df29367704eb,San Jose Sharks @ Vancouver Canucks,Linus Karlsson,player_shots_on_goal,1.5,Over,Novig,-115,0.5597,-127,3.19,0.94,14.10,PENDING,,,
