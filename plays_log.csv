@@ -629,3 +629,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-19T00:00:35Z,2026-12-18,NBA,43cc55052c7a57745a18e19876ab6a5c,Orlando Magic @ Brooklyn Nets,Kevin Porter Jr.,player_rebounds,3.5,Under,Novig,-102,0.5282,-112,3.08,0.80,12.00,PENDING,,,
 2026-12-19T00:00:35Z,2026-12-18,NBA,d635602acc416b9ef25bd0c0fa032440,Phoenix Suns @ Milwaukee Bucks,Ryan Rollins,player_rebounds,4.5,Over,Novig,141,0.4351,130,3.04,0.55,8.25,PENDING,,,
 2026-12-19T00:00:35Z,2026-12-18,NBA,99a611bb567a29c81d1817f281674209,Cleveland Cavaliers @ Detroit Pistons,Ausar Thompson,player_assists,5.5,Under,BetMGM,105,0.5025,-101,3.01,0.71,10.65,PENDING,,,
+2026-12-19T01:00:37Z,2026-12-18,NBA,ec59d150632cfc9bad431464a3499e16,Sacramento Kings @ New Orleans Pelicans,Yves Missi,player_points,5.5,Over,BetMGM,100,0.5221,-109,4.41,1.10,16.50,PENDING,,,
+2026-12-19T01:00:37Z,2026-12-18,NBA,337a082604acb078e9485c194fca3c0f,Los Angeles Clippers @ Miami Heat,Darius Garland,player_points_rebounds_assists,27.5,Over,Novig,104,0.5194,-108,4.37,0.85,12.75,PENDING,,,
+2026-12-19T01:00:37Z,2026-12-18,NBA,23950bc108c9b904ab75e600724a82b9,Los Angeles Lakers @ Minnesota Timberwolves,Ayo Dosunmu,player_points_rebounds_assists,27.5,Over,Novig,117,0.4859,106,3.76,0.18,2.70,PENDING,,,
+2026-12-19T01:00:37Z,2026-12-18,NBA,23950bc108c9b904ab75e600724a82b9,Los Angeles Lakers @ Minnesota Timberwolves,Jonathan Kuminga,player_assists,2.5,Under,Novig,-160,0.6418,-179,3.11,0.13,1.95,PENDING,,,
+2026-12-19T01:00:37Z,2026-12-18,NBA,29e4766ce10a58ce47c86c23243d6916,Chicago Bulls @ San Antonio Spurs,Julian Champagnie,player_rebounds,5.5,Under,BetMGM,-140,0.6012,-151,3.07,1.07,16.05,PENDING,,,
