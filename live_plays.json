@@ -1,58 +1,9 @@
 {
  "version": 1,
- "scan_utc": "2026-12-19T02:00:28Z",
- "credits_remaining": 79797,
+ "scan_utc": "2026-12-19T03:00:28Z",
+ "credits_remaining": 79770,
  "fees": {
   "novig": 0.03
  },
- "plays": [
-  {
-   "sport": "NHL",
-   "game_id": "231cef77d1401706afff447bf9c025f5",
-   "game_date": "2026-12-18",
-   "matchup": "New York Islanders @ Vegas Golden Knights",
-   "commence_utc": "2026-12-19T03:10:00Z",
-   "player": "Rasmus Andersson",
-   "market": "player_shots_on_goal",
-   "market_label": "SOG",
-   "line": 1.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": -102,
-   "ev_pct_now": 5.71,
-   "fair_prob_now": 0.5417,
-   "odds_logged": -102,
-   "ev_pct_logged": 6.06,
-   "stake_units": 1.5,
-   "stake_dollars": 22.5,
-   "first_seen_utc": "2026-12-18T17:00:29Z",
-   "last_confirmed_utc": "2026-12-19T02:00:28Z",
-   "is_new": false,
-   "stale": false
-  },
-  {
-   "sport": "NHL",
-   "game_id": "231cef77d1401706afff447bf9c025f5",
-   "game_date": "2026-12-18",
-   "matchup": "New York Islanders @ Vegas Golden Knights",
-   "commence_utc": "2026-12-19T03:10:00Z",
-   "player": "Mitch Marner",
-   "market": "player_points",
-   "market_label": "Points",
-   "line": 0.5,
-   "side": "Under",
-   "book": "Novig",
-   "odds_now": 217,
-   "ev_pct_now": 4.04,
-   "fair_prob_now": 0.335,
-   "odds_logged": 217,
-   "ev_pct_logged": 4.04,
-   "stake_units": 0.47,
-   "stake_dollars": 7.05,
-   "first_seen_utc": "2026-12-19T02:00:28Z",
-   "last_confirmed_utc": "2026-12-19T02:00:28Z",
-   "is_new": true,
-   "stale": false
-  }
- ]
+ "plays": []
 }
