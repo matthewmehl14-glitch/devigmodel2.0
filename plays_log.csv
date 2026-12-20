@@ -732,3 +732,5 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-20T00:00:45Z,2026-12-19,NHL,8cd25497e7db938f5eb7557c5a4bcb10,St Louis Blues @ Washington Capitals,Connor McMichael,player_shots_on_goal,1.5,Over,Novig,122,0.4750,111,3.75,0.79,11.85,PENDING,,,
 2026-12-20T00:00:45Z,2026-12-19,NBA,eb144fd68b70fe42e639abfb73c195cd,Orlando Magic @ Atlanta Hawks,Nickeil Alexander-Walker,player_points_rebounds_assists,30.5,Over,Novig,111,0.4969,101,3.21,0.74,11.10,PENDING,,,
 2026-12-20T00:00:45Z,2026-12-19,NHL,f804559f7a84c9dfcf69df29367704eb,San Jose Sharks @ Vancouver Canucks,Mason Marchment,player_shots_on_goal,1.5,Under,Novig,115,0.4869,105,3.04,0.68,10.20,PENDING,,,
+2026-12-20T01:00:24Z,2026-12-19,NBA,eda6e3b9d9b1bbf5672382761b9196bf,Chicago Bulls @ Dallas Mavericks,Nic Claxton,player_points,10.5,Over,Novig,117,0.4836,107,3.26,0.71,10.65,PENDING,,,
+2026-12-20T01:00:24Z,2026-12-19,NBA,eda6e3b9d9b1bbf5672382761b9196bf,Chicago Bulls @ Dallas Mavericks,Caleb Martin,player_rebounds,3.5,Over,Novig,-117,0.5641,-129,3.20,0.96,14.40,PENDING,,,
