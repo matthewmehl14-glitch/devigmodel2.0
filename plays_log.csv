@@ -929,3 +929,5 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-21T20:00:27Z,2026-12-21,NBA,cb8922b3ac0e004b0dbf29e5bf98509e,Sacramento Kings @ Orlando Magic,Darius Acuff Jr.,player_assists,6.5,Over,DraftKings,101,0.5129,-105,3.09,0.76,11.40,PENDING,,,
 2026-12-21T20:00:27Z,2026-12-21,NBA,ed4c5282f50add2243a234ceedcd6f90,Milwaukee Bucks @ San Antonio Spurs,Dylan Harper,player_points,23.5,Under,DraftKings,-104,0.5255,-111,3.08,0.80,12.00,PENDING,,,
 2026-12-21T20:00:27Z,2026-12-21,NBA,dd9fa39a6ba8816678764ec93ef67b8b,Philadelphia 76ers @ Charlotte Hornets,Coby White,player_rebounds,3.5,Under,BetMGM,-115,0.5509,-123,3.00,0.86,12.90,PENDING,,,
+2026-12-21T21:00:25Z,2026-12-21,NBA,f5a5219eab1cc44727004fe2bbc4ea22,Phoenix Suns @ Minnesota Timberwolves,Dejounte Murray,player_assists,4.5,Over,BetMGM,130,0.4518,121,3.91,0.75,11.25,PENDING,,,
+2026-12-21T21:00:25Z,2026-12-21,NBA,5a32e711737a0a8e2e2e1882a3d375b9,Memphis Grizzlies @ New Orleans Pelicans,Zach Edey,player_rebounds,7.5,Over,DraftKings,-108,0.5382,-117,3.65,0.98,14.70,PENDING,,,
