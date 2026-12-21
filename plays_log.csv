@@ -932,3 +932,4 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-21T21:00:25Z,2026-12-21,NBA,f5a5219eab1cc44727004fe2bbc4ea22,Phoenix Suns @ Minnesota Timberwolves,Dejounte Murray,player_assists,4.5,Over,BetMGM,130,0.4518,121,3.91,0.75,11.25,PENDING,,,
 2026-12-21T21:00:25Z,2026-12-21,NBA,5a32e711737a0a8e2e2e1882a3d375b9,Memphis Grizzlies @ New Orleans Pelicans,Zach Edey,player_rebounds,7.5,Over,DraftKings,-108,0.5382,-117,3.65,0.98,14.70,PENDING,,,
 2026-12-21T22:00:30Z,2026-12-21,NBA,dd9fa39a6ba8816678764ec93ef67b8b,Philadelphia 76ers @ Charlotte Hornets,Dean Wade,player_rebounds,3.5,Over,BetMGM,-120,0.5620,-128,3.03,0.90,13.50,PENDING,,,
+2026-12-21T23:00:50Z,2026-12-21,NBA,dd9fa39a6ba8816678764ec93ef67b8b,Philadelphia 76ers @ Charlotte Hornets,Naz Reid,player_assists,2.5,Under,BetMGM,-120,0.5671,-131,3.96,1.18,17.70,PENDING,,,
