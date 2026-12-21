@@ -1,34 +1,9 @@
 {
  "version": 1,
- "scan_utc": "2026-12-21T03:00:27Z",
- "credits_remaining": 76541,
+ "scan_utc": "2026-12-21T04:00:24Z",
+ "credits_remaining": 76523,
  "fees": {
   "novig": 0.03
  },
- "plays": [
-  {
-   "sport": "NBA",
-   "game_id": "0f149fbe9cee55717a879f879613bbc2",
-   "game_date": "2026-12-20",
-   "matchup": "Indiana Pacers @ Los Angeles Clippers",
-   "commence_utc": "2026-12-21T03:10:00Z",
-   "player": "Andrew Nembhard",
-   "market": "player_assists",
-   "market_label": "Assists",
-   "line": 7.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": -106,
-   "ev_pct_now": 3.35,
-   "fair_prob_now": 0.5395,
-   "odds_logged": -106,
-   "ev_pct_logged": 3.35,
-   "stake_units": 0.91,
-   "stake_dollars": 13.65,
-   "first_seen_utc": "2026-12-21T03:00:27Z",
-   "last_confirmed_utc": "2026-12-21T03:00:27Z",
-   "is_new": true,
-   "stale": false
-  }
- ]
+ "plays": []
 }
