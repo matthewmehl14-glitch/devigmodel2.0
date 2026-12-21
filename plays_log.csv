@@ -874,3 +874,7 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-21T00:00:26Z,2026-12-20,NBA,0f149fbe9cee55717a879f879613bbc2,Indiana Pacers @ Los Angeles Clippers,Darius Garland,player_assists,6.5,Under,DraftKings,-106,0.5315,-113,3.29,0.87,13.05,PENDING,,,
 2026-12-21T00:00:26Z,2026-12-20,NBA,b1721a91fff98ad0e9ea93c9efdff72e,Golden State Warriors @ Milwaukee Bucks,Tyler Herro,player_points,20.5,Over,BetMGM,-105,0.5280,-112,3.09,0.80,12.00,PENDING,,,
 2026-12-21T00:00:26Z,2026-12-20,NHL,06068cec02adbdc76deb0ffdaf3ed39c,Anaheim Ducks @ Edmonton Oilers,Cutter Gauthier,player_points,0.5,Over,BetMGM,-165,0.6415,-179,3.03,0.89,13.35,PENDING,,,
+2026-12-21T01:00:36Z,2026-12-20,NBA,e58faf763286daa4529f08c169a0f70a,Detroit Pistons @ Boston Celtics,Baylor Scheierman,player_points,6.5,Under,BetMGM,-105,0.5416,-118,5.74,1.50,22.50,PENDING,,,
+2026-12-21T01:00:36Z,2026-12-20,NBA,e58faf763286daa4529f08c169a0f70a,Detroit Pistons @ Boston Celtics,Kevin Huerter,player_points,8.5,Under,BetMGM,-105,0.5377,-116,4.98,1.30,19.50,PENDING,,,
+2026-12-21T01:00:36Z,2026-12-20,NBA,b1721a91fff98ad0e9ea93c9efdff72e,Golden State Warriors @ Milwaukee Bucks,Kel'el Ware,player_rebounds,9.5,Over,Novig,-113,0.5566,-126,3.45,1.00,15.00,PENDING,,,
+2026-12-21T01:00:36Z,2026-12-20,NBA,b1721a91fff98ad0e9ea93c9efdff72e,Golden State Warriors @ Milwaukee Bucks,Brandin Podziemski,player_assists,4.5,Under,BetMGM,-125,0.5745,-135,3.41,1.06,15.90,PENDING,,,
