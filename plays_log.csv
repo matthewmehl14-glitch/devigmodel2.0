@@ -938,3 +938,6 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-22T00:00:28Z,2026-12-21,NBA,483be8704eeb3002663fd426b539bc84,Indiana Pacers @ Los Angeles Lakers,Pascal Siakam,player_assists,3.5,Under,DraftKings,-113,0.5528,-124,4.20,1.18,17.70,PENDING,,,
 2026-12-22T00:00:28Z,2026-12-21,NHL,5de6d12180d75fba9029f84a5651b836,St Louis Blues @ Florida Panthers,Mason McTavish,player_shots_on_goal,1.5,Over,Novig,-133,0.5978,-149,3.40,1.16,17.40,PENDING,,,
 2026-12-22T00:00:28Z,2026-12-21,NBA,dd9fa39a6ba8816678764ec93ef67b8b,Philadelphia 76ers @ Charlotte Hornets,VJ Edgecombe,player_points,13.5,Under,DraftKings,-111,0.5427,-119,3.15,0.87,13.05,PENDING,,,
+2026-12-22T01:00:41Z,2026-12-21,NBA,483be8704eeb3002663fd426b539bc84,Indiana Pacers @ Los Angeles Lakers,Andrew Nembhard,player_rebounds,2.5,Under,BetMGM,100,0.5171,-107,3.42,0.85,12.75,PENDING,,,
+2026-12-22T01:00:41Z,2026-12-21,NHL,257f833b542bd4b78849f950d094b363,Utah Mammoth @ Vancouver Canucks,Marco Rossi,player_shots_on_goal,1.5,Over,Novig,-104,0.5340,-115,3.22,0.86,12.90,PENDING,,,
+2026-12-22T01:00:41Z,2026-12-21,NBA,9536629c7d2edf902f2dd7eac0729c35,Denver Nuggets @ Los Angeles Clippers,Keaton Wagler,player_points,15.5,Over,Novig,104,0.5136,-106,3.19,0.75,11.25,PENDING,,,
