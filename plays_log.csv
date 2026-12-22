@@ -1007,3 +1007,5 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-22T20:00:26Z,2026-12-22,NBA,e7cb4b3b5396a6dc9d3a7a3507fde0c9,Detroit Pistons @ Oklahoma City Thunder,Duncan Robinson,player_assists,2.5,Under,Novig,-144,0.6180,-162,3.45,1.27,19.05,PENDING,,,
 2026-12-22T20:00:26Z,2026-12-22,NBA,e7cb4b3b5396a6dc9d3a7a3507fde0c9,Detroit Pistons @ Oklahoma City Thunder,Isaiah Hartenstein,player_assists,3.5,Over,Novig,-104,0.5348,-115,3.39,0.90,13.50,PENDING,,,
 2026-12-22T20:00:26Z,2026-12-22,NHL,9466429ee2930e9a47c2b80f1f65f44f,Winnipeg Jets @ Nashville Predators,Filip Forsberg,player_shots_on_goal,2.5,Under,Novig,160,0.4044,147,3.23,0.51,7.65,PENDING,,,
+2026-12-22T21:00:28Z,2026-12-22,NBA,d21907eacb8c50d2d52ce084bc76c9e6,Toronto Raptors @ Washington Wizards,Allen Graves,player_rebounds,5.5,Over,Novig,-111,0.5547,-125,3.97,1.13,16.95,PENDING,,,
+2026-12-22T21:00:28Z,2026-12-22,NHL,939276de7f765940ea4224460b6b93d8,Vegas Golden Knights @ Anaheim Ducks,Shea Theodore,player_shots_on_goal,1.5,Over,Novig,106,0.5115,-105,3.76,0.91,13.65,PENDING,,,
