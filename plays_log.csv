@@ -1009,3 +1009,8 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-22T20:00:26Z,2026-12-22,NHL,9466429ee2930e9a47c2b80f1f65f44f,Winnipeg Jets @ Nashville Predators,Filip Forsberg,player_shots_on_goal,2.5,Under,Novig,160,0.4044,147,3.23,0.51,7.65,PENDING,,,
 2026-12-22T21:00:28Z,2026-12-22,NBA,d21907eacb8c50d2d52ce084bc76c9e6,Toronto Raptors @ Washington Wizards,Allen Graves,player_rebounds,5.5,Over,Novig,-111,0.5547,-125,3.97,1.13,16.95,PENDING,,,
 2026-12-22T21:00:28Z,2026-12-22,NHL,939276de7f765940ea4224460b6b93d8,Vegas Golden Knights @ Anaheim Ducks,Shea Theodore,player_shots_on_goal,1.5,Over,Novig,106,0.5115,-105,3.76,0.91,13.65,PENDING,,,
+2026-12-22T22:00:25Z,2026-12-22,NHL,a535413087830f38978dedf89f43dde3,St Louis Blues @ Tampa Bay Lightning,Charle-Edouard D'Astous,player_points,0.5,Over,Novig,163,0.4092,144,5.66,0.89,13.35,PENDING,,,
+2026-12-22T22:00:25Z,2026-12-22,NBA,e7cb4b3b5396a6dc9d3a7a3507fde0c9,Detroit Pistons @ Oklahoma City Thunder,Paul Reed Jr,player_points_rebounds_assists,20.5,Under,Novig,122,0.4796,108,4.75,1.00,15.00,PENDING,,,
+2026-12-22T22:00:25Z,2026-12-22,NHL,9fb25b074fb99a8d35adca47db348e82,Los Angeles Kings @ Minnesota Wild,Kirill Kaprizov,player_points,1.5,Over,Novig,167,0.3985,151,4.45,0.68,10.20,PENDING,,,
+2026-12-22T22:00:25Z,2026-12-22,NBA,d21907eacb8c50d2d52ce084bc76c9e6,Toronto Raptors @ Washington Wizards,R.J. Barrett,player_points,22.5,Over,Novig,113,0.4966,101,4.11,0.93,13.95,PENDING,,,
+2026-12-22T22:00:25Z,2026-12-22,NHL,ef50e8971b9ce8ebd505fdb998876cb6,Montréal Canadiens @ Columbus Blue Jackets,Juraj Slafkovsky,player_points,0.5,Under,Novig,127,0.4624,116,3.24,0.65,9.75,PENDING,,,
