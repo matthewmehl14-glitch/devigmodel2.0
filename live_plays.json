@@ -1,34 +1,9 @@
 {
  "version": 1,
- "scan_utc": "2026-12-23T03:00:28Z",
- "credits_remaining": 73868,
+ "scan_utc": "2026-12-23T04:00:26Z",
+ "credits_remaining": 73844,
  "fees": {
   "novig": 0.03
  },
- "plays": [
-  {
-   "sport": "NBA",
-   "game_id": "579feb8412bfc62b1689f8f81b86796d",
-   "game_date": "2026-12-22",
-   "matchup": "Dallas Mavericks @ Golden State Warriors",
-   "commence_utc": "2026-12-23T03:40:00Z",
-   "player": "Charles Bassey",
-   "market": "player_rebounds",
-   "market_label": "Rebounds",
-   "line": 8.5,
-   "side": "Over",
-   "book": "Novig",
-   "odds_now": -102,
-   "ev_pct_now": 4.71,
-   "fair_prob_now": 0.5366,
-   "odds_logged": -102,
-   "ev_pct_logged": 4.71,
-   "stake_units": 1.23,
-   "stake_dollars": 18.45,
-   "first_seen_utc": "2026-12-23T03:00:28Z",
-   "last_confirmed_utc": "2026-12-23T03:00:28Z",
-   "is_new": true,
-   "stale": false
-  }
- ]
+ "plays": []
 }
