@@ -1162,3 +1162,6 @@ timestamp_utc,game_date,sport,game_id,matchup,player,market,line,side,target_boo
 2026-12-24T01:00:42Z,2026-12-23,NBA,a215e7359254ae74596ad8c6867202ab,Minnesota Timberwolves @ Milwaukee Bucks,LaMelo Ball,player_points,22.5,Over,BetMGM,-105,0.5288,-112,3.24,0.85,12.75,PENDING,,,
 2026-12-24T01:00:42Z,2026-12-23,NBA,e98182283bdfd957bebeb75f998a8bd0,Indiana Pacers @ Phoenix Suns,Miles Bridges,player_rebounds,6.5,Under,BetMGM,-115,0.5519,-123,3.18,0.91,13.65,PENDING,,,
 2026-12-24T01:00:42Z,2026-12-23,NBA,1331ce0cfba4f97459eee111124cdf66,Denver Nuggets @ Los Angeles Lakers,Derrick Jones Jr.,player_points,7.5,Under,BetMGM,-111,0.5421,-118,3.04,0.84,12.60,PENDING,,,
+2026-12-24T02:00:28Z,2026-12-23,NBA,1331ce0cfba4f97459eee111124cdf66,Denver Nuggets @ Los Angeles Lakers,Nikola Jokic,player_rebounds,10.5,Over,Novig,120,0.4785,109,3.57,0.76,11.40,PENDING,,,
+2026-12-24T02:00:28Z,2026-12-23,NBA,1331ce0cfba4f97459eee111124cdf66,Denver Nuggets @ Los Angeles Lakers,Ziaire Williams,player_rebounds,2.5,Under,BetMGM,-105,0.5284,-112,3.16,0.82,12.30,PENDING,,,
+2026-12-24T02:00:28Z,2026-12-23,NBA,1331ce0cfba4f97459eee111124cdf66,Denver Nuggets @ Los Angeles Lakers,Luka Doncic,player_assists,7.5,Over,DraftKings,-121,0.5640,-129,3.01,0.59,8.85,PENDING,,,
